@@ -6,6 +6,16 @@ import './assets/tailwind.css'
 
 Vue.config.productionTip = false
 
+Vue.config.ignoredElements = [
+  'a-scene',
+  'a-entity',
+  'a-camera',
+  'a-box',
+  'a-plane',
+  'a-sphere',
+  'a-cylinder',
+]
+
 new Vue({
   router,
   store,
