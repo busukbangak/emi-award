@@ -1,0 +1,56 @@
+{
+  "0": {
+    "title": "Virtual Wear",
+    "subtitle": "Trage was du willst",
+    "description": "Durch AR-Technologie ermöglichen, beliebige Logos, Zeichnungen, etc. auf dem Shirt anzuzeigen.",
+    "topic": "'Wer hätte nicht gerne die neuesten Markenshirts oder die neuesten Supreme Logos in seinem Kleiderschrank?' Eine Frage, welche sich Raimund Canzler, Finn Karsten und Anna-Tabea Manske stellten und ein T-Shirt mit einem besonderen Logo kreierten.",
+    "approach": "Um mit dem Trend der Mode und Zukunft mitzugehen, entwickelte die Gruppe ein Shirt mit einem speziellen Marker, der es ermöglicht, beliebige Logos, Zeichnungen, Animationen, etc. mittels AR-Technologie anzuzeigen. In Zukunft sollen alle Menschen AR-Brillen verwenden, so wie heutzutage Smartphones zum Alltag gehören. Durch diese soll es möglich sein, die Grafiken anderer Nutzer und ihrer T-Shirts zu sehen und das lästige Bedrucken sowie die Kosten dabei durch die Technologie zu ersetzen.",
+    "conclusion": "Mit ihrer Idee und der technischen Umsetzungen belegte die Gruppe den 1. Platz und erhielt somit den Wanderpokal für das beste Projekt 2019.",
+    "participants": [
+      "Raimund Canzler",
+      "Finn Karsten",
+      "Anna-Tabea Manske"
+    ],
+    "year": "2019",
+    "placement": 1,
+    "votes": 45,
+    "media": ["./assets/virtualwear.jpg"]
+  },
+  "1": {
+    "title": "AR im Echten Leben",
+    "subtitle": "Wie Augmented Reality die Architektur beeinflusst",
+    "description": "Ein neues Zuhause mithilfe von AR-Technologie entwerfen und bereits vor der Fertigstellung begehen",
+    "topic": "Inspiriert von der Fernsehsendung 'Willi will's wissen' zeigen sie in einer 6-minütigen Kurzreportage, wie AR im Bereich Architektur eingesetzt werden kann, wie Architekten und Käufer von den Möglichkeiten profitieren können und welche Probleme und Herausforderungen es dabei gibt.",
+    "approach": "Sie zeigen, wie Gebäude zukünftig für Kunden nach ihren Wünschen erstellt und draußen durch AR präsentiert werden können.",
+    "conclusion": "Mit ihrem Projekt belegten sie den ersten 2. Platz.",
+    "participants": [
+      "Alexander Bergmann",
+      "Mia Lieser",
+      "Valentin Alexander Muchow",
+      "Julia Richter"
+    ],
+    "year": "2019",
+    "placement": 2,
+    "votes": 0,
+    "media": ["./assets/arreallife.png"]
+  },
+  "2": {
+    "title": "THEREALITY",
+    "subtitle": "Die VR-Simulation für Entdecker",
+    "description": "Die Gruppe möchte die Nutzer in eine neue Realität eintauchen lassen.",
+    "topic": "Eine lauffähige VR-Simulation, in welcher Benutzer sich durch eine virtuelle Welt bewegen, eine Maschine reparieren oder einen Parkour in einer Höhle durchlaufen können.",
+    "approach": "In einem Startraum werden die Nutzer von diesem kleinen Minion begrüßt und in das System eingeführt. Danach können man sich entscheiden, ob man in der 'Factory' einen kaputten Bagger mit einfachen Hilfswerkzeugen wieder funktionstüchtig machen will  oder in der 'Cave' einen spannenden und abwechslungsreichen Parkour mit verschiedenen Hindernissen durchlaufen will.",
+    "conclusion": "Mit diesem Projekt will die Gruppe VR näher an die Benutzer bringen und zeigen, dass dieses Technologie in Zukunft durchaus Potential hat. Ihre Simulation bringt ihnen den zweiten 2. Platz.",
+    "participants": [
+      "Nico Clasen",
+      "Hanno Goedecke",
+      "Samuel Schwenk",
+      "Leonardt Wagner",
+      "Rafael Wortmann"
+    ],
+    "year": "2019",
+    "placement": 2,
+    "votes": 14,
+    "media": ["./assets/thereality.png"]
+  }
+}
