@@ -1,8 +1,8 @@
 <template>
   <div id="app">
-    <app-navigation></app-navigation>
+    <app-navigation v-if="false"></app-navigation>
     <app-content></app-content>
-    <app-footer></app-footer>
+    <app-footer v-if="false"></app-footer>
   </div>
 </template>
 
@@ -12,6 +12,9 @@ import content from './layout/content/Content.vue'
 import footer from './layout/footer/Footer.vue'
 
 export default {
+  data: {
+
+  },
   components: {
     appNavigation: navigation,
     appContent: content,
