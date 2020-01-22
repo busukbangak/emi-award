@@ -1,7 +1,10 @@
 <template>
   <a-entity look-at="#gallery">
-    <a-plane width="0.6" height="0.5" color="#000"> </a-plane>
-    <a-gltf-model v-bind:src="'#' + getFrameModel(placement)"></a-gltf-model>
+    <!-- ProjektBild -->
+    <a-image width="0.6" height="0.5" v-bind:src="getImage()"></a-image>
+
+    <!-- Rahmen -->
+    <a-gltf-model v-bind:src="'#' + getFrameModel(project.placement)"></a-gltf-model>
   </a-entity>
 </template>
 
@@ -9,9 +12,14 @@
 export default {
   name: 'Entry',
     props: {
-      placement: Number
+      // Das Projekt
+      project: Object
     },
     methods: {
+      getImage() {
+        // Bekomme das Projektbild
+        return this.project.media[0];
+      },
       getFrameModel(placement) {
         // Bekomme den richtigen Rahmen je Platzierung
 

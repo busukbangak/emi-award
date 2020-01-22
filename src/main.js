@@ -14,6 +14,10 @@ Vue.config.ignoredElements = [
   'a-plane',
   'a-sphere',
   'a-cylinder',
+  'a-assets',
+  'a-asset-item',
+  'a-image',
+  'a-gltf-model',
 ]
 
 new Vue({

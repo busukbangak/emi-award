@@ -49,8 +49,110 @@
       "Rafael Wortmann"
     ],
     "year": "2019",
-    "placement": 2,
+    "placement": 3,
     "votes": 14,
     "media": ["./assets/thereality.png"]
+  },
+  "3": {
+    "title": "ABC",
+    "subtitle": "DEF",
+    "description": "GHI",
+    "topic": "JKL",
+    "approach": "LMN",
+    "conclusion": "OPQ",
+    "participants": [
+      "X",
+      "X",
+      "X"
+    ],
+    "year": "2019",
+    "placement": 0,
+    "votes": 14,
+    "media": ["./assets/demo.png"]
+  },
+  "4": {
+    "title": "ABC",
+    "subtitle": "DEF",
+    "description": "GHI",
+    "topic": "JKL",
+    "approach": "LMN",
+    "conclusion": "OPQ",
+    "participants": [
+      "X",
+      "X",
+      "X"
+    ],
+    "year": "2019",
+    "placement": 0,
+    "votes": 14,
+    "media": ["./assets/demo.png"]
+  },
+  "5": {
+    "title": "ABC",
+    "subtitle": "DEF",
+    "description": "GHI",
+    "topic": "JKL",
+    "approach": "LMN",
+    "conclusion": "OPQ",
+    "participants": [
+      "X",
+      "X",
+      "X"
+    ],
+    "year": "2019",
+    "placement": 0,
+    "votes": 14,
+    "media": ["./assets/demo.png"]
+  },
+  "6": {
+    "title": "ABC",
+    "subtitle": "DEF",
+    "description": "GHI",
+    "topic": "JKL",
+    "approach": "LMN",
+    "conclusion": "OPQ",
+    "participants": [
+      "X",
+      "X",
+      "X"
+    ],
+    "year": "2019",
+    "placement": 0,
+    "votes": 14,
+    "media": ["./assets/demo.png"]
+  },
+  "7": {
+    "title": "ABC",
+    "subtitle": "DEF",
+    "description": "GHI",
+    "topic": "JKL",
+    "approach": "LMN",
+    "conclusion": "OPQ",
+    "participants": [
+      "X",
+      "X",
+      "X"
+    ],
+    "year": "2019",
+    "placement": 0,
+    "votes": 14,
+    "media": ["./assets/demo.png"]
+  },
+  "8": {
+    "title": "ABC",
+    "subtitle": "DEF",
+    "description": "GHI",
+    "topic": "JKL",
+    "approach": "LMN",
+    "conclusion": "OPQ",
+    "participants": [
+      "X",
+      "X",
+      "X"
+    ],
+    "year": "2019",
+    "placement": 0,
+    "votes": 14,
+    "media": ["./assets/demo.png"]
   }
 }
