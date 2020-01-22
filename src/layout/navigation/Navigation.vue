@@ -1,14 +1,16 @@
 <template>
-  <nav class="w-full flex items-center justify-between flex-wrap bg-teal-500 p-6">
+  <nav class="fixed w-full flex items-center justify-between flex-wrap bg-teal-500 p-3">
     <!-- branding -->
     <div class="flex items-center flex-shrink-0 text-white mr-6">
-      <span class="font-semibold text-xl tracking-tight">EMI AWARD</span>
+      <span 
+        @click="navigateToHome" class="font-semibold text-xl tracking-tight cursor-pointer">EMI AWARD</span>
     </div>
+    <!-- branding end -->
 
     <!-- desktop navigation -->
     <div class="hidden lg:block">
       <div class="flex">
-        <!-- links -->
+        <!-- router links -->
         <ul class="flex">
           <li class="mr-6">
             <router-link class="text-teal-100 hover:text-gray-300" :to="{ name: 'home'}">HOME</router-link>
@@ -32,27 +34,32 @@
             >VR</router-link>
           </li>
         </ul>
+        <!-- router links end -->
 
         <!-- vertical line -->
         <div style="border-left: 1px solid white; height: 25px; margin-right: 1.5rem;"></div>
+        <!-- vertical line end -->
+
+        <!-- language section -->
         <!-- TODO: Add hover effect when hovering over langauge menu -->
         <div class="languageButton flex text-teal-100">
           <languageSvg />
           <dropdownSvg />
         </div>
-        <!-- language menu -->
         <div class="absolute languageMenu right-0">
           <ul class="mt-12 flex flex-col text-center bg-teal-500">
             <li
-              class="text-teal-100 hover:text-gray-300 cursor-pointer bg-teal-500 p-3 hover:bg-teal-400"
+              class="text-teal-100 hover:text-gray-300 cursor-pointer bg-teal-500 pt-3 pb-3 pl-2 pr-2 hover:bg-teal-400"
             >ENGLISH</li>
             <li
-              class="text-teal-100 hover:text-gray-300 cursor-pointer bg-teal-500 p-3 hover:bg-teal-400"
+              class="text-teal-100 hover:text-gray-300 cursor-pointer bg-teal-500 pt-3 pb-3 pl-2 pr-2 hover:bg-teal-400"
             >GERMAN</li>
           </ul>
         </div>
+        <!-- language section end -->
       </div>
     </div>
+    <!-- desktop navigation end -->
 
     <!-- mobile navigation -->
     <div class="block lg:hidden">
@@ -61,8 +68,17 @@
         @click="toggleMenuBar"
         class="cursor-pointer text-teal-100 hover:text-gray-300"
       />
+      <!-- burger menu end -->
 
-      <!-- menu overlay -->
+      <!-- menu backdrop -->
+      <div
+        @click="toggleMenuBar"
+        class="absolute w-screen h-screen bg-gray-700 fixed top-0 left-0 opacity-50"
+        :class="[isMenuBarOpen ? '' : 'hideOverlay']"
+      ></div>
+      <!-- menu backdrop end -->
+
+      <!-- menu sidebar -->
       <!-- TODO: Reset overlay menu state, when changing to desktop mode and back to mobile -->
       <!-- TODO: Content should be hidden, because it shows a scrollbar, which moves the layout abit -->
       <div
@@ -76,8 +92,9 @@
             @click="toggleMenuBar"
             class="cursor-pointer text-teal-100 hover:text-gray-300 relative top-16 right-0 ml-auto mt-6 mr-6"
           />
+          <!-- close button end-->
 
-          <!-- links -->
+          <!-- router links -->
           <ul class="flex flex-col text-center">
             <li @click="toggleMenuBar" class="mt-48">
               <router-link class="text-teal-100 hover:text-gray-300" :to="{ name: 'home'}">HOME</router-link>
@@ -101,19 +118,20 @@
               >VR</router-link>
             </li>
           </ul>
+          <!-- router links end-->
 
           <!-- vertical line -->
-          <div style="border-top: 1px solid white; width: 8rem; margin: 1.5rem auto"></div>
           <!-- TODO: Replace with tailwind -->
+          <div style="border-top: 1px solid white; width: 6rem; margin: 1.5rem auto"></div>
+          <!-- vertical line end-->
 
-          <!-- tools -->
+          <!-- language section -->
           <div class="languageButton flex text-teal-100 mx-auto relative" style="left: 10px;">
             <!-- TODO: Replace with tailwind -->
             <!-- TODO: Add hover effect when hovering over langauge menu -->
             <languageSvg />
             <dropdownSvg />
           </div>
-          <!-- language menu -->
           <div class="languageMenu">
             <ul class="flex flex-col text-center">
               <li
@@ -126,9 +144,13 @@
               >GERMAN</li>
             </ul>
           </div>
+          <!-- language section end -->
         </div>
       </div>
+      <!-- menu sidebar end-->
     </div>
+    <!-- mobile navigation end -->
+
   </nav>
 </template>
 
@@ -155,11 +177,15 @@ export default {
   },
   methods: {
     /**
-     * Toggeles the menu bar
+     * Toggles the menu bar
      */
     toggleMenuBar(event) {
       this.isMenuBarOpen = !this.isMenuBarOpen;
+    },
+    navigateToHome() {
+      this.$router.push('home');
     }
+
   }
 };
 </script>

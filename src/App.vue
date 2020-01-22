@@ -1,8 +1,7 @@
 <template>
   <div id="app">
-    <app-navigation class="fixed"></app-navigation>
-    <!-- TODO: Allign correctly on nav edge -->
-    <app-content style="padding-top: 5rem;"></app-content>
+    <app-navigation></app-navigation>
+    <app-content></app-content>
     <app-footer></app-footer>
   </div>
 </template>
