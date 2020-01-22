@@ -1,18 +1,31 @@
 <template>
   <div>
+    <!-- Uebersicht Szene -->
     <a-scene background="color: #FAFAFA">
-      <a-entity id="gallery" layout="type: circle; radius: 3; plane: xz;" position="0 0 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 30000; easing: linear">
-        <Plane />
-        <Plane />
-        <Plane />
-        <Plane />
-        <Plane />
-        <Plane />
-        <Plane />
-        <Plane />
-        <Plane />
-        <Plane />
+
+      <!-- Modele -->
+      <a-assets>
+        <a-asset-item id="frame_first" src="/assets/models/frames/frame_first.gltf"></a-asset-item>
+        <a-asset-item id="frame_second" src="/assets/models/frames/frame_second.gltf"></a-asset-item>
+        <a-asset-item id="frame_third" src="/assets/models/frames/frame_third.gltf"></a-asset-item>
+        <a-asset-item id="frame_standard" src="/assets/models/frames/frame_standard.gltf"></a-asset-item>
+      </a-assets>
+
+      <!-- Boden -->
+      <a-cylinder color="#616161" height="0.1" radius="3" position="0 -1 0" segments-radial="6"></a-cylinder>
+
+      <!-- Projekte -->
+      <a-entity id="gallery" layout="type: circle; radius: 2; plane: xz;" position="0 0 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 60000; easing: linear">
+        <Entry :placement="1"/>
+        <Entry :placement="2"/>
+        <Entry :placement="3"/>
+        <Entry :placement="0"/>
+        <Entry :placement="0"/>
+        <Entry :placement="0"/>
+        <Entry :placement="0"/>
       </a-entity>
+
+      <!-- Kamera -->
       <a-camera position="0 0 0"></a-camera>
     </a-scene>
   </div>
@@ -24,12 +37,12 @@ require('aframe-layout-component');
 require('aframe-look-at-component');
 
 import Box from "./components/Box"
-import Plane from "./components/Plane"
+import Entry from "./components/Entry"
 
 export default {
   components: {
     Box,
-    Plane
+    Entry
   },
   created: function () {
     var gallery = document.querySelector('#gallery');
