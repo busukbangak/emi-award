@@ -18,6 +18,8 @@ Vue.config.ignoredElements = [
   'a-asset-item',
   'a-image',
   'a-gltf-model',
+  'a-text',
+  'a-cursor'
 ]
 
 new Vue({

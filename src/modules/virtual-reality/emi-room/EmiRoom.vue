@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Uebersicht Szene -->
-    <a-scene background="color: #FAFAFA">
+    <a-scene background="color: #FAFAFA" cursor="rayOrigin: mouse" raycaster="objects: .clickable">
 
       <!-- Modele -->
       <a-assets>
@@ -10,6 +10,7 @@
         <a-asset-item id="frame_second" src="/assets/models/frames/frame_second.gltf"></a-asset-item>
         <a-asset-item id="frame_third" src="/assets/models/frames/frame_third.gltf"></a-asset-item>
         <a-asset-item id="frame_standard" src="/assets/models/frames/frame_standard.gltf"></a-asset-item>
+        <a-asset-item id="emi_pokal" src="/assets/models/emi_pokal.gltf"></a-asset-item>
 
         <!-- Buttons -->
         <a-asset-item id="button_project" src="/assets/models/buttons/button_project.gltf"></a-asset-item>
@@ -17,22 +18,18 @@
       </a-assets>
 
       <!-- Boden -->
-      <a-cylinder color="#616161" height="0.1" radius="3" position="0 -1 0" segments-radial="6"></a-cylinder>
+      <a-cylinder id="ground" color="#616161" height="0.1" radius="3" position="0 -1 0" segments-radial="6"></a-cylinder>
 
-      <!-- Projekte -->
-      <a-entity id="gallery" layout="type: circle; radius: 2; plane: xz;" position="0 0 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 80000; easing: linear">
-        <Entry v-for="project in projects" :project="project" :key="project._id"/>
-      </a-entity>
+      <!-- Uebersicht -->
+      <Uebersicht :projects="projects" v-if="uebersicht"/>
 
-      <!-- Buttons zum Auswaehlen des Jahres -->
-      <a-gltf-model look-at="#gallery" src="#button_year" :position="calcCirclePosition(3, 1*(Math.PI/8), 1.2)" animation__mouseenter="property: scale; to: 1.2 1.2 1.2; dur: 300; startEvents: mouseenter" animation__mouseleave="property: scale; to: 1.0 1.0 1.0; dur: 300; startEvents: mouseleave"></a-gltf-model>
-      <a-gltf-model look-at="#gallery" src="#button_year" :position="calcCirclePosition(3, 2*(Math.PI/8), 1.2)" animation__mouseenter="property: scale; to: 1.2 1.2 1.2; dur: 300; startEvents: mouseenter" animation__mouseleave="property: scale; to: 1.0 1.0 1.0; dur: 300; startEvents: mouseleave"></a-gltf-model>
-      <a-gltf-model look-at="#gallery" src="#button_year" :position="calcCirclePosition(3, 3*(Math.PI/8), 1.2)" animation__mouseenter="property: scale; to: 1.2 1.2 1.2; dur: 300; startEvents: mouseenter" animation__mouseleave="property: scale; to: 1.0 1.0 1.0; dur: 300; startEvents: mouseleave"></a-gltf-model>
-      <a-gltf-model look-at="#gallery" src="#button_year" :position="calcCirclePosition(3, 4*(Math.PI/8), 1.2)" animation__mouseenter="property: scale; to: 1.2 1.2 1.2; dur: 300; startEvents: mouseenter" animation__mouseleave="property: scale; to: 1.0 1.0 1.0; dur: 300; startEvents: mouseleave"></a-gltf-model>
-
+      <!-- Detail -->
+      <Detail :project="selectedProject" v-if="detail"/>
+      
       <!-- Kamera -->
-      <a-camera fov="60" position="0 0 0">
-        <a-cursor></a-cursor>
+      <a-camera fov="60" position="0 0 0" reverse-mouse-drag="true">
+        <a-cursor fuse="true" fuse-timeout="1000" position="0 0 -0.1" raycaster="objects: .clickable" geometry="primitive: ring; radiusInner: 0.002; radiusOuter: 0.003" material="color: red; shader: flat; opacity: 0.5" scale="1 1 1" animation="startEvents: fusing; property: scale; from: 1 1 1; to: 0.5 0.5 0.5; dur: 900" animation__out="startEvents: mouseleave; property: scale; to: 1 1 1; dur: 200">
+        </a-cursor>
       </a-camera>
     </a-scene>
   </div>
@@ -43,25 +40,92 @@ require('aframe');
 require('aframe-layout-component');
 require('aframe-look-at-component');
 
-import Box from "./components/Box"
-import Entry from "./components/Entry"
+import Uebersicht from "./components/Uebersicht"
+import Detail from "./components/Detail"
 import { mapGetters } from 'vuex'
 
 export default {
+  data: function () {
+    return {
+      uebersicht: true,
+      detail: false,
+      selectedProject: {}
+    }
+  },
   components: {
-    Box,
-    Entry
+    Uebersicht,
+    Detail
   },
   created: function () {
-    var gallery = document.querySelector('#gallery');
-    //gallery.setAttribute('position', '-2 1 -4');
+    // Referenz speichern
+    const _this = this; 
+
+    // Button Fokus Animation
+    AFRAME.registerComponent('scale-on-mouseenter', {
+      schema: {
+        to: {default: '1.2 1.2 1.2', type: 'vec3'}
+      },
+      init: function () {
+        var data = this.data;
+        var el = this.el;
+        this.el.addEventListener('mouseenter', function () {
+          el.setAttribute('animation', {property: 'scale', to: data.to, dur: '200'});
+        });
+      }
+    });
+
+    // Button De-Fokus Animation
+    AFRAME.registerComponent('scale-on-mouseleave', {
+      schema: {
+        to: {default: '1.0 1.0 1.0', type: 'vec3'}
+      },
+      init: function () {
+        var data = this.data;
+        var el = this.el;
+        this.el.addEventListener('mouseleave', function () {
+          el.setAttribute('animation', {property: 'scale', to: data.to, dur: '200'});
+        });
+      }
+    });
+
+    // Fokus Aktion fuer Jahres-Button
+    AFRAME.registerComponent('cursor-listener-year', {
+      init: function () {
+        var el = this.el;
+        el.addEventListener('click', function (evt) {
+          _this.uebersicht = false;
+          _this.detail = true;
+        });
+      }
+    });
+
+    // Fokus Aktion fuer Projekt-Button
+    AFRAME.registerComponent('cursor-listener-project', {
+      init: function () {
+        var el = this.el;
+
+        el.addEventListener('click', function (evt) {
+          _this.uebersicht = false;
+          _this.detail = true;
+          _this.selectedProject = _this.getProject(el.id);
+          console.log(_this.selectedProject);
+          
+        });
+      }
+    });
+
   },
   methods: {
-    calcCirclePosition: function(radius, angle, yPos) {
-      const xPos = radius*Math.sin(angle);
-      const zPos = radius*Math.cos(angle);
+    // Bekomme das Projekt
+    getProject: function(title) {
+      for (var p in this.projects) {
+        const project = this.projects[p];
+        if (project.title == title) {
+          return project;
+        }
+      }
 
-      return String(xPos)+' '+String(yPos)+' '+ String(zPos);
+      return undefined;
     }
   },
   computed: {

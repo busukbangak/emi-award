@@ -1,14 +1,13 @@
 <template>
   <a-entity look-at="#gallery">
     <!-- ProjektBild -->
-    <a-image width="0.6" height="0.5" v-bind:src="getImage()"></a-image>
+    <a-image width="0.6" height="0.5" :src="getImage()"></a-image>
 
     <!-- Rahmen -->
-    <a-gltf-model v-bind:src="'#' + getFrameModel(project.placement)"></a-gltf-model>
+    <a-gltf-model :src="'#' + getFrameModel(project.placement)"></a-gltf-model>
 
     <!-- Projekt Button -->
-    <a-gltf-model src="#button_project" position="0 -0.5 0" animation__mouseenter="property: scale; to: 1.2 1.2 1.2; dur: 300; startEvents: mouseenter" animation__mouseleave="property: scale; to: 1.0 1.0 1.0; dur: 300; startEvents: mouseleave"></a-gltf-model>
-
+    <a-gltf-model src="#button_project" class="clickable" :id="project.title" position="0 -0.5 0" scale-on-mouseenter scale-on-mouseleave cursor-listener-project></a-gltf-model>
   </a-entity>
 </template>
 
