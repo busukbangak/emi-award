@@ -102,7 +102,7 @@
           <!-- close button -->
           <closeSvg
             class="close cursor-pointer text-teal-100 hover:text-gray-300 relative top-16 right-0 ml-auto mt-6 mr-6"
-            @click="toggleMenuBar"
+            @click="toggleMenuBar($event);toggleLanguageMenu($event)"
           />
           <!-- close button end-->
 
@@ -209,6 +209,8 @@ export default {
     toggleLanguageMenu(event) {
       try {
         if (event.srcElement.className.includes("backdrop")) {
+          this.islanguageMenuOpen = false;
+        } else if (event.srcElement.className.baseVal.includes("close")) {
           this.islanguageMenuOpen = false;
         } else {
           this.islanguageMenuOpen = !this.islanguageMenuOpen;
