@@ -1,17 +1,19 @@
 <template>
   <nav class="fixed w-full flex items-center justify-between flex-wrap bg-teal-500 p-3">
     <!-- branding -->
-    <div class="flex items-center flex-shrink-0 text-white mr-6">
-      <span 
-        @click="navigateToHome" class="font-semibold text-xl tracking-tight cursor-pointer">EMI AWARD</span>
+    <div id="branding" class="flex items-center flex-shrink-0 text-white mr-6">
+      <span
+        @click="navigateToHome"
+        class="font-semibold text-xl tracking-tight cursor-pointer"
+      >EMI AWARD</span>
     </div>
     <!-- branding end -->
 
     <!-- desktop navigation -->
-    <div class="hidden lg:block">
+    <div id="desktopNavigation" class="hidden lg:block">
       <div class="flex">
         <!-- router links -->
-        <ul class="flex">
+        <ul class="routerLinks flex">
           <li class="mr-6">
             <router-link class="text-teal-100 hover:text-gray-300" :to="{ name: 'home'}">HOME</router-link>
           </li>
@@ -37,24 +39,34 @@
         <!-- router links end -->
 
         <!-- vertical line -->
-        <div style="border-left: 1px solid white; height: 25px; margin-right: 1.5rem;"></div>
+        <div
+          class="verticalLine"
+          style="border-left: 1px solid white; height: 25px; margin-right: 1.5rem;"
+        ></div>
         <!-- vertical line end -->
 
         <!-- language section -->
-        <!-- TODO: Add hover effect when hovering over langauge menu -->
-        <div class="languageButton flex text-teal-100">
-          <languageSvg />
-          <dropdownSvg />
-        </div>
-        <div class="absolute languageMenu right-0">
-          <ul class="mt-12 flex flex-col text-center bg-teal-500">
-            <li
-              class="text-teal-100 hover:text-gray-300 cursor-pointer bg-teal-500 pt-3 pb-3 pl-2 pr-2 hover:bg-teal-400"
-            >ENGLISH</li>
-            <li
-              class="text-teal-100 hover:text-gray-300 cursor-pointer bg-teal-500 pt-3 pb-3 pl-2 pr-2 hover:bg-teal-400"
-            >GERMAN</li>
-          </ul>
+        <div class="languageSection">
+          <div
+            class="languageButton flex text-teal-100 cursor-pointer hover:text-gray-300"
+            @click="toggleLanguageMenu"
+          >
+            <languageSvg :class="[islanguageMenuOpen ? 'languageMenuIsActive' : '']" />
+            <caretSvg :class="[islanguageMenuOpen ? 'rotateCaret' : 'transition']" />
+          </div>
+          <div
+            class="languageMenu absolute right-0"
+            :class="[islanguageMenuOpen ? '' : 'invisible']"
+          >
+            <ul class="mt-3 flex flex-col text-center bg-teal-500">
+              <li
+                class="text-teal-100 hover:text-gray-300 cursor-pointer bg-teal-500 pt-3 pb-3 pl-2 pr-2 hover:bg-teal-400"
+              >ENGLISH</li>
+              <li
+                class="text-teal-100 hover:text-gray-300 cursor-pointer bg-teal-500 pt-3 pb-3 pl-2 pr-2 hover:bg-teal-400"
+              >GERMAN</li>
+            </ul>
+          </div>
         </div>
         <!-- language section end -->
       </div>
@@ -65,16 +77,16 @@
     <div class="block lg:hidden">
       <!-- burger menu -->
       <burgerMenuSvg
+        class="burger-menu cursor-pointer text-teal-100 hover:text-gray-300"
         @click="toggleMenuBar"
-        class="cursor-pointer text-teal-100 hover:text-gray-300"
       />
       <!-- burger menu end -->
 
       <!-- menu backdrop -->
       <div
-        @click="toggleMenuBar"
-        class="absolute w-screen h-screen bg-gray-700 fixed top-0 left-0 opacity-50"
-        :class="[isMenuBarOpen ? '' : 'hideOverlay']"
+        class="backdrop absolute w-screen h-screen bg-gray-700 fixed top-0 left-0 opacity-50"
+        :class="[isMenuBarOpen ? '' : 'hideSidebar']"
+        @click="toggleMenuBar($event);toggleLanguageMenu($event)"
       ></div>
       <!-- menu backdrop end -->
 
@@ -82,20 +94,20 @@
       <!-- TODO: Reset overlay menu state, when changing to desktop mode and back to mobile -->
       <!-- TODO: Content should be hidden, because it shows a scrollbar, which moves the layout abit -->
       <div
-        id="menuOverlay"
-        class="w-screen h-screen bg-teal-500 fixed top-0 right-0 sm:w-64 lg:w-0"
-        :class="[isMenuBarOpen ? '' : 'hideOverlay']"
+        id="sidebar"
+        class="transition w-screen h-screen bg-teal-500 fixed top-0 right-0 sm:w-64 lg:w-0"
+        :class="[isMenuBarOpen ? '' : 'hideSidebar']"
       >
         <div class="flex flex-col relative">
           <!-- close button -->
           <closeSvg
+            class="close cursor-pointer text-teal-100 hover:text-gray-300 relative top-16 right-0 ml-auto mt-6 mr-6"
             @click="toggleMenuBar"
-            class="cursor-pointer text-teal-100 hover:text-gray-300 relative top-16 right-0 ml-auto mt-6 mr-6"
           />
           <!-- close button end-->
 
           <!-- router links -->
-          <ul class="flex flex-col text-center">
+          <ul class="routerLinks flex flex-col text-center">
             <li @click="toggleMenuBar" class="mt-48">
               <router-link class="text-teal-100 hover:text-gray-300" :to="{ name: 'home'}">HOME</router-link>
             </li>
@@ -120,29 +132,35 @@
           </ul>
           <!-- router links end-->
 
-          <!-- vertical line -->
-          <!-- TODO: Replace with tailwind -->
-          <div style="border-top: 1px solid white; width: 6rem; margin: 1.5rem auto"></div>
-          <!-- vertical line end-->
+          <!-- horizontal line -->
+          <div
+            class="horizontalLine w-24 mt-6 mr-auto ml-auto mb-6"
+            style="border-bottom: 1px solid #e6fffa;"
+          ></div>
+          <!-- horizontal line end-->
 
           <!-- language section -->
-          <div class="languageButton flex text-teal-100 mx-auto relative" style="left: 10px;">
-            <!-- TODO: Replace with tailwind -->
-            <!-- TODO: Add hover effect when hovering over langauge menu -->
-            <languageSvg />
-            <dropdownSvg />
-          </div>
-          <div class="languageMenu">
-            <ul class="flex flex-col text-center">
-              <li
-                @click="toggleMenuBar"
-                class="mt-6 text-teal-100 hover:text-gray-300 cursor-pointer"
-              >ENGLISH</li>
-              <li
-                @click="toggleMenuBar"
-                class="mt-6 text-teal-100 hover:text-gray-300 cursor-pointer"
-              >GERMAN</li>
-            </ul>
+          <div class="languageSection mx-auto">
+            <div
+              class="languageButton flex text-teal-100 relative cursor-pointer hover:text-gray-300"
+              style="left: 21px;"
+              @click="toggleLanguageMenu"
+            >
+              <languageSvg :class="[islanguageMenuOpen ? 'languageMenuIsActive' : '']" />
+              <caretSvg :class="[islanguageMenuOpen ? 'rotateCaret' : 'transition']" />
+            </div>
+            <div class="languageMenu" :class="[islanguageMenuOpen ? '' : 'invisible']">
+              <ul class="flex flex-col text-center">
+                <li
+                  class="mt-6 text-teal-100 hover:text-gray-300 cursor-pointer"
+                  @click="toggleMenuBar($event); toggleLanguageMenu($event);"
+                >ENGLISH</li>
+                <li
+                  class="mt-6 text-teal-100 hover:text-gray-300 cursor-pointer"
+                  @click="toggleMenuBar($event); toggleLanguageMenu($event);"
+                >GERMAN</li>
+              </ul>
+            </div>
           </div>
           <!-- language section end -->
         </div>
@@ -150,21 +168,20 @@
       <!-- menu sidebar end-->
     </div>
     <!-- mobile navigation end -->
-
   </nav>
 </template>
 
 <script>
 import burgerMenuSvg from "../../assets/burgermenu.svg?inline";
 import languageSvg from "../../assets/language.svg?inline";
-import dropdownSvg from "../../assets/dropdown.svg?inline";
+import caretSvg from "../../assets/caret.svg?inline";
 import closeSvg from "../../assets/close.svg?inline";
 
 export default {
   components: {
     burgerMenuSvg,
     languageSvg,
-    dropdownSvg,
+    caretSvg,
     closeSvg
   },
   data() {
@@ -172,7 +189,11 @@ export default {
       /**
        * Helper variable to check if the menu bar should be shown or not
        */
-      isMenuBarOpen: false
+      isMenuBarOpen: false,
+      /**
+       * Helper variable to check if the language menu should be shown or not
+       */
+      islanguageMenuOpen: false
     };
   },
   methods: {
@@ -182,36 +203,53 @@ export default {
     toggleMenuBar(event) {
       this.isMenuBarOpen = !this.isMenuBarOpen;
     },
+    /**
+     * Toggles the language menu
+     */
+    toggleLanguageMenu(event) {
+      try {
+        if (event.srcElement.className.includes("backdrop")) {
+          this.islanguageMenuOpen = false;
+        } else {
+          this.islanguageMenuOpen = !this.islanguageMenuOpen;
+        }
+      } catch (e) {
+        this.islanguageMenuOpen = !this.islanguageMenuOpen;
+      }
+    },
+    /**
+     * Will navigate to the home page
+     */
     navigateToHome() {
-      this.$router.push('home');
+      if (this.$router.currentRoute.name !== "home") {
+        this.$router.push("home");
+      }
     }
-
   }
 };
 </script>
 
 <style lang="scss" scoped>
 .router-link-active {
-  border-bottom: solid white 2px;
+  border-bottom: solid #e6fffa 2px;
 }
 
-.hideOverlay {
-  width: 0 !important;
-}
-
-#menuOverlay {
+.transition {
   transition: 0.5s;
 }
 
-.languageMenu {
-  display: none;
-
-  &:hover {
-    display: block;
-  }
+.languageMenuIsActive {
+  color: #e2e8f0;
 }
 
-.languageButton:hover + .languageMenu {
-  display: block;
+.hideSidebar {
+  width: 0;
+}
+
+.rotateCaret {
+  color: #e2e8f0;
+  transform: rotate(180deg);
+  transform-origin: center center;
+  transition: 0.5s;
 }
 </style>
