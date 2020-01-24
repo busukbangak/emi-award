@@ -34,9 +34,12 @@ export default {
 
       // Basis, damit der erste Button im Sichtbereich des Benutzers ist
       const basis = (Math.PI);
+
+      // Berechne die x und z Position
       const xPos = radius*Math.sin(angle+basis);
       const zPos = radius*Math.cos(angle+basis);
 
+      // Gebe die Position als String zurück
       return String(xPos)+' '+String(yPos)+' '+ String(zPos);
     }
   }

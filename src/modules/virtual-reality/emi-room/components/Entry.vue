@@ -1,5 +1,5 @@
 <template>
-  <a-entity look-at="#gallery">
+  <a-entity look-at="#zero">
     <!-- ProjektBild -->
     <a-image width="0.6" height="0.5" :src="getImage()"></a-image>
 
@@ -19,11 +19,11 @@ export default {
       project: Object
     },
     methods: {
-      getImage() {
+      getImage: function() {
         // Bekomme das Projektbild
         return this.project.media[0];
       },
-      getFrameModel(placement) {
+      getFrameModel: function(placement) {
         // Bekomme den richtigen Rahmen je Platzierung
 
         if (placement == 1) {

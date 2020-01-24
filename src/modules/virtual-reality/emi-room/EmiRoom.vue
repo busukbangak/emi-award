@@ -3,13 +3,16 @@
     <!-- Uebersicht Szene -->
     <a-scene background="color: #FAFAFA" cursor="rayOrigin: mouse" raycaster="objects: .clickable">
 
-      <!-- Modele -->
+      <!-- Modelle -->
       <a-assets>
         <!-- Rahmen -->
         <a-asset-item id="frame_first" src="/assets/models/frames/frame_first.gltf"></a-asset-item>
         <a-asset-item id="frame_second" src="/assets/models/frames/frame_second.gltf"></a-asset-item>
         <a-asset-item id="frame_third" src="/assets/models/frames/frame_third.gltf"></a-asset-item>
         <a-asset-item id="frame_standard" src="/assets/models/frames/frame_standard.gltf"></a-asset-item>
+        <a-asset-item id="frame_content" src="/assets/models/frames/frame_content.gltf"></a-asset-item>
+
+        <!-- Modelle -->
         <a-asset-item id="emi_pokal" src="/assets/models/emi_pokal.gltf"></a-asset-item>
 
         <!-- Buttons -->
@@ -25,6 +28,9 @@
 
       <!-- Detail -->
       <Detail :project="selectedProject" v-if="detail"/>
+
+      <!-- Nullpunkt -->
+      <a-entity id="zero" position="0.0 0.0 0.0" />
       
       <!-- Kamera -->
       <a-camera fov="60" position="0 0 0" reverse-mouse-drag="true">
@@ -110,6 +116,18 @@ export default {
           _this.selectedProject = _this.getProject(el.id);
           console.log(_this.selectedProject);
           
+        });
+      }
+    });
+
+    // Fokus Aktion fuer Zurueckbutton
+    AFRAME.registerComponent('cursor-listener-back', {
+      init: function () {
+        var el = this.el;
+
+        el.addEventListener('click', function (evt) {
+          _this.uebersicht = true;
+          _this.detail = false;
         });
       }
     });
