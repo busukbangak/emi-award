@@ -4,7 +4,7 @@
       <div class="circleStep z-10" style=" position: relative;">
         <p class="stepNumber">{{stepIndex}}</p>
       </div>
-      <img class="imageFrame" style="width: 300px; height: 200px; position: relative; object-fit: cover;" :src="stepImage" />
+      <img class="imageFrame" style="width: 400px; height: 300px; position: relative; object-fit: cover;" :src="stepImage" />
     </div>
     <div class="w-full overflow-hidden lg:w-1/2">
       <p class="text-center lg:text-left mt-8">
