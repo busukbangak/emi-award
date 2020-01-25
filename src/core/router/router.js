@@ -1,7 +1,7 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
 
-import Home from '../../modules/home/Home.vue'
+import LandingPage from '../../modules/landing-page/LandingPage.vue'
 import ProjectOverview from '../../modules/project-overview/ProjectOverview.vue'
 import ProjectDetail from '../../modules/project-detail/ProjectDetail.vue'
 import VirtualReality from '../../modules/virtual-reality/VirtualReality.vue'
@@ -11,7 +11,7 @@ Vue.use(VueRouter)
 const routes = [{
         path: '/home',
         name: 'home',
-        component: Home
+        component: LandingPage
     },
     {
         path: '/projectOverview',
