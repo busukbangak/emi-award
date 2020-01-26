@@ -4,19 +4,25 @@
     <a-image width="0.6" height="0.5" :src="getImage()"></a-image>
 
     <!-- Rahmen -->
-    <a-gltf-model :src="'#' + getFrameModel(project.placement)"></a-gltf-model>
-
+    <Frame :placement="project.placement" />
+    
     <!-- Projekt Button -->
     <a-gltf-model src="#button_project" class="clickable" :id="project.title" position="0 -0.5 0" scale-on-mouseenter scale-on-mouseleave cursor-listener-project></a-gltf-model>
   </a-entity>
 </template>
 
 <script>
+import Frame from "./Frame"
+
 export default {
+
   name: 'Entry',
     props: {
       // Das Projekt
       project: Object
+    },
+    components: {
+      Frame
     },
     methods: {
       getImage: function() {

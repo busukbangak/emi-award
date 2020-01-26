@@ -1,28 +1,30 @@
 <template>
   <a-entity>
     <!-- Projekte -->
-    <a-entity id="gallery" layout="type: circle; radius: 2; plane: xz;" position="0 0 0" rotation="0 90 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 90000; easing: linear">
+    <a-entity id="gallery" layout="type: circle; radius: 2; plane: xz;" position="0 1.6 0" rotation="0 90 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 90000; easing: linear">
       <Entry v-for="project in projects" :project="project" :key="project._id"/>
     </a-entity>
 
     <!-- Buttons zum Auswaehlen des Jahres -->
-    <ButtonYear v-for="(year, index) in years" :year="year" :key="year._id" :position="calcCirclePosition(3, index*(-Math.PI/8), 1.2)" />
+    <ButtonYear v-for="(year, index) in years" :key="year._id" :year="year" :selectedYear="selectedYear" :position="calcCirclePosition(3, index*(-Math.PI/8), 2.8)"/>
   </a-entity>
 </template>
 
 <script>
-import Entry from "./Entry"
-import ButtonYear from "./ButtonYear"
+import Entry from "../components/Entry"
+import ButtonYear from "../components/ButtonYear"
 
 export default {
   name: 'Uebersicht',
-  data: function () {
-    return {
-      years: [2016, 2017, 2018, 2019, 2020]
-    }
-  },
   props: {
-    projects: Object
+    // Projekte
+    projects: Object,
+
+    // Projektjahre
+    years: Array,
+
+    // Ausgewaeltes Projektjahr
+    selectedYear: Number
   },
   components: {
     Entry,

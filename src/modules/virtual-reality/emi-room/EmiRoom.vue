@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div style="position: absolute; height: 100%; width: 100%;">
     <!-- Uebersicht Szene -->
     <a-scene background="color: #FAFAFA" cursor="rayOrigin: mouse" raycaster="objects: .clickable">
 
@@ -21,19 +21,19 @@
       </a-assets>
 
       <!-- Boden -->
-      <a-cylinder id="ground" color="#616161" height="0.1" radius="3" position="0 -1 0" segments-radial="6"></a-cylinder>
+      <a-cylinder id="ground" color="#616161" height="0.1" radius="4" position="0 0 0" segments-radial="12"></a-cylinder>
 
       <!-- Uebersicht -->
-      <Uebersicht :projects="projects" v-if="uebersicht"/>
+      <Uebersicht :projects="projects" :years="years" :selectedYear="selectedYear" v-if="uebersicht"/>
 
       <!-- Detail -->
       <Detail :project="selectedProject" v-if="detail"/>
 
       <!-- Nullpunkt -->
-      <a-entity id="zero" position="0.0 0.0 0.0" />
+      <a-entity id="zero" position="0.0 1.6 0.0" />
       
       <!-- Kamera -->
-      <a-camera fov="60" position="0 0 0" reverse-mouse-drag="true">
+      <a-camera look-controls fov="60" position="0 1.6 0" reverse-mouse-drag="true">
         <a-cursor fuse="true" fuse-timeout="1000" position="0 0 -0.1" raycaster="objects: .clickable" geometry="primitive: ring; radiusInner: 0.002; radiusOuter: 0.003" material="color: red; shader: flat; opacity: 0.5" scale="1 1 1" animation="startEvents: fusing; property: scale; from: 1 1 1; to: 0.5 0.5 0.5; dur: 900" animation__out="startEvents: mouseleave; property: scale; to: 1 1 1; dur: 200">
         </a-cursor>
       </a-camera>
@@ -46,16 +46,27 @@ require('aframe');
 require('aframe-layout-component');
 require('aframe-look-at-component');
 
-import Uebersicht from "./components/Uebersicht"
-import Detail from "./components/Detail"
+import Uebersicht from "./rooms/Uebersicht"
+import Detail from "./rooms/Detail"
 import { mapGetters } from 'vuex'
 
 export default {
   data: function () {
     return {
+      // Uebersicht Raum
       uebersicht: true,
+
+      // Detail Raum
       detail: false,
-      selectedProject: {}
+
+      // Ausgewaeltes Projekt
+      selectedProject: {},
+
+      // Verschiedene Projektjahre 
+      years: [2020, 2019, 2018, 2017, 2016],
+
+      // Ausgewaeltes Projektjahr
+      selectedYear: Number
     }
   },
   components: {
@@ -65,6 +76,9 @@ export default {
   created: function () {
     // Referenz speichern
     const _this = this; 
+
+    // Jahr setzen
+    _this.selectedYear = _this.years[0];
 
     // Button Fokus Animation
     AFRAME.registerComponent('scale-on-mouseenter', {
@@ -99,8 +113,7 @@ export default {
       init: function () {
         var el = this.el;
         el.addEventListener('click', function (evt) {
-          _this.uebersicht = false;
-          _this.detail = true;
+          _this.selectedYear = parseInt(el.id);
         });
       }
     });
@@ -114,8 +127,6 @@ export default {
           _this.uebersicht = false;
           _this.detail = true;
           _this.selectedProject = _this.getProject(el.id);
-          console.log(_this.selectedProject);
-          
         });
       }
     });

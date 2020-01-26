@@ -4,26 +4,31 @@
     <a-image width="1" height="0.751" :src="image"></a-image>
 
     <!-- Rahmen -->
-    <a-gltf-model src="#frame_standard" scale="1.7 1.7 1.7"></a-gltf-model>
+    <Frame :placement="placement" scale="1.7 1.7 1.7" />
+
+    <!-- Buttons -->
+    <a-cylinder class="clickable" id="gallery-left-control" position="0.9 0 0" rotation="0 90 90" color="#616161" segments-radial="3" height="0.1" radius="0.15" scale-on-mouseenter scale-on-mouseleave></a-cylinder>
+    <a-cylinder class="clickable" id="gallery-right-control" position="-0.861 0 0" rotation="0 -90 90" color="#616161" segments-radial="3" height="0.1" radius="0.15" scale-on-mouseenter scale-on-mouseleave></a-cylinder>
   </a-entity>
 </template>
 
 <script>
-import AutoImage from "./AutoImage"
+import Frame from "./Frame"
 
 export default {
   name: 'PictureGallery',
   props: {
-    image: String
+    // Galeriebild
+    image: String,
+
+    // Platzierung des Projektes
+    placement: Number
   },
-  created: function () {
-    
-  },
+  created: function () {},
   components: {
-    AutoImage
+    Frame
   },
-  methods: {
-  }
+  methods: {}
 }
 
 </script>
