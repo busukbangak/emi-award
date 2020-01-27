@@ -42,7 +42,7 @@ export default {
       const zPos = radius*Math.cos(angle+basis);
 
       // Gebe die Position als String zurück
-      return String(xPos)+' '+String(yPos)+' '+ String(zPos);
+      return String(xPos) + ' ' + String(yPos) + ' ' + String(zPos);
     }
   }
 }

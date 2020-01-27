@@ -2,16 +2,74 @@
   <a-entity look-at="#zero">
     <!-- Rahmen -->
     <a-gltf-model src="#frame_content" scale="0.15 0.15 0.15"></a-gltf-model>
+
+    <!-- Beschreibung -->
+    <a-gltf-model src="#tags" scale="0.7 0.7 0.7" position="-0.55 0.55 0.02">
+      <a-text position="0 0 0.02" value="Beschreibung" color="black" align="center" width="2"></a-text>
+    </a-gltf-model>
+
+    <a-text :value="description" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="left" baseline="top" width="1.6" wrap-count="60" position="-0.76 0.45 0.05"></a-text>
+
+    <!-- Kategorien -->
+    <a-gltf-model src="#tags" scale="0.7 0.7 0.7"  position="-0.55 0.15 0.02">
+      <a-text position="0 0 0.02" value="Kategorien" color="black" align="center" width="2"></a-text>
+    </a-gltf-model>
+
+    <a-text value="VR, Game, Online" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="left" baseline="top" width="1.6" wrap-count="60" position="-0.76 0.05 0.05"></a-text>
+
+    <!-- Thema -->
+    <a-gltf-model src="#tags" scale="0.7 0.7 0.7"  position="-0.55 -0.1 0.02">
+      <a-text position="0 0 0.02" value="Thema" color="black" align="center" width="2"></a-text>
+    </a-gltf-model>
+
+    <a-text value="Digitale Mündigkeit" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="left" baseline="top" width="1.6" wrap-count="60" position="-0.76 -0.2 0.05"></a-text>
+
+    <!-- Jahr -->
+    <a-gltf-model src="#tags" scale="0.7 0.7 0.7"  position="-0.55 -0.35 0.02">
+      <a-text position="0 0 0.02" value="Jahr" color="black" align="center" width="2"></a-text>
+    </a-gltf-model>
+
+    <a-text :value="year" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="left" baseline="top" width="1.6" wrap-count="60" position="-0.76 -0.45 0.05"></a-text>
+
+
+    <!-- Team -->
+    <a-gltf-model v-for="(member, index) in members" :key="member._id" src="#member" scale="0.7 0.7 0.7" :position="calcMemberPosition(index)">
+      <a-plane color="black" width="0.94" height="0.3" position="0.0 0.6 0.0">
+        <a-text :value="member" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="center" width="1.0" wrap-count="20" position="0.0 0.0 0.01"></a-text>
+      </a-plane>
+    </a-gltf-model>
   </a-entity>
 </template>
 
 <script>
 export default {
   name: 'ContentFrame',
-  props: {},
+  props: {
+    // Beschreibung des Projektes
+    description: String,
+
+    // Jahr
+    year: String,
+
+    // Mitglieder
+    members: Array
+  },
   created: function () {},
   components: {},
-  methods: {}
+  methods: {
+    calcMemberPosition: function(index) {
+      // Berechne die Position der Mitglieder
+
+      // Platz zwischen Figuren
+      const space = 0.7;
+
+      // Berechne die x Position der Figuren, diese werden mittig platziert
+      const xPos = -(((this.members.length-1)/2)*space)+index*space;
+
+      // Gebe die Position als String zurück
+      return String(xPos) + ' ' + String(-1.57) + ' ' + String(0.0);
+    }
+  }
 }
 
 </script>

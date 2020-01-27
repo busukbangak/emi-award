@@ -23,7 +23,7 @@ export default {
   },
   methods: {
     isSelected: function(year, selectedYear) {
-      // Makiere ausgewaelten Button
+      // Markiere ausgewaehlten Button
       if (year == selectedYear) {
         return true;
       }else {

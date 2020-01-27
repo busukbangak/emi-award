@@ -4,7 +4,7 @@
     <a-text position="0 2.6 -3.0" :value="project.title" color="black" align="center" width="10"></a-text>
 
     <!-- Bildergalerie -->
-    <PictureGallery :image="getImage()" :placement="project.placement" :position="calcCirclePosition(2, Math.PI/(2.2), 1.8)"/>
+    <PictureGallery :images="project.media" :placement="project.placement" :bus="bus" :position="calcCirclePosition(2, Math.PI/(2.2), 1.8)"/>
 
     <!-- 3-D Modell -->
     <a-entity :position="calcCirclePosition(2.5, 0, 0.1)">
@@ -17,7 +17,7 @@
     </a-entity> 
 
     <!-- Bildergalerie -->
-    <ContentFrame :position="calcCirclePosition(2, Math.PI/(-2.2), 1.8)"/>
+    <ContentFrame :description="project.description" :year="project.year" :members="project.participants" :position="calcCirclePosition(2, Math.PI/(-2.2), 1.8)"/>
 
     <!-- Zurueckbutton -->
     <a-gltf-model class="clickable" look-at="#zero" src="#button_year" scale="0.5 0.5 0.5" :position="calcCirclePosition(1.5, 0, 0.25)" scale-on-mouseenter="to: 0.7 0.7 0.7" scale-on-mouseleave="to: 0.5 0.5 0.5" cursor-listener-back>
@@ -34,7 +34,10 @@ export default {
   name: 'Detail',
   props: {
     // Projekt
-    project: Object
+    project: Object,
+
+    // Datenleitung 
+    bus: Object
   },
   components: {
     PictureGallery,
@@ -52,12 +55,8 @@ export default {
       const zPos = radius*Math.cos(angle+basis);
 
       // Gebe die Position als String zurück
-      return String(xPos)+' '+String(yPos)+' '+ String(zPos);
-    },
-    getImage: function() {
-      // Bekomme das Projektbild
-      return this.project.media[0];
-    },
+      return String(xPos) + ' ' + String(yPos) + ' ' + String(zPos);
+    }
   }
 }
 </script>

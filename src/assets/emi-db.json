@@ -9,12 +9,14 @@
     "participants": [
       "Raimund Canzler",
       "Finn Karsten",
+      "Anna-Tabea Manske",
+      "Anna-Tabea Manske",
       "Anna-Tabea Manske"
     ],
     "year": "2019",
     "placement": 1,
     "votes": 45,
-    "media": ["./assets/virtualwear.jpg"]
+    "media": ["./assets/virtualwear.jpg", "./assets/demo.png", "./assets/demo.png", "./assets/demo.png", "./assets/demo.png", "./assets/demo.png", "./assets/demo.png"]
   },
   "1": {
     "title": "AR im Echten Leben",

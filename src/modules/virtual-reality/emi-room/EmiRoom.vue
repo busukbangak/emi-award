@@ -14,10 +14,15 @@
 
         <!-- Modelle -->
         <a-asset-item id="emi_pokal" src="/assets/models/emi_pokal.gltf"></a-asset-item>
+        <a-asset-item id="tags" src="/assets/models/tags.gltf"></a-asset-item>
+        <a-asset-item id="member" src="/assets/models/member.gltf"></a-asset-item>
 
         <!-- Buttons -->
         <a-asset-item id="button_project" src="/assets/models/buttons/button_project.gltf"></a-asset-item>
         <a-asset-item id="button_year" src="/assets/models/buttons/button_year.gltf"></a-asset-item>
+
+        <!-- Bilder -->
+        <img id="banner_name" src="/assets/banner_name.png">
       </a-assets>
 
       <!-- Boden -->
@@ -27,7 +32,7 @@
       <Uebersicht :projects="projects" :years="years" :selectedYear="selectedYear" v-if="uebersicht"/>
 
       <!-- Detail -->
-      <Detail :project="selectedProject" v-if="detail"/>
+      <Detail :project="selectedProject" :bus="bus" v-if="detail"/>
 
       <!-- Nullpunkt -->
       <a-entity id="zero" position="0.0 1.6 0.0" />
@@ -46,6 +51,7 @@ require('aframe');
 require('aframe-layout-component');
 require('aframe-look-at-component');
 
+import Vue from 'vue';
 import Uebersicht from "./rooms/Uebersicht"
 import Detail from "./rooms/Detail"
 import { mapGetters } from 'vuex'
@@ -66,7 +72,10 @@ export default {
       years: [2020, 2019, 2018, 2017, 2016],
 
       // Ausgewaeltes Projektjahr
-      selectedYear: Number
+      selectedYear: Number,
+
+      // Bus fuer Kommunikation
+      bus: new Vue()
     }
   },
   components: {
@@ -143,6 +152,35 @@ export default {
       }
     });
 
+    //
+    // Bildergalerie in Detail
+    //
+
+    // Aktion fuer Vorschaubilder
+    AFRAME.registerComponent('cursor-listener-preview', {
+      init: function () {
+        var el = this.el;
+
+        el.addEventListener('click', function (evt) {
+          _this.bus.$emit('selectPreview', el.id);
+        });
+      }
+    });
+
+    // Aktion fuer rechten Galerie-Pfeil
+    AFRAME.registerComponent('cursor-listener-gallery-buttons', {
+      init: function () {
+        var el = this.el;
+
+        el.addEventListener('click', function (evt) {
+          if (el.id === 'gallery-right-control') {
+            _this.bus.$emit('gallery-control', 1);
+          }else {
+            _this.bus.$emit('gallery-control', -1);
+          }
+        });
+      }
+    });
   },
   methods: {
     // Bekomme das Projekt
