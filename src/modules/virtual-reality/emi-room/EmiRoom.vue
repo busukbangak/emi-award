@@ -1,7 +1,7 @@
 <template>
   <div style="position: absolute; height: 100%; width: 100%;">
     <!-- Uebersicht Szene -->
-    <a-scene background="color: #FAFAFA" cursor="rayOrigin: mouse" raycaster="objects: .clickable">
+    <a-scene loading-screen="dotsColor: white; backgroundColor: black;" background="color: #FAFAFA" cursor="rayOrigin: mouse" raycaster="objects: .clickable">
 
       <!-- Modelle -->
       <a-assets>
@@ -20,25 +20,22 @@
         <!-- Buttons -->
         <a-asset-item id="button_project" src="/assets/models/buttons/button_project.gltf"></a-asset-item>
         <a-asset-item id="button_year" src="/assets/models/buttons/button_year.gltf"></a-asset-item>
-
-        <!-- Bilder -->
-        <img id="banner_name" src="/assets/banner_name.png">
       </a-assets>
 
       <!-- Boden -->
       <a-cylinder id="ground" color="#616161" height="0.1" radius="4" position="0 0 0" segments-radial="12"></a-cylinder>
 
       <!-- Uebersicht -->
-      <Uebersicht :projects="projects" :years="years" :selectedYear="selectedYear" v-if="uebersicht"/>
+      <Uebersicht :projects="projects" :years="years" :selectedYear="selectedYear" :rotation="setRotation()" v-if="uebersicht"/>
 
       <!-- Detail -->
-      <Detail :project="selectedProject" :bus="bus" v-if="detail"/>
+      <Detail :project="selectedProject" :bus="bus" :rotation="setRotation()" v-if="detail"/>
 
       <!-- Nullpunkt -->
       <a-entity id="zero" position="0.0 1.6 0.0" />
       
       <!-- Kamera -->
-      <a-camera look-controls fov="60" position="0 1.6 0" reverse-mouse-drag="true">
+      <a-camera id="camera" look-controls fov="60" position="0 1.6 0" reverse-mouse-drag="true">
         <a-cursor fuse="true" fuse-timeout="1000" position="0 0 -0.1" raycaster="objects: .clickable" geometry="primitive: ring; radiusInner: 0.002; radiusOuter: 0.003" material="color: red; shader: flat; opacity: 0.5" scale="1 1 1" animation="startEvents: fusing; property: scale; from: 1 1 1; to: 0.5 0.5 0.5; dur: 900" animation__out="startEvents: mouseleave; property: scale; to: 1 1 1; dur: 200">
         </a-cursor>
       </a-camera>
@@ -193,6 +190,14 @@ export default {
       }
 
       return undefined;
+    },
+    setRotation: function() {
+      // Richte den Raum der Kamera aus
+      if (document.getElementById('camera') != null) {
+        return '0 ' + String(document.getElementById('camera').getAttribute('rotation').y) + ' 0';
+      }else {
+        return '0 0 0';
+      }
     }
   },
   computed: {
