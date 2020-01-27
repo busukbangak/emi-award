@@ -31,7 +31,6 @@
 
     <a-text :value="year" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="left" baseline="top" width="1.6" wrap-count="60" position="-0.76 -0.45 0.05"></a-text>
 
-
     <!-- Team -->
     <a-gltf-model v-for="(member, index) in members" :key="member._id" src="#member" scale="0.7 0.7 0.7" :position="calcMemberPosition(index)">
       <a-plane color="black" width="0.94" height="0.3" position="0.0 0.6 0.0">

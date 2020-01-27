@@ -16,6 +16,7 @@
         <a-asset-item id="emi_pokal" src="/assets/models/emi_pokal.gltf"></a-asset-item>
         <a-asset-item id="tags" src="/assets/models/tags.gltf"></a-asset-item>
         <a-asset-item id="member" src="/assets/models/member.gltf"></a-asset-item>
+        <a-asset-item id="arrow" src="/assets/models/arrow.gltf"></a-asset-item>
 
         <!-- Buttons -->
         <a-asset-item id="button_project" src="/assets/models/buttons/button_project.gltf"></a-asset-item>
