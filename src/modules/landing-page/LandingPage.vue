@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-wrap overflow-hidden">
-    <div class="w-full overflow-hidden" style="height: 500px; background-color:gray;">
-      <img src="../../assets/herobanner.png" style="object-fit: cover; width: 100%; height:100%;"/>
+    <div class="w-full overflow-hidden" style="height: 500px; background-color:#343434;">
+      <img src="../../assets/herobanner.png" style="object-fit: cover; width: 100%; height:100%;" />
     </div>
     <div class="flex flex-wrap overflow-hidden" style="width: 74%; margin: auto;">
       <div class="w-full overflow-hidden">
@@ -36,7 +36,7 @@ import { mapGetters } from "vuex";
 import appTextSection from "../../shared/components/TextSection.vue";
 import appSeperator from "../../shared/components/Seperator.vue";
 import appProcedureSection from "./components/ProcedureSection/ProcedureSection.vue";
-import appGallery from "../../shared/components/Gallery.vue"
+import appGallery from "../../shared/components/Gallery.vue";
 
 export default {
   components: {

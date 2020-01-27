@@ -22,7 +22,7 @@ export default {
           stepText: "Im Rahmen einer festlichen Preisverleihung werden die drei besten Projektarbeiten prämiert und der EMI-Award durch die Gewinner des vergangenen Semesters überreicht. Durch Laudationen von Dozierenden des Studiengangs werden die Projektergebnisse gewürdigt und ausgezeichnet. Ebenso werden die besten Abschlussarbeiten durch Kooperationspartner des Studiengangs (Ergosign GmbH und Mach AG) vorgestellt und prämiert. "
         },
         {
-          stepImage: "https://www.uni-luebeck.de/fileadmin/_processed_/e/d/csm_3-02_230384b57f.jpg",
+          stepImage: "./assets/step3.jpg",
           stepText: "Nach Abschluss der Preisverleihung findet ein Get-together im Foyer des Audimax statt, zu welchem neben den Studierenden, Dozierenden und Kooperationspartnern des Studiengangs die Hochschul-öffentlichkeit eingeladen ist. Die Studierenden des fünften Semesters präsentieren Ihre Projektergebnisse und führen mit interessierten Nutzern Evaluationen (Nutzerstudien) Ihrer Systeme durch. Darüber hinaus werden die Projektergebnisse des EMI-Awards präsentiert und getestet. "
         }
       ]
