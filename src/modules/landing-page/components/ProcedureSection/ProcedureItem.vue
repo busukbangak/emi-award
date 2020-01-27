@@ -31,8 +31,8 @@ export default {
     background: #fc7f31;
     border-radius: 50%;
     position: initial;
-    height: 50px;
-    width: 50px;
+    height: 65px;
+    width: 65px;
     margin: auto;
 
     .stepNumber {
@@ -40,7 +40,7 @@ export default {
       font-size: 20px;
       height: 100%;
       text-align: center;
-      padding-top: 8px;
+      padding-top: 16px;
     }
   }
 

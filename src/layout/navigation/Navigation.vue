@@ -93,7 +93,7 @@
       <div
         id="sidebar"
         class="transition w-screen h-screen fixed top-0 right-0 sm:w-64 lg:w-0"
-        style="box-shadow: 1px 1px 2px 2px rgba(0, 0, 0, 0.2); background: #ebebeb;"
+        style="box-shadow: 1px 1px 2px 2px rgba(0, 0, 0, 0.2); background: #343434;"
         :class="[isMenuBarOpen ? '' : 'hideSidebar']"
       >
         <div class="flex flex-col relative">
@@ -107,22 +107,22 @@
           <!-- router links -->
           <ul class="routerLinks flex flex-col text-center">
             <li @click="toggleMenuBar" class="mt-48">
-              <router-link class="text-black hover:text-gray-600" :to="{ name: 'home'}">HOME</router-link>
+              <router-link class="text-white hover:text-gray-600" :to="{ name: 'home'}">HOME</router-link>
             </li>
             <li @click="toggleMenuBar" class="mt-6">
               <router-link
-                class="text-black hover:text-gray-600"
+                class="text-white hover:text-gray-600"
                 :to="{ name: 'projectOverview'}"
               >PROJEKTE</router-link>
             </li>
             <li @click="toggleMenuBar" class="mt-6">
               <router-link
-                class="text-black hover:text-gray-600"
+                class="text-white hover:text-gray-600"
                 :to="{ name: 'projectDetail'}"
               >PROJEKTDETAIL</router-link>
             </li>
             <li @click="toggleMenuBar" class="mt-6">
-              <router-link class="text-black hover:text-gray-600" :to="{ name: 'virtualReality'}">VR</router-link>
+              <router-link class="text-white hover:text-gray-600" :to="{ name: 'virtualReality'}">VR</router-link>
             </li>
           </ul>
           <!-- router links end-->
@@ -137,7 +137,7 @@
           <!-- language section -->
           <div class="languageSection mx-auto">
             <div
-              class="languageButton flex text-black relative cursor-pointer hover:text-gray-600"
+              class="languageButton flex text-white relative cursor-pointer hover:text-gray-600"
               style="left: 21px;"
               @click="toggleLanguageMenu"
             >
@@ -147,11 +147,11 @@
             <div class="languageMenu" :class="[islanguageMenuOpen ? '' : 'invisible']">
               <ul class="flex flex-col text-center">
                 <li
-                  class="mt-6 text-black hover:text-gray-600 cursor-pointer"
+                  class="mt-6 text-white hover:text-gray-600 cursor-pointer"
                   @click="toggleMenuBar($event); toggleLanguageMenu($event);"
                 >ENGLISH</li>
                 <li
-                  class="mt-6 text-black hover:text-gray-600 cursor-pointer"
+                  class="mt-6 text-white hover:text-gray-600 cursor-pointer"
                   @click="toggleMenuBar($event); toggleLanguageMenu($event);"
                 >GERMAN</li>
               </ul>
@@ -228,7 +228,7 @@ export default {
 
 <style lang="scss" scoped>
 .router-link-active {
-  border-bottom: solid #ebebeb 2px;
+  border-bottom: solid black 2px;
 }
 
 .transition {

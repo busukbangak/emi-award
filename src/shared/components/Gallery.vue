@@ -1,11 +1,11 @@
-<template>
+<template >
   <div
-    style="background: #343434; width:100%; position:absolute; left: 0; display: flex; flex-direction: column;"
-    class="mt-6 mb-6"
+    style="background: #343434; margin: 0 auto 0; display: flex; flex-direction: column;"
+    class="galleryContainer"
   >
     <h2 class="title text-center text-4xl font-bold text-white p-6">{{title}}</h2>
 
-    <div style="margin: auto; display: flex;" class="galleryContainer">
+    <div style="margin: auto; display: flex;" class="previewContainer">
       <div @click="previousPhoto" class="arrow-left">
         <leftSvg />
       </div>
@@ -91,6 +91,10 @@ export default {
 <style lang="scss" scoped>
 .galleryContainer {
   width: 74%;
+}
+
+.previewContainer {
+  width: 100%;
 }
 .selectedImage {
   border: 2px solid orange !important;
