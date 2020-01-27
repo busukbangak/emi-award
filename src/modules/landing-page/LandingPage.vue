@@ -1,35 +1,34 @@
 <template>
   <div class="flex flex-wrap overflow-hidden">
-    <div class="w-full overflow-hidden" style="height: 650px; background-color:#343434;">
-      <img src="../../assets/herobanner.png" style="object-fit: cover; width: 100%; height:100%;" />
+    <div class="w-full overflow-hidden">
+      <app-hero-banner :image="'./assets/herobanner.png'" :titleFirstLine="'EMI'" :titleSecondLine="'AWARD'" :subtitleFirstLine="'GAME CHANGING TECHNOLOGY'"></app-hero-banner>
     </div>
-    <div class="flex flex-wrap overflow-hidden">
-      <div class="w-full overflow-hidden">
-        <app-text-section
-          titleFirstLine="WAS IST DER"
-          titleSecondLine="EMI-AWARD?"
-          htmlText="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam <a href='https://www.uni-luebeck.de/aktuelles/nachricht/artikel/emi-award-2020.html' target='_blank' style='color: orange; font-weight:600; text-decoration: underline;'>Voluptua</a>. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet."
-        ></app-text-section>
-      </div>
+    <div class="w-full overflow-hidden">
+      <app-text-section
+        titleFirstLine="WAS IST DER"
+        titleSecondLine="EMI-AWARD?"
+        htmlText="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam <a href='https://www.uni-luebeck.de/aktuelles/nachricht/artikel/emi-award-2020.html' target='_blank' style='color: #fc7f31; font-weight:600; text-decoration: underline;'>Voluptua</a>. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet."
+      ></app-text-section>
+    </div>
 
-      <div class="w-full overflow-hidden">
-        <app-seperator></app-seperator>
-      </div>
+    <div class="w-full overflow-hidden">
+      <app-seperator></app-seperator>
+    </div>
 
-      <div class="w-full overflow-hidden">
-        <app-procedure-section></app-procedure-section>
-      </div>
+    <div class="w-full overflow-hidden">
+      <app-procedure-section></app-procedure-section>
+    </div>
 
-      <div class="w-full overflow-hidden" style="background: #343434;">
-        <app-gallery :title="'EINBLICKE'"></app-gallery>
-      </div>
+    <div class="w-full overflow-hidden" style="background: #343434;">
+      <app-gallery :title="'EINBLICKE'"></app-gallery>
+    </div>
 
-      <div class="w-full overflow-hidden">
-        <app-text-section
-          titleFirstLine="WELCHE PROJEKTE"
-          titleSecondLine="WURDEN BEREITS"
-          titleThirdLine="REALISIERT?"
-          htmlText="
+    <div class="w-full overflow-hidden">
+      <app-text-section
+        titleFirstLine="WELCHE PROJEKTE"
+        titleSecondLine="WURDEN BEREITS"
+        titleThirdLine="REALISIERT?"
+        htmlText="
           <div>
             Die bereits realisierten Projekte findest du unter der Projekte Seite. Klicke einfach auf den unteren Button, um dorthin zu gelangen. 
           </div>
@@ -43,25 +42,26 @@
               href='/projectDetail'
             >ZU DEN PROJEKTEN</a>
           </button>"
-        ></app-text-section>
-      </div>
+      ></app-text-section>
     </div>
   </div>
 </template>
 
 <script>
 import { mapGetters } from "vuex";
-import appTextSection from "../../shared/components/TextSection.vue";
-import appSeperator from "../../shared/components/Seperator.vue";
-import appProcedureSection from "./components/ProcedureSection/ProcedureSection.vue";
-import appGallery from "../../shared/components/Gallery.vue";
+import heroBanner from "../../shared/components/Herobanner.vue";
+import textSection from "../../shared/components/TextSection.vue";
+import seperator from "../../shared/components/Seperator.vue";
+import procedureSection from "./components/ProcedureSection/ProcedureSection.vue";
+import gallery from "../../shared/components/Gallery.vue";
 
 export default {
   components: {
-    appTextSection: appTextSection,
-    appSeperator: appSeperator,
-    appProcedureSection: appProcedureSection,
-    appGallery: appGallery
+    appHeroBanner: heroBanner,
+    appTextSection: textSection,
+    appSeperator: seperator,
+    appProcedureSection: procedureSection,
+    appGallery: gallery
   },
   methods: {},
   computed: {

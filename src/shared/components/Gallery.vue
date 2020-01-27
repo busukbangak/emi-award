@@ -97,7 +97,7 @@ export default {
   width: 100%;
 }
 .selectedImage {
-  border: 2px solid orange !important;
+  border: 2px solid #fc7f31 !important;
 }
 .arrow-left {
   cursor: pointer;
@@ -105,7 +105,7 @@ export default {
   margin-top: 225px;
 
   &:hover {
-    color: orange;
+    color: #fc7f31;
   }
 }
 
@@ -115,7 +115,7 @@ export default {
   margin-top: 225px;
 
   &:hover {
-    color: orange;
+    color: #fc7f31;
   }
 }
 
