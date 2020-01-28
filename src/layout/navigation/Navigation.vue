@@ -1,6 +1,6 @@
 <template>
     <nav class="bg-teal-500 p-6"> 
-        <ul class="flex">
+        <ul class="flex flex-wrap">
             <li class="mr-6">
                 <router-link class="text-teal-200 hover:text-blue-800" :to="{ name: 'home'}">Home</router-link>
             </li>

@@ -1,5 +1,5 @@
 <template>
-  <div id="app">
+  <div id="app" class="overflow-hidden">
     <app-navigation></app-navigation>
     <app-content></app-content>
     <app-footer></app-footer>
