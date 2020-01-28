@@ -8,28 +8,28 @@
       <a-text position="0 0 0.02" value="Beschreibung" color="black" align="center" width="2"></a-text>
     </a-gltf-model>
 
-    <a-text :value="description" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="left" baseline="top" width="1.6" wrap-count="60" position="-0.76 0.45 0.05"></a-text>
+    <a-text :value="description" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="left" baseline="top" width="1.6" wrap-count="60" position="-0.78 0.45 0.05"></a-text>
 
     <!-- Kategorien -->
     <a-gltf-model src="#tags" scale="0.7 0.7 0.7"  position="-0.55 0.15 0.02">
       <a-text position="0 0 0.02" value="Kategorien" color="black" align="center" width="2"></a-text>
     </a-gltf-model>
 
-    <a-text value="VR, Game, Online" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="left" baseline="top" width="1.6" wrap-count="60" position="-0.76 0.05 0.05"></a-text>
+    <a-text :value="getCategories()" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="left" baseline="top" width="1.8" wrap-count="60" position="-0.78 0.05 0.05"></a-text>
 
     <!-- Thema -->
     <a-gltf-model src="#tags" scale="0.7 0.7 0.7"  position="-0.55 -0.1 0.02">
       <a-text position="0 0 0.02" value="Thema" color="black" align="center" width="2"></a-text>
     </a-gltf-model>
 
-    <a-text value="Digitale Mündigkeit" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="left" baseline="top" width="1.6" wrap-count="60" position="-0.76 -0.2 0.05"></a-text>
+    <a-text :value="topic" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="left" baseline="top" width="1.8" wrap-count="60" position="-0.78 -0.2 0.05"></a-text>
 
     <!-- Jahr -->
     <a-gltf-model src="#tags" scale="0.7 0.7 0.7"  position="-0.55 -0.35 0.02">
       <a-text position="0 0 0.02" value="Jahr" color="black" align="center" width="2"></a-text>
     </a-gltf-model>
 
-    <a-text :value="year" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="left" baseline="top" width="1.6" wrap-count="60" position="-0.76 -0.45 0.05"></a-text>
+    <a-text :value="year" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="left" baseline="top" width="1.8" wrap-count="60" position="-0.78 -0.45 0.05"></a-text>
 
     <!-- Team -->
     <a-gltf-model v-for="(member, index) in members" :key="member._id" src="#member" scale="0.7 0.7 0.7" :position="calcMemberPosition(index)">
@@ -51,7 +51,13 @@ export default {
     year: String,
 
     // Mitglieder
-    members: Array
+    members: Array,
+
+    // Kategorien
+    categories: Array,
+
+    // Thema
+    topic: String
   },
   created: function () {},
   components: {},
@@ -67,6 +73,21 @@ export default {
 
       // Gebe die Position als String zurück
       return String(xPos) + ' ' + String(-1.57) + ' ' + String(0.0);
+    },
+    getCategories: function() {
+      // Gebe die Kategorien in einem String zurueck
+
+      var categoriesString = '';
+      const categoriesLength = this.categories.length;
+      for (let index = 0; index < categoriesLength; index++) {
+        const categorie = this.categories[index];
+        categoriesString += categorie;
+
+        if (index < (categoriesLength-1)) {
+          categoriesString += ', ';
+        }
+      }
+      return categoriesString;
     }
   }
 }

@@ -24,17 +24,25 @@
       </a-assets>
 
       <!-- Boden -->
-      <a-cylinder id="ground" color="#616161" height="0.1" radius="4" position="0 0 0" segments-radial="12"></a-cylinder>
+      <a-cylinder id="ground" color="#616161" height="0.1" radius="4" position="0 0 0" segments-radial="8" v-if="showRooms(true)"></a-cylinder>
 
-      <!-- Uebersicht -->
-      <Uebersicht :projects="projects" :years="years" :selectedYear="selectedYear" :rotation="setRotation()" v-if="uebersicht"/>
+      <a-entity id="rooms">
+        <!-- Uebersicht -->
+        <Uebersicht :projects="projects" :years="years" :selectedYear="selectedYear" v-if="showRooms(uebersicht)"/>
 
-      <!-- Detail -->
-      <Detail :project="selectedProject" :bus="bus" :rotation="setRotation()" v-if="detail"/>
+        <!-- Detail -->
+        <Detail :project="selectedProject" :bus="bus" v-if="showRooms(detail)"/>
+
+        <Skybox :skybox="skyboxImage" :bus="bus" v-if="skyboxView"/>
+      </a-entity>
 
       <!-- Nullpunkt -->
       <a-entity id="zero" position="0.0 1.6 0.0" />
-      
+
+      <!-- Licht -->
+      <a-entity light="type: point; intensity: 0.6;" position="0.0 3.0 0.0"></a-entity>
+      <a-entity light="type: ambient; color: #BBB"></a-entity>
+
       <!-- Kamera -->
       <a-camera id="camera" look-controls fov="60" position="0 1.6 0" reverse-mouse-drag="true">
         <a-cursor fuse="true" fuse-timeout="1000" position="0 0 -0.1" raycaster="objects: .clickable" geometry="primitive: ring; radiusInner: 0.002; radiusOuter: 0.003" material="color: red; shader: flat; opacity: 0.5" scale="1 1 1" animation="startEvents: fusing; property: scale; from: 1 1 1; to: 0.5 0.5 0.5; dur: 900" animation__out="startEvents: mouseleave; property: scale; to: 1 1 1; dur: 200">
@@ -52,6 +60,7 @@ require('aframe-look-at-component');
 import Vue from 'vue';
 import Uebersicht from "./rooms/Uebersicht"
 import Detail from "./rooms/Detail"
+import Skybox from "./rooms/Skybox"
 import { mapGetters } from 'vuex'
 
 export default {
@@ -63,6 +72,9 @@ export default {
       // Detail Raum
       detail: false,
 
+      // Skybox Modus
+      skyboxView: false,
+
       // Ausgewaeltes Projekt
       selectedProject: {},
 
@@ -72,13 +84,17 @@ export default {
       // Ausgewaeltes Projektjahr
       selectedYear: Number,
 
+      // Skybox
+      skyboxImage: String,
+
       // Bus fuer Kommunikation
       bus: new Vue()
     }
   },
   components: {
     Uebersicht,
-    Detail
+    Detail,
+    Skybox
   },
   created: function () {
     // Referenz speichern
@@ -86,6 +102,9 @@ export default {
 
     // Jahr setzen
     _this.selectedYear = _this.years[0];
+
+    // Event zum Rotieren des Raumes
+    _this.bus.$on('setRotation', (id) => _this.setRotation(id));
 
     // Button Fokus Animation
     AFRAME.registerComponent('scale-on-mouseenter', {
@@ -151,8 +170,10 @@ export default {
     });
 
     //
-    // Bildergalerie in Detail
+    // Bildergalerie in Details
     //
+
+    _this.bus.$on('setSkyboxImage', (image) => _this.setSkyboxImage(image));
 
     // Aktion fuer Vorschaubilder
     AFRAME.registerComponent('cursor-listener-preview', {
@@ -179,6 +200,21 @@ export default {
         });
       }
     });
+
+    //
+    // Funktionen fuer Skybox
+    //
+
+    // Aktion fuer Exit-Skybox-Button
+    AFRAME.registerComponent('cursor-listener-skybox', {
+      init: function () {
+        var el = this.el;
+
+        el.addEventListener('click', function (evt) {
+          _this.skyboxView = false;
+        });
+      }
+    });
   },
   methods: {
     // Bekomme das Projekt
@@ -195,10 +231,19 @@ export default {
     setRotation: function() {
       // Richte den Raum der Kamera aus
       if (document.getElementById('camera') != null) {
-        return '0 ' + String(document.getElementById('camera').getAttribute('rotation').y) + ' 0';
-      }else {
-        return '0 0 0';
+        if (document.getElementById("rooms") != null) {
+          document.getElementById("rooms").setAttribute('rotation', '0 ' + String(document.getElementById('camera').getAttribute('rotation').y) + ' 0');
+        }
       }
+    },
+    setSkyboxImage: function(image) {
+      // Skybox wird aktiviert
+      this.skyboxImage = image;
+      this.skyboxView = true;
+    },
+    showRooms: function(room) {
+      // Zeige Raeume nur, wenn keine Skybox aktiviert ist
+      return room && !this.skyboxView;
     }
   },
   computed: {

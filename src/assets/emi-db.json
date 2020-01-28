@@ -13,10 +13,17 @@
       "Anna-Tabea Manske",
       "Anna-Tabea Manske"
     ],
+    "categories": [
+      "VR",
+      "AR",
+      "Online",
+      "Game"
+    ],
     "year": "2019",
+    "emiTopic": "Das Thema der EMI",
     "placement": 1,
     "votes": 45,
-    "media": ["./assets/virtualwear.jpg", "./assets/demo.png", "./assets/demo.png", "./assets/demo.png", "./assets/demo.png", "./assets/demo.png", "./assets/demo.png"]
+    "media": ["./assets/virtualwear.jpg", "./assets/demo.png", "./assets/demo.png", "./assets/demo.png", "./assets/demo.png", "./assets/demo.png", "./assets/demo_360.jpg"]
   },
   "1": {
     "title": "AR im Echten Leben",
@@ -31,7 +38,14 @@
       "Valentin Alexander Muchow",
       "Julia Richter"
     ],
+    "categories": [
+      "VR",
+      "AR",
+      "Online",
+      "Game"
+    ],
     "year": "2019",
+    "emiTopic": "Das Thema der EMI",
     "placement": 2,
     "votes": 0,
     "media": ["./assets/arreallife.png"]
@@ -50,7 +64,14 @@
       "Leonardt Wagner",
       "Rafael Wortmann"
     ],
+    "categories": [
+      "VR",
+      "AR",
+      "Online",
+      "Game"
+    ],
     "year": "2019",
+    "emiTopic": "Das Thema der EMI",
     "placement": 3,
     "votes": 14,
     "media": ["./assets/thereality.png"]
@@ -67,7 +88,14 @@
       "X",
       "X"
     ],
+    "categories": [
+      "VR",
+      "AR",
+      "Online",
+      "Game"
+    ],
     "year": "2019",
+    "emiTopic": "Das Thema der EMI",
     "placement": 0,
     "votes": 14,
     "media": ["./assets/demo.png"]
@@ -84,7 +112,14 @@
       "X",
       "X"
     ],
+    "categories": [
+      "VR",
+      "AR",
+      "Online",
+      "Game"
+    ],
     "year": "2019",
+    "emiTopic": "Das Thema der EMI",
     "placement": 0,
     "votes": 14,
     "media": ["./assets/demo.png"]
@@ -101,7 +136,14 @@
       "X",
       "X"
     ],
+    "categories": [
+      "VR",
+      "AR",
+      "Online",
+      "Game"
+    ],
     "year": "2019",
+    "emiTopic": "Das Thema der EMI",
     "placement": 0,
     "votes": 14,
     "media": ["./assets/demo.png"]
@@ -118,7 +160,14 @@
       "X",
       "X"
     ],
+    "categories": [
+      "VR",
+      "AR",
+      "Online",
+      "Game"
+    ],
     "year": "2019",
+    "emiTopic": "Das Thema der EMI",
     "placement": 0,
     "votes": 14,
     "media": ["./assets/demo.png"]
@@ -135,7 +184,14 @@
       "X",
       "X"
     ],
+    "categories": [
+      "VR",
+      "AR",
+      "Online",
+      "Game"
+    ],
     "year": "2019",
+    "emiTopic": "Das Thema der EMI",
     "placement": 0,
     "votes": 14,
     "media": ["./assets/demo.png"]
@@ -152,7 +208,14 @@
       "X",
       "X"
     ],
+    "categories": [
+      "VR",
+      "AR",
+      "Online",
+      "Game"
+    ],
     "year": "2019",
+    "emiTopic": "Das Thema der EMI",
     "placement": 0,
     "votes": 14,
     "media": ["./assets/demo.png"]
