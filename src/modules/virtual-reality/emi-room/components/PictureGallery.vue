@@ -1,7 +1,7 @@
 <template>
   <a-entity>
     <!-- ProjektBild -->
-    <a-image width="1" height="0.751" :src="getImage(selectedImage)"></a-image>
+    <a-image width="1.331" height="1.0" :src="getImage(selectedImage)" position="0 0 -0.05"></a-image>
 
     <!-- Rahmen -->
     <Frame :placement="placement" scale="1.7 1.7 1.7" /> 

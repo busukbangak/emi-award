@@ -9,8 +9,6 @@
     "participants": [
       "Raimund Canzler",
       "Finn Karsten",
-      "Anna-Tabea Manske",
-      "Anna-Tabea Manske",
       "Anna-Tabea Manske"
     ],
     "categories": [
@@ -25,7 +23,7 @@
     "votes": 45,
     "media": { 
       "images": ["./assets/virtualwear.jpg", "./assets/demo.png", "./assets/demo.png"], 
-      "skyboxes": ["./assets/demo_360.jpg", "./assets/demo_360.jpg", "./assets/demo_360.jpg"], 
+      "skyboxes": ["./assets/demo_360.jpg"], 
       "gltfObject": "./assets/t-shirt.gltf"
     }
   },

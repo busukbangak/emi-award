@@ -1,18 +1,18 @@
 <template>
   <a-entity look-at="#zero">
     <!-- ProjektBild -->
-    <a-image width="0.6" height="0.5" position="0.0 0.0 -0.02" :src="getImage()"></a-image>
+    <a-image width="0.798" height="0.6" position="0.0 0.0 -0.02" :src="getImage()"></a-image>
 
     <!-- Rahmen -->
     <Frame :placement="project.placement" />
 
     <!-- Projekttitel -->
-    <a-plane color="black" width="0.6" height="0.09" position="0.0 -0.21 -0.01">
+    <a-plane color="black" width="0.798" height="0.09" position="0.0 -0.25 -0.015">
       <a-text :value="project.title" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="center" width="1.25" position="0.0 0.01 0.01"></a-text>
     </a-plane>
 
     <!-- Projektkategorie -->
-    <a-plane color="black" width="0.2" height="0.09" position="0.2 0.21 -0.01">
+    <a-plane color="black" width="0.2" height="0.09" position="0.28 0.255 -0.015">
       <a-text :value="project.categories[0]" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="center" width="1.25" position="0.0 0.01 0.01"></a-text>
     </a-plane>
     
