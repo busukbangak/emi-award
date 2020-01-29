@@ -9,12 +9,25 @@
     "participants": [
       "Raimund Canzler",
       "Finn Karsten",
+      "Anna-Tabea Manske",
+      "Anna-Tabea Manske",
       "Anna-Tabea Manske"
     ],
+    "categories": [
+      "VR",
+      "AR",
+      "Online",
+      "Game"
+    ],
     "year": "2019",
+    "emiTopic": "Das Thema der EMI",
     "placement": 1,
     "votes": 45,
-    "media": ["./assets/virtualwear.jpg"]
+    "media": { 
+      "images": ["./assets/virtualwear.jpg", "./assets/demo.png", "./assets/demo.png"], 
+      "skyboxes": ["./assets/demo_360.jpg", "./assets/demo_360.jpg", "./assets/demo_360.jpg"], 
+      "gltfObject": "./assets/t-shirt.gltf"
+    }
   },
   "1": {
     "title": "AR im Echten Leben",
@@ -29,10 +42,21 @@
       "Valentin Alexander Muchow",
       "Julia Richter"
     ],
+    "categories": [
+      "VR",
+      "AR",
+      "Online",
+      "Game"
+    ],
     "year": "2019",
+    "emiTopic": "Das Thema der EMI",
     "placement": 2,
     "votes": 0,
-    "media": ["./assets/arreallife.png"]
+    "media": { 
+      "images": ["./assets/arreallife.png"], 
+      "skyboxes": [], 
+      "gltfObject": ""
+    }
   },
   "2": {
     "title": "THEREALITY",
@@ -48,9 +72,20 @@
       "Leonardt Wagner",
       "Rafael Wortmann"
     ],
+    "categories": [
+      "VR",
+      "AR",
+      "Online",
+      "Game"
+    ],
     "year": "2019",
-    "placement": 2,
+    "emiTopic": "Das Thema der EMI",
+    "placement": 3,
     "votes": 14,
-    "media": ["./assets/thereality.png"]
+    "media": { 
+      "images": ["./assets/thereality.png"], 
+      "skyboxes": [], 
+      "gltfObject": ""
+    }
   }
 }
