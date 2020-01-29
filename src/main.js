@@ -19,7 +19,8 @@ Vue.config.ignoredElements = [
   'a-image',
   'a-gltf-model',
   'a-text',
-  'a-cursor'
+  'a-cursor',
+  'a-sky'
 ]
 
 new Vue({

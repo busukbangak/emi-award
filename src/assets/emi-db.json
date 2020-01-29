@@ -23,7 +23,10 @@
     "emiTopic": "Das Thema der EMI",
     "placement": 1,
     "votes": 45,
-    "media": ["./assets/virtualwear.jpg", "./assets/demo.png", "./assets/demo.png", "./assets/demo.png", "./assets/demo.png", "./assets/demo.png", "./assets/demo_360.jpg"]
+    "media": { 
+      "images": ["./assets/virtualwear.jpg", "./assets/demo.png", "./assets/demo.png"], 
+      "skyboxes": ["./assets/demo_360.jpg"], 
+      "gltfObject": "./assets/t-shirt.gltf"}
   },
   "1": {
     "title": "AR im Echten Leben",
@@ -48,7 +51,10 @@
     "emiTopic": "Das Thema der EMI",
     "placement": 2,
     "votes": 0,
-    "media": ["./assets/arreallife.png"]
+    "media": { 
+      "images": ["./assets/arreallife.png"], 
+      "skyboxes": [], 
+      "gltfObject": ""}
   },
   "2": {
     "title": "THEREALITY",
@@ -74,7 +80,10 @@
     "emiTopic": "Das Thema der EMI",
     "placement": 3,
     "votes": 14,
-    "media": ["./assets/thereality.png"]
+    "media": { 
+      "images": ["./assets/thereality.png"], 
+      "skyboxes": [], 
+      "gltfObject": ""}
   },
   "3": {
     "title": "ABC",
@@ -98,7 +107,10 @@
     "emiTopic": "Das Thema der EMI",
     "placement": 0,
     "votes": 14,
-    "media": ["./assets/demo.png"]
+    "media": { 
+      "images": ["./assets/demo.png"], 
+      "skyboxes": [], 
+      "gltfObject": ""}
   },
   "4": {
     "title": "ABC",
@@ -122,7 +134,10 @@
     "emiTopic": "Das Thema der EMI",
     "placement": 0,
     "votes": 14,
-    "media": ["./assets/demo.png"]
+    "media": { 
+      "images": ["./assets/demo.png"], 
+      "skyboxes": [], 
+      "gltfObject": ""}
   },
   "5": {
     "title": "ABC",
@@ -146,7 +161,10 @@
     "emiTopic": "Das Thema der EMI",
     "placement": 0,
     "votes": 14,
-    "media": ["./assets/demo.png"]
+    "media": { 
+      "images": ["./assets/demo.png"], 
+      "skyboxes": [], 
+      "gltfObject": ""}
   },
   "6": {
     "title": "ABC",
@@ -170,7 +188,10 @@
     "emiTopic": "Das Thema der EMI",
     "placement": 0,
     "votes": 14,
-    "media": ["./assets/demo.png"]
+    "media": { 
+      "images": ["./assets/demo.png"], 
+      "skyboxes": [], 
+      "gltfObject": ""}
   },
   "7": {
     "title": "ABC",
@@ -194,7 +215,10 @@
     "emiTopic": "Das Thema der EMI",
     "placement": 0,
     "votes": 14,
-    "media": ["./assets/demo.png"]
+    "media": { 
+      "images": ["./assets/demo.png"], 
+      "skyboxes": [], 
+      "gltfObject": ""}
   },
   "8": {
     "title": "ABC",
@@ -218,6 +242,9 @@
     "emiTopic": "Das Thema der EMI",
     "placement": 0,
     "votes": 14,
-    "media": ["./assets/demo.png"]
+    "media": { 
+      "images": ["./assets/demo.png"], 
+      "skyboxes": [], 
+      "gltfObject": ""}
   }
 }

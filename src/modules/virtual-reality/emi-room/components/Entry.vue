@@ -6,10 +6,22 @@
     <!-- Rahmen -->
     <Frame :placement="project.placement" />
 
-    <a-plane color="black" width="0.6" height="0.12" position="0.0 -0.2 -0.01">
+    <!-- Projekttitel -->
+    <a-plane color="black" width="0.6" height="0.09" position="0.0 -0.21 -0.01">
       <a-text :value="project.title" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="center" width="1.25" position="0.0 0.01 0.01"></a-text>
     </a-plane>
-    <!-- Projekt Button -->
+
+    <!-- Projektkategorie -->
+    <a-plane color="black" width="0.2" height="0.09" position="0.2 0.21 -0.01">
+      <a-text :value="project.categories[0]" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="center" width="1.25" position="0.0 0.01 0.01"></a-text>
+    </a-plane>
+    
+    <!-- Hinweis auf 3-D Modell -->
+    <a-cylinder v-if="hasObject()" color="#000000" height="0.05" radius="0.08" position="0.3 0.44 -0.025" rotation="90 0 0" segments-radial="6">
+      <a-text value="3D" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="center" width="1.8" rotation="-90 0 0" position="0.0 0.03 -0.01"></a-text>
+    </a-cylinder>
+
+    <!-- Projektbutton -->
     <a-gltf-model src="#button_project" class="clickable" :id="project.title" position="0 -0.5 0" scale-on-mouseenter scale-on-mouseleave cursor-listener-project>
       <a-text font="/assets/fonts/Asap-Regular-msdf.json" negate="false" position="0 0.03 0.05" value="Zum Projekt" color="white" align="center" width="1.5"></a-text>
     </a-gltf-model>
@@ -21,33 +33,24 @@ import Frame from "./Frame"
 
 export default {
 
-  name: 'Entry',
-    props: {
-      // Das Projekt
-      project: Object
+name: 'Entry',
+  props: {
+    // Das Projekt
+    project: Object
+  },
+  components: {
+    Frame
+  },
+  methods: {
+    getImage: function() {
+      // Bekomme das Projektbild
+      return this.project.media.images[0];
     },
-    components: {
-      Frame
-    },
-    methods: {
-      getImage: function() {
-        // Bekomme das Projektbild
-        return this.project.media[0];
-      },
-      getFrameModel: function(placement) {
-        // Bekomme den richtigen Rahmen je Platzierung
-
-        if (placement == 1) {
-          return "frame_first";
-        }else if (placement == 2) {
-          return "frame_second";
-        }else if (placement == 3) {
-          return "frame_third";
-        }else {
-          return "frame_standard";
-        }
-      }
+    hasObject: function() {
+      // Ueberpruefung auf 3-D Modell
+      return !(this.project.media.gltfObject === "");
     }
+  }
 }
 
 </script>

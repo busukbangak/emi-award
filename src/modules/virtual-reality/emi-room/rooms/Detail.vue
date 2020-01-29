@@ -1,10 +1,13 @@
 <template>
   <a-entity>
     <!-- Titel des Projektes -->
-    <a-text position="0 2.7 -3.2" :value="project.title" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" color="black" align="center" width="10"></a-text>
+      <a-entity position="0 3.5 -6.0">
+        <a-gltf-model src="#button_project" scale="6.0 6.0 6.0"></a-gltf-model>
+        <a-text position="0.0 0.05 0.05" :value="project.title" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" color="white" align="center" width="9"></a-text>
+      </a-entity> 
 
-    <!-- Bildergalerie -->
-    <PictureGallery :images="project.media" :placement="project.placement" :bus="bus" :position="calcCirclePosition(2, Math.PI/(2.4), 1.8)"/>
+    <!-- Bildergalerie --> 
+    <PictureGallery :images="project.media.images.concat(project.media.skyboxes)" :placement="project.placement" :bus="bus" :position="calcCirclePosition(2, Math.PI/(2.4), 1.8)" rotation="0 75 0"/>
 
     <!-- 3-D Modell -->
     <a-entity :position="calcCirclePosition(2.5, 0, 0.1)">
@@ -13,11 +16,11 @@
       <a-cylinder color="#bdbdbd" height="0.1" radius="0.8" position="0 0.1 0" segments-radial="8"></a-cylinder> 
 
       <!-- Model -->
-      <a-gltf-model src="#emi_pokal" position="0 1.077 0" scale="0.4 0.4 0.4" animation="property: rotation; to: 0 360 0; loop: true; dur: 4000; easing: linear"></a-gltf-model>
+      <a-gltf-model :src="getObject()" position="0 1.077 0" scale="0.4 0.4 0.4" animation="property: rotation; to: 0 360 0; loop: true; dur: 4000; easing: linear"></a-gltf-model>
     </a-entity> 
 
     <!-- Infotafel -->
-    <ContentFrame :description="project.description" :year="project.year" :members="project.participants" :categories="project.categories" :topic="project.emiTopic" :position="calcCirclePosition(2, Math.PI/(-2.4), 1.8)"/>
+    <ContentFrame :description="project.description" :year="project.year" :members="project.participants" :categories="project.categories" :topic="project.emiTopic" :position="calcCirclePosition(2, Math.PI/(-2.4), 1.8)" rotation="0 -75 0"/>
 
     <!-- Hinweise
     <a-entity look-at="#zero" :position="calcCirclePosition(4, (Math.PI/5), 1.25)">
@@ -67,9 +70,24 @@ export default {
       // Berechne die x und z Position
       const xPos = radius*Math.sin(angle+basis);
       const zPos = radius*Math.cos(angle+basis);
-
+      
       // Gebe die Position als String zurück
       return String(xPos) + ' ' + String(yPos) + ' ' + String(zPos);
+    },
+    getObject: function() {
+      // Gebe Modell zurueck
+      if (this.project.media.gltfObject === "") {
+        return '#emi_pokal';
+      }else {
+        return this.project.media.gltfObject;
+      }
+    },
+    calcRotation: function (posX, posZ, targetX, targetZ) {
+      const diffX = posX-targetX;
+      const diffZ = posZ-targetZ;
+
+      const angle = (Math.atan(diffZ / diffX))*(180/Math.PI);
+      return String(xPos) + ' 0 0';
     }
   }
 }

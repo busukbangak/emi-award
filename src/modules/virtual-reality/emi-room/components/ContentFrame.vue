@@ -1,5 +1,5 @@
 <template>
-  <a-entity look-at="#zero">
+  <a-entity>
     <!-- Rahmen -->
     <a-gltf-model src="#frame_content" scale="0.15 0.15 0.15"></a-gltf-model>
 
