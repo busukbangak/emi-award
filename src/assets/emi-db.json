@@ -25,8 +25,9 @@
     "votes": 45,
     "media": { 
       "images": ["./assets/virtualwear.jpg", "./assets/demo.png", "./assets/demo.png"], 
-      "skyboxes": ["./assets/demo_360.jpg"], 
-      "gltfObject": "./assets/t-shirt.gltf"}
+      "skyboxes": ["./assets/demo_360.jpg", "./assets/demo_360.jpg", "./assets/demo_360.jpg"], 
+      "gltfObject": "./assets/t-shirt.gltf"
+    }
   },
   "1": {
     "title": "AR im Echten Leben",
@@ -54,7 +55,8 @@
     "media": { 
       "images": ["./assets/arreallife.png"], 
       "skyboxes": [], 
-      "gltfObject": ""}
+      "gltfObject": ""
+    }
   },
   "2": {
     "title": "THEREALITY",
@@ -83,7 +85,8 @@
     "media": { 
       "images": ["./assets/thereality.png"], 
       "skyboxes": [], 
-      "gltfObject": ""}
+      "gltfObject": ""
+    }
   },
   "3": {
     "title": "ABC",
@@ -110,7 +113,8 @@
     "media": { 
       "images": ["./assets/demo.png"], 
       "skyboxes": [], 
-      "gltfObject": ""}
+      "gltfObject": ""
+    }
   },
   "4": {
     "title": "ABC",
@@ -137,7 +141,8 @@
     "media": { 
       "images": ["./assets/demo.png"], 
       "skyboxes": [], 
-      "gltfObject": ""}
+      "gltfObject": ""
+    }
   },
   "5": {
     "title": "ABC",
@@ -164,7 +169,8 @@
     "media": { 
       "images": ["./assets/demo.png"], 
       "skyboxes": [], 
-      "gltfObject": ""}
+      "gltfObject": ""
+    }
   },
   "6": {
     "title": "ABC",
@@ -191,7 +197,8 @@
     "media": { 
       "images": ["./assets/demo.png"], 
       "skyboxes": [], 
-      "gltfObject": ""}
+      "gltfObject": ""
+    }
   },
   "7": {
     "title": "ABC",
@@ -218,7 +225,8 @@
     "media": { 
       "images": ["./assets/demo.png"], 
       "skyboxes": [], 
-      "gltfObject": ""}
+      "gltfObject": ""
+    }
   },
   "8": {
     "title": "ABC",
@@ -245,6 +253,7 @@
     "media": { 
       "images": ["./assets/demo.png"], 
       "skyboxes": [], 
-      "gltfObject": ""}
+      "gltfObject": ""
+    }
   }
 }
