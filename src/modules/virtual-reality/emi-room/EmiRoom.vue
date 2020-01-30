@@ -1,7 +1,11 @@
 <template>
-  <div style="position: absolute; height: 100%; width: 100%;">
+  <div>
+    <div id="splash" v-if="loadingscene">
+      <div class="loading"></div>
+    </div>
+    <div style="position: absolute; height: 100%; width: 100%;">
     <!-- Uebersicht Szene -->
-    <a-scene loading-screen="dotsColor: white; backgroundColor: black;" background="color: #FAFAFA" cursor="rayOrigin: mouse" raycaster="objects: .clickable">
+    <a-scene stats loading-screen="enabled: false" background="color: #FAFAFA" cursor="rayOrigin: mouse" raycaster="objects: .clickable" loaded-scene>
 
       <!-- Modelle -->
       <a-assets>
@@ -17,14 +21,19 @@
         <a-asset-item id="tags" src="/assets/models/tags.gltf"></a-asset-item>
         <a-asset-item id="member" src="/assets/models/member.gltf"></a-asset-item>
         <a-asset-item id="arrow" src="/assets/models/arrow.gltf"></a-asset-item>
+        <a-asset-item id="ground" src="/assets/models/ground.gltf"></a-asset-item>
 
         <!-- Buttons -->
         <a-asset-item id="button_project" src="/assets/models/buttons/button_project.gltf"></a-asset-item>
         <a-asset-item id="button_year" src="/assets/models/buttons/button_year.gltf"></a-asset-item>
+
+        <!-- Bilder -->
+        <img id="default_skybox" src="/assets/skybox.jpg">
       </a-assets>
 
-      <!-- Boden -->
-      <a-cylinder id="ground" color="#616161" height="0.1" radius="4" position="0 0 0" segments-radial="8" v-if="showRooms(true)"></a-cylinder>
+      <!-- Boden 
+      <a-cylinder id="ground" color="#5D707F" height="0.1" radius="4" position="0 0 0" segments-radial="8" v-if="showRooms(true)"></a-cylinder>-->
+      <a-gltf-model id="ground" src="#ground" scale="1.5 1.5 1.5" position="0.0 -0.25 0.0"></a-gltf-model>
 
       <a-entity id="rooms">
         <!-- Uebersicht -->
@@ -33,7 +42,7 @@
         <!-- Detail -->
         <Detail :project="selectedProject" :bus="bus" v-if="showRooms(detail)"/>
 
-        <Skybox :skybox="skyboxImage" :bus="bus" v-if="skyboxView"/>
+        <Skybox :bus="bus" v-if="skyboxView"/>
       </a-entity>
 
       <!-- Nullpunkt -->
@@ -43,12 +52,16 @@
       <a-entity light="type: point; intensity: 0.6;" position="0.0 3.0 0.0"></a-entity>
       <a-entity light="type: ambient; color: #BBB"></a-entity>
 
+      <!-- Skybox -->
+      <a-sky :src="skyboxImage"radius="10"></a-sky>
+
       <!-- Kamera -->
       <a-camera id="camera" look-controls fov="60" position="0 1.6 0" reverse-mouse-drag="true">
-        <a-cursor fuse="true" fuse-timeout="1000" position="0 0 -0.1" raycaster="objects: .clickable" geometry="primitive: ring; radiusInner: 0.002; radiusOuter: 0.003" material="color: red; shader: flat; opacity: 0.5" scale="1 1 1" animation="startEvents: fusing; property: scale; from: 1 1 1; to: 0.5 0.5 0.5; dur: 900" animation__out="startEvents: mouseleave; property: scale; to: 1 1 1; dur: 200">
+        <a-cursor fuse="true" fuse-timeout="1000" position="0 0 -0.1" raycaster="objects: .clickable" geometry="primitive: ring; radiusInner: 0.0015; radiusOuter: 0.0025" material="color: #fafafa; shader: flat; opacity: 0.5" scale="1 1 1" animation="startEvents: fusing; property: scale; from: 1 1 1; to: 0.5 0.5 0.5; dur: 900" animation__out="startEvents: mouseleave; property: scale; to: 1 1 1; dur: 200">
         </a-cursor>
       </a-camera>
     </a-scene>
+  </div>
   </div>
 </template>
 
@@ -66,6 +79,9 @@ import { mapGetters } from 'vuex'
 export default {
   data: function () {
     return {
+      // Uebersicht Raum
+      loadingscene: true,
+
       // Uebersicht Raum
       uebersicht: true,
 
@@ -85,7 +101,13 @@ export default {
       selectedYear: Number,
 
       // Skybox
-      skyboxImage: String,
+      skyboxImage: "#default_skybox",
+
+      // Animationsgeschwindigkeit
+      rotationSpeed: 0.0,
+
+      // Schritte zur Steuerung der Animationsgeschwindigkeit
+      speedSteps: 0.0,
 
       // Bus fuer Kommunikation
       bus: new Vue()
@@ -105,6 +127,50 @@ export default {
 
     // Event zum Rotieren des Raumes
     _this.bus.$on('setRotation', (id) => _this.setRotation(id));
+
+    AFRAME.registerComponent('loaded-scene', {
+      init: function () {
+        setTimeout(() => {_this.loadingscene = false;}, 500);
+      }
+    });
+
+    // Tastatursteuerung
+    window.addEventListener("keydown", function(e){
+      if(e.keyCode === 81) {
+        // Taste Q
+        _this.rotationSpeed += _this.speedSteps;
+      }else if (e.keyCode === 69) {
+        // Taste E
+         _this.rotationSpeed -= _this.speedSteps;
+      }
+    });
+
+    // Rotieranimation
+    AFRAME.registerComponent('rotation-animation', {
+      schema: {
+        initSpeed: {type: 'number', default: 0.002}
+      },
+      init: function () {
+        _this.rotationSpeed = this.data.initSpeed;
+        _this.speedSteps = this.data.initSpeed/2;
+      },
+      tick: function (time, timeDelta) {
+        var el = this.el;
+        var rotationTmp = this.rotationTmp = this.rotationTmp || {x: 0, y: 0, z: 0};
+
+        // Setzte Geschwindigkeit auf maximale gesetzte Geschwindigkeit, falls diese ueberschritten wird
+        const maxSpeed = (this.data.initSpeed)*2;
+        if (_this.rotationSpeed > maxSpeed) {
+          _this.rotationSpeed = maxSpeed;
+        }else if (_this.rotationSpeed < -(maxSpeed)) {
+          _this.rotationSpeed = -(maxSpeed);
+        }
+        
+        var rotation = el.getAttribute('rotation');
+        rotationTmp.y = rotation.y + _this.rotationSpeed*timeDelta;
+        el.setAttribute('rotation', rotationTmp);
+      }
+    });
 
     // Button Fokus Animation
     AFRAME.registerComponent('scale-on-mouseenter', {
@@ -212,6 +278,7 @@ export default {
 
         el.addEventListener('click', function (evt) {
           _this.skyboxView = false;
+          _this.skyboxImage = "#default_skybox";
         });
       }
     });
@@ -232,7 +299,7 @@ export default {
       // Richte den Raum der Kamera aus
       if (document.getElementById('camera') != null) {
         if (document.getElementById("rooms") != null) {
-          document.getElementById("rooms").setAttribute('rotation', '0 ' + String(document.getElementById('camera').getAttribute('rotation').y) + ' 0');
+          //document.getElementById("rooms").setAttribute('rotation', '0 ' + String(document.getElementById('camera').getAttribute('rotation').y) + ' 0');
         }
       }
     },
@@ -254,3 +321,47 @@ export default {
 }
 
 </script>
+
+<style>
+/* Quelle https://stackoverflow.com/questions/48032829/set-a-loading-animation-with-a-frame, Noam Almosnino, 2017 */
+
+#splash {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.95);
+
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  width: 100%;
+  height: 100%;
+
+  margin: auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0.25rem solid rgba(255, 255, 255, 0.2);
+  border-top-color: white;
+  animation: spin 1s infinite linear;
+}
+
+</style>
