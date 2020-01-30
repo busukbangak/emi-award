@@ -7,7 +7,7 @@
       <img class="imageFrame" style="position: relative; object-fit: cover;" :src="stepImage" />
     </div>
     <div class="w-full overflow-hidden lg:-mt-4 lg:w-1/2">
-      <h1 class="mt-3 mb-1 font-bold">
+      <h1 class="mt-3 mb-3 font-bold">
         {{ stepTitle }}
         </h1>
       <p class="text-left">

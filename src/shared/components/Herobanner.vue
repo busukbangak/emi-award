@@ -6,16 +6,16 @@
     >
       <div style="width: 80%; margin: auto;">
         <h1
-          class="herobannerTitle"
-          style="color: white; font-size: 100px; line-height: 1; padding-top: 125px; font-weight: 600;"
+          class="herobannerTitle text-6xl"
+          style="color: white; line-height: 1; padding-top: 125px; font-weight: 600;"
         >
           {{ titleFirstLine }}
           <br />
           {{ titleSecondLine }}
         </h1>
         <h2
-          class="herobannerSubtitle"
-          style="color: white; font-size: 35px; font-weight: 500; margin-top: 25px;"
+          class="herobannerSubtitle text-4xl"
+          style="color: white; font-weight: 500; margin-top: 25px;"
         >
           {{ subtitleFirstLine }}
           <br />

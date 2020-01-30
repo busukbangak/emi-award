@@ -11,7 +11,7 @@
       ></app-text-section>
     </div>
 
-    <div class="w-full overflow-hidden">
+    <div class="w-full overflow-hidden" style="width: 80%; margin: auto;">
       <app-seperator></app-seperator>
     </div>
 
