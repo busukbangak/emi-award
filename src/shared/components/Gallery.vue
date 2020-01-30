@@ -35,8 +35,8 @@
 </template>
 
 <script>
-import leftSvg from "../../assets/left.svg?inline";
-import rightSvg from "../../assets/right.svg?inline";
+import leftSvg from "../../assets/gallery/left.svg?inline";
+import rightSvg from "../../assets/gallery/right.svg?inline";
 
 export default {
   components: {

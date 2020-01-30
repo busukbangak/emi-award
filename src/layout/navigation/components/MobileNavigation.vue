@@ -33,8 +33,8 @@
         <!-- close button end-->
 
         <!-- router links -->
-        <ul class="routerLinks flex flex-col text-center">
-          <li @click="toggleMenuBar" class="mt-48">
+        <ul class="routerLinks flex flex-col text-center" style="margin-top: 10;">
+          <li @click="toggleMenuBar" class="mt-6">
             <router-link class="text-white hover:text-gray-600" :to="{ name: 'home'}">HOME</router-link>
           </li>
           <li @click="toggleMenuBar" class="mt-6">
