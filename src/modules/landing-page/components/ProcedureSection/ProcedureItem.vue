@@ -1,13 +1,16 @@
 <template>
-  <div class="mt-6 mb-6 flex flex-wrap overflow-hidden">
+  <div class="mt-12 mb-12 flex flex-wrap overflow-hidden">
     <div class="w-full overflow-hidden lg:w-1/2">
-      <div class="circleStep z-10" style=" position: relative;">
+      <div class="circleStep z-10">
         <p class="stepNumber">{{stepIndex}}</p>
       </div>
-      <img class="imageFrame" style="width: 400px; height: 300px; position: relative; object-fit: cover;" :src="stepImage" />
+      <img class="imageFrame" style="position: relative; object-fit: cover;" :src="stepImage" />
     </div>
-    <div class="w-full overflow-hidden lg:w-1/2">
-      <p class="text-center lg:text-left mt-8">
+    <div class="w-full overflow-hidden lg:-mt-4 lg:w-1/2">
+      <h1 class="mt-3 mb-1 font-bold">
+        {{ stepTitle }}
+        </h1>
+      <p class="text-left">
         <span v-html="stepText"></span>
       </p>
     </div>
@@ -19,6 +22,7 @@ export default {
   props: {
     stepIndex: Number,
     stepImage: String,
+    stepTitle: String,
     stepText: String
   }
 };
@@ -30,10 +34,10 @@ export default {
     box-shadow: 2px 2px 2px 1px rgba(0, 0, 0, 0.2);
     background: #fc7f31;
     border-radius: 50%;
-    position: initial;
+    position: absolute;
     height: 65px;
     width: 65px;
-    margin: auto;
+    margin: -25px;
 
     .stepNumber {
       color: whitesmoke;
@@ -45,15 +49,15 @@ export default {
   }
 
   .imageFrame {
-    margin: -25px auto;
+    width: 100%;
+    height: 300px;
   }
 }
 @media (min-width: 1024px) {
   .circleStep {
-    position: absolute;
     height: 80px;
     width: 80px;
-    margin: 0;
+     margin: -30px;
 
     .stepNumber {
       font-size: 24px;
@@ -64,7 +68,8 @@ export default {
   }
 
   .imageFrame {
-    margin: -40px 40px;
+    width: 400px;
+    height: 300px;
   }
 }
 </style>

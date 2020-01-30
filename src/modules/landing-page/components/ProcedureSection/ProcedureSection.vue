@@ -1,7 +1,7 @@
 <template>
-  <div class="flex flex-wrap overflow-hidden" style="width:74%; margin: 24px auto 24px;">
+  <div class="flex flex-wrap overflow-hidden" style="width:80%; margin: 24px auto 24px;">
     <div class="w-full overflow-hidden">
-      <h2 class="text-center text-4xl font-bold">ABLAUF</h2>
+      <h2 class="text-left lg:text-center text-4xl font-bold">ABLAUF</h2>
     </div>
     <div class="w-full overflow-hidden">
       <app-procedure-list></app-procedure-list>

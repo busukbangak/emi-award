@@ -4,10 +4,10 @@
       style="height: 600px; background-repeat: no-repeat; background-size: cover; background-clip: border-box;"
       :style="{ backgroundImage: `url('${image}')` }"
     >
-      <div style="width: 74%; margin: auto;">
+      <div style="width: 80%; margin: auto;">
         <h1
           class="herobannerTitle"
-          style="color: white; font-size: 100px; line-height: 1; padding-top: 100px; font-weight: 600;"
+          style="color: white; font-size: 100px; line-height: 1; padding-top: 125px; font-weight: 600;"
         >
           {{ titleFirstLine }}
           <br />
@@ -41,11 +41,11 @@ export default {
 <style lang="scss" scoped>
 @media (max-width: 1024px) {
   .herobannerTitle {
-    text-align: center;
+    text-align: left;
   }
 
   .herobannerSubtitle {
-    text-align: center;
+    text-align: left;
   }
 }
 </style>

@@ -90,7 +90,7 @@ export default {
 
 <style lang="scss" scoped>
 .galleryContainer {
-  width: 74%;
+  width: 80%;
 }
 
 .previewContainer {
