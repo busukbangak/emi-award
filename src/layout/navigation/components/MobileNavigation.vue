@@ -11,7 +11,7 @@
     <div
       class="backdrop absolute w-screen h-screen bg-gray-700 fixed top-0 left-0 opacity-50"
       :class="[isMenuBarOpen ? '' : 'hideSidebar']"
-      @click="toggleMenuBar($event); toggleLanguageMenu($event)"
+      @click="toggleMenuBar($event);toggleLanguageMenu($event)"
     ></div>
     <!-- menu backdrop end -->
 
@@ -128,15 +128,13 @@ export default {
      * Toggles the language menu
      */
     toggleLanguageMenu(event) {
-      try {
-        if (event.srcElement.className.includes("backdrop")) {
-          this.isLanguageMenuOpen = false;
-        } else if (event.srcElement.className.baseVal.includes("close")) {
-          this.isLanguageMenuOpen = false;
-        } else {
-          this.isLanguageMenuOpen = !this.isLanguageMenuOpen;
-        }
-      } catch (e) {
+      const classArray = [...event.srcElement.classList];
+
+      if (classArray.includes("backdrop")) {
+        this.isLanguageMenuOpen = false;
+      } else if (classArray.includes("close")) {
+        this.isLanguageMenuOpen = false;
+      } else {
         this.isLanguageMenuOpen = !this.isLanguageMenuOpen;
       }
     }
