@@ -23,12 +23,12 @@
     <ContentFrame :description="project.description" :year="project.year" :members="project.participants" :categories="project.categories" :topic="project.emiTopic" :position="calcCirclePosition(2, Math.PI/(-2.4), 1.8)" rotation="0 -75 0"/>
 
     <!-- Hinweise -->
-    <a-entity look-at="#zero" :position="calcCirclePosition(4, (Math.PI/5), 1.25)">
+    <a-entity look-at="#zero" :position="calcCirclePosition(4, (Math.PI/6), 1.25)">
       <a-gltf-model src="#arrow" scale="2.0 2.0 2.0"></a-gltf-model>
       <a-text value="Galerie" align="center" width="3.0" position="0.0 0.0 0.05"></a-text>
     </a-entity> 
 
-    <a-entity look-at="#zero" :position="calcCirclePosition(4, -(Math.PI/5), 1.25)">
+    <a-entity look-at="#zero" :position="calcCirclePosition(4, -(Math.PI/6), 1.25)">
       <a-gltf-model src="#arrow" scale="2.0 2.0 2.0" rotation="0 180 0"></a-gltf-model>
       <a-text value="Informationen" align="center" width="3.0" position="0.0 0.0 0.05"></a-text>
     </a-entity> 

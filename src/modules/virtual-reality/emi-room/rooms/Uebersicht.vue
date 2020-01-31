@@ -18,7 +18,7 @@ export default {
   name: 'Uebersicht',
   props: {
     // Projekte
-    projects: Object,
+    projects: Array,
 
     // Projektjahre
     years: Array,
