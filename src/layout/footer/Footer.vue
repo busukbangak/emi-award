@@ -3,7 +3,7 @@
     <div style="width: 80%; margin: auto;" class="pt-6 pb-12">
       <div class="flex flex-wrap overflow-hidden pb-6">
         <div id="sponsors-section" class="pt-6 w-full overflow-hidden lg:w-1/2">
-          <h3 class="text-xl font-medium">UNSERE UNTERSTÜTZER</h3>
+          <h3 class="text-xl font-medium">{{pages.misc.footer.sponsorsTitle}}</h3>
           <div
             id="sponsors"
             class="flex flex-wrap overflow-hidden"
@@ -28,7 +28,7 @@
         </div>
 
         <div id="social-section" class="pt-6 w-full overflow-hidden lg:w-1/2">
-          <h3 class="text-xl font-medium">FOLGE UNS</h3>
+          <h3 class="text-xl font-medium">{{pages.misc.footer.socialTitle}}</h3>
           <div
             id="social"
             class="flex flex-wrap overflow-hidden"
@@ -60,9 +60,9 @@
             class="flex flex-wrap overflow-hidden"
             style="width: 80%; justify-content: space-between;"
           >
-            <p class="w-full overflow-hidden lg:w-1/3">IMPRESSUM</p>
-            <p class="w-full overflow-hidden lg:w-1/3">KONTAKT</p>
-            <p class="w-full overflow-hidden lg:w-1/3">DATENSCHUTZ</p>
+            <p class="w-full overflow-hidden lg:w-1/3">{{pages.misc.footer.imprint}}</p>
+            <p class="w-full overflow-hidden lg:w-1/3">{{pages.misc.footer.contact}}</p>
+            <p class="w-full overflow-hidden lg:w-1/3">{{pages.misc.footer.privacy}}</p>
           </div>
         </div>
         <div id="rightFooterContentSection" class="pt-6 w-full overflow-hidden lg:w-1/2">
@@ -71,8 +71,8 @@
             class="flex flex-wrap overflow-hidden"
             style="width: 80%; justify-content: space-between;"
           >
-            <p class="w-full overflow-hidden lg:w-1/3">Tel: +49 451-3101 5101</p>
-            <p class="w-full overflow-hidden lg:w-1/3">E-Mail: office@imis.uni-luebeck.de</p>
+            <p class="w-full overflow-hidden lg:w-1/3">{{pages.misc.footer.contactNumber}}</p>
+            <p class="w-full overflow-hidden lg:w-1/3">E-Mail: {{ pages.misc.footer.email }}</p>
           </div>
         </div>
       </div>
@@ -81,6 +81,7 @@
 </template>
 
 <script>
+import { mapGetters } from "vuex";
 import ergosignImg from "../../assets/sponsors/ergosign.png";
 import machagImg from "../../assets/sponsors/machag.jpeg";
 import jungeImg from "../../assets/sponsors/junge.svg";
@@ -103,6 +104,9 @@ export default {
       instagramImg: instagramImg,
       twitterImg: twitterImg
     };
+  },
+  computed: {
+    ...mapGetters(["pages"])
   }
 };
 </script>

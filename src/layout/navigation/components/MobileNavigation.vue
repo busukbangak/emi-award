@@ -35,13 +35,13 @@
         <!-- router links -->
         <ul class="routerLinks flex flex-col text-center" style="margin-top: 10;">
           <li @click="toggleMenuBar" class="mt-6">
-            <router-link class="text-white hover:text-gray-600" :to="{ name: 'home'}">HOME</router-link>
+            <router-link class="text-white hover:text-gray-600" :to="{ name: 'home'}">{{pages.landingPage.name}}</router-link>
           </li>
           <li @click="toggleMenuBar" class="mt-6">
             <router-link
               class="text-white hover:text-gray-600"
               :to="{ name: 'projectOverview'}"
-            >PROJEKTE</router-link>
+            >{{pages.projectOverviewPage.name}}</router-link>
           </li>
           <li @click="toggleMenuBar" class="mt-6">
             <router-link
@@ -93,6 +93,7 @@
 </template>
 
 <script>
+import { mapGetters } from "vuex";
 import burgerMenuSvg from "../../../assets/navigation/burgermenu.svg?inline";
 import languageSvg from "../../../assets/navigation/language.svg?inline";
 import caretSvg from "../../../assets/navigation/caret.svg?inline";
@@ -138,6 +139,9 @@ export default {
         this.isLanguageMenuOpen = !this.isLanguageMenuOpen;
       }
     }
+  },
+  computed: {
+    ...mapGetters(["pages"])
   }
 };
 </script>

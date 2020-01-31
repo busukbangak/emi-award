@@ -4,13 +4,13 @@
       <!-- router links -->
       <ul class="routerLinks flex">
         <li class="mr-6">
-          <router-link class="text-black hover:text-gray-600" :to="{ name: 'home'}">HOME</router-link>
+          <router-link class="text-black hover:text-gray-600" :to="{ name: 'home'}">{{pages.landingPage.name}}</router-link>
         </li>
         <li class="mr-6">
           <router-link
             class="text-black hover:text-gray-600"
             :to="{ name: 'projectOverview'}"
-          >PROJEKTE</router-link>
+          >{{pages.projectOverviewPage.name}}</router-link>
         </li>
         <li class="mr-6">
           <router-link
@@ -48,11 +48,11 @@
             <li
               class="text-black hover:text-gray-600 cursor-pointer pt-3 pb-3 pl-2 pr-2"
               style="background: #ebebeb;"
-            >ENGLISH</li>
+            >{{pages.misc.language.english}}</li>
             <li
               class="text-black hover:text-gray-600 cursor-pointer pt-3 pb-3 pl-2 pr-2"
               style="background: #ebebeb;"
-            >GERMAN</li>
+            >{{pages.misc.language.german}}</li>
           </ul>
         </div>
       </div>
@@ -62,6 +62,7 @@
 </template>
 
 <script>
+import { mapGetters } from "vuex";
 import languageSvg from "../../../assets/navigation/language.svg?inline";
 import caretSvg from "../../../assets/navigation/caret.svg?inline";
 
@@ -79,6 +80,9 @@ export default {
     toggleLanguageMenu(event) {
       this.isLanguageMenuOpen = !this.isLanguageMenuOpen;
     }
+  },
+  computed: {
+    ...mapGetters(["pages"])
   }
 };
 </script>

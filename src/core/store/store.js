@@ -9,7 +9,9 @@ Vue.use(VueAxios, axios)
 
 export default new Vuex.Store({
   state: {
-    projects: database
+    projects: database.projects,
+    pages: database.pages
+    
   },
   actions: {
     initDatabase() {
@@ -19,6 +21,9 @@ export default new Vuex.Store({
   getters: {
     projects (state) {
       return state.projects;
+    },
+    pages (state) {
+      return state.pages;
     }
   }
 })

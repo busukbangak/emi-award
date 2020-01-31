@@ -6,28 +6,28 @@
     <h2 class="title text-center text-4xl font-bold text-white p-6">{{title}}</h2>
 
     <div style="margin: auto; display: flex;" class="previewContainer">
-      <div @click="previousPhoto" class="arrow-left">
+      <div @click="previousMedia" class="arrow-left">
         <leftSvg />
       </div>
 
-      <div class="imageSection" style="margin:auto;">
+      <div class="mediaSection" style="margin:auto;">
         <img
-          :src="images[currentImage]"
+          :src="media[currentMediaIndex]"
           style="object-fit: cover; width: 100%; height: 500px; margin: auto;"
-          class="previewImage"
+          class="previewMedia"
         />
         <div class="thumbnailBar flex overflow-hidden mt-6 mb-10">
-          <div v-for="(image, index) in images" :key="index" class="thumbnail overflow-hidden">
+          <div v-for="(medium, index) in media" :key="index" class="thumbnail overflow-hidden">
             <img
-              @click="swapImage($event)"
-              :src="image"
-              :class="[isCurrentImage(image) ? 'selectedImage' : '']"
+              @click="swapMedia($event)"
+              :src="medium"
+              :class="[isCurrentMedia(medium) ? 'selectedMedia' : '']"
             />
           </div>
         </div>
       </div>
 
-      <div @click="nextPhoto" class="arrow-right">
+      <div @click="nextMedia" class="arrow-right">
         <rightSvg />
       </div>
     </div>
@@ -44,45 +44,39 @@ export default {
     rightSvg: rightSvg
   },
   props: {
-    title: String
+    title: String,
+    media: Array
   },
   data() {
     return {
-      currentImage: 0,
-      images: [
-        "./assets/g1.jpg",
-        "./assets/g2.jpg",
-        "./assets/g3.jpg",
-        "./assets/g4.jpg",
-        "./assets/g5.jpg"
-      ]
+      currentMediaIndex: 0,
     };
   },
   methods: {
-    isCurrentImage(photo) {
-      return this.images[this.currentImage] == photo ? true : false;
+    isCurrentMedia(photo) {
+      return this.media[this.currentMediaIndex] == photo ? true : false;
     },
-    nextPhoto() {
-      if (this.images[this.currentImage + 1]) {
-        this.currentImage++;
+    nextMedia() {
+      if (this.media[this.currentMediaIndex + 1]) {
+        this.currentMediaIndex++;
       } else {
-        this.currentImage = 0;
+        this.currentMediaIndex = 0;
       }
     },
-    previousPhoto() {
-      if (this.images[this.currentImage - 1]) {
-        this.currentImage--;
+    previousMedia() {
+      if (this.media[this.currentMediaIndex - 1]) {
+        this.currentMediaIndex--;
       } else {
-        this.currentImage = this.images.length - 1;
+        this.currentMediaIndex = this.media.length - 1;
       }
     },
-    swapImage($event) {
+    swapMedia($event) {
       const path = $event.srcElement.currentSrc;
-      const imgName = path.split("/")[path.split("/").length - 1];
-      const clickedImageIndex = this.images.findIndex(imagePath => {
-        return imagePath.includes(imgName);
+      const mediaName = path.split("/")[path.split("/").length - 1];
+      const clickedMediaIndex = this.media.findIndex(mediaPath => {
+        return mediaPath.includes(mediaName);
       });
-      this.currentImage = clickedImageIndex;
+      this.currentMediaIndex = clickedMediaIndex;
     }
   }
 };
@@ -96,7 +90,7 @@ export default {
 .previewContainer {
   width: 100%;
 }
-.selectedImage {
+.selectedMedia {
   border: 2px solid #fc7f31 !important;
 }
 .arrow-left {
@@ -138,7 +132,7 @@ export default {
   .thumbnailBar {
     display: none;
   }
-  .imageSection {
+  .mediaSection {
     position: relative;
     width: 100%;
   }
