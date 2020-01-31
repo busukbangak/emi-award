@@ -34,7 +34,7 @@
           "./assets/demo_360.jpg",
           "./assets/demo_360.jpg"
         ],
-        "gltfObject": "./assets/t-shirt.gltf"
+        "gltfObject": {"path": "./assets/t-shirt.gltf", "position": "0.0 1.077 0.0", "scale": "0.4 0.4 0.4"}
       }
     },
     {
@@ -66,7 +66,7 @@
           "./assets/arreallife.png"
         ],
         "skyboxes": [],
-        "gltfObject": ""
+        "gltfObject": {"path": "", "position": "", "scale": ""}
       }
     },
     {
@@ -99,7 +99,7 @@
           "./assets/thereality.png"
         ],
         "skyboxes": [],
-        "gltfObject": ""
+        "gltfObject": {"path": "", "position": "", "scale": ""}
       }
     }
   ],
