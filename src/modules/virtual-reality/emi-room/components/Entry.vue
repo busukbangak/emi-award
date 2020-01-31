@@ -48,7 +48,7 @@ name: 'Entry',
     },
     hasObject: function() {
       // Ueberpruefung auf 3-D Modell
-      return !(this.project.media.gltfObject === "");
+      return !(this.project.media.gltfObject["path"] === "");
     }
   }
 }

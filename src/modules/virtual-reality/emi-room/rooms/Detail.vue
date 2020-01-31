@@ -16,7 +16,7 @@
       <a-cylinder color="#bdbdbd" height="0.1" radius="0.8" position="0 0.1 0" segments-radial="8"></a-cylinder> 
 
       <!-- Model -->
-      <a-gltf-model :src="getObject()" position="0 1.077 0" scale="0.4 0.4 0.4" rotation-animation="initSpeed: 0.02"></a-gltf-model>
+      <a-gltf-model :src="getObject()" :position="getObjectPosition()" :scale="getObjectScale()" rotation-animation="initSpeed: 0.02"></a-gltf-model>
     </a-entity> 
 
     <!-- Infotafel -->
@@ -76,10 +76,26 @@ export default {
     },
     getObject: function() {
       // Gebe Modell zurueck
-      if (this.project.media.gltfObject === "") {
+      if (this.project.media.gltfObject["path"] === "") {
         return '#emi_pokal';
       }else {
-        return this.project.media.gltfObject;
+        return this.project.media.gltfObject["path"];
+      }
+    },
+    getObjectPosition: function() {
+      // Gebe Modell zurueck
+      if (this.project.media.gltfObject["position"] === "") {
+        return '0.0 1.0 0.0';
+      }else {
+        return this.project.media.gltfObject["position"];
+      }
+    },
+    getObjectScale: function() {
+      // Gebe Modell zurueck
+      if (this.project.media.gltfObject["scale"] === "") {
+        return '0.4 0.4 0.4';
+      }else {
+        return this.project.media.gltfObject["scale"];
       }
     },
     calcRotation: function (posX, posZ, targetX, targetZ) {

@@ -24,7 +24,7 @@
     "media": { 
       "images": ["./assets/virtualwear.jpg", "./assets/demo.png", "./assets/demo.png"], 
       "skyboxes": ["./assets/demo_360.jpg", "./assets/audimax_360.JPG"], 
-      "gltfObject": "./assets/t-shirt.gltf"
+      "gltfObject": {"path": "./assets/t-shirt.gltf", "position": "0.0 1.077 0.0", "scale": "0.4 0.4 0.4"}
     }
   },
   "1": {
@@ -53,7 +53,7 @@
     "media": { 
       "images": ["./assets/arreallife.png"], 
       "skyboxes": [], 
-      "gltfObject": ""
+      "gltfObject": {"path": "", "position": "", "scale": ""}
     }
   },
   "2": {
@@ -83,7 +83,7 @@
     "media": { 
       "images": ["./assets/thereality.png"], 
       "skyboxes": [], 
-      "gltfObject": ""
+      "gltfObject": {"path": "", "position": "", "scale": ""}
     }
   },
   "3": {
@@ -111,7 +111,7 @@
     "media": { 
       "images": ["./assets/demo.png"], 
       "skyboxes": [], 
-      "gltfObject": ""
+      "gltfObject": {"path": "", "position": "", "scale": ""}
     }
   },
   "4": {
@@ -139,7 +139,7 @@
     "media": { 
       "images": ["./assets/demo.png"], 
       "skyboxes": [], 
-      "gltfObject": ""
+      "gltfObject": {"path": "", "position": "", "scale": ""}
     }
   },
   "5": {
@@ -167,7 +167,7 @@
     "media": { 
       "images": ["./assets/demo.png"], 
       "skyboxes": [], 
-      "gltfObject": ""
+      "gltfObject": {"path": "", "position": "", "scale": ""}
     }
   },
   "6": {
@@ -195,7 +195,7 @@
     "media": { 
       "images": ["./assets/demo.png"], 
       "skyboxes": [], 
-      "gltfObject": ""
+      "gltfObject": {"path": "", "position": "", "scale": ""}
     }
   },
   "7": {
@@ -223,7 +223,7 @@
     "media": { 
       "images": ["./assets/demo.png"], 
       "skyboxes": [], 
-      "gltfObject": ""
+      "gltfObject": {"path": "", "position": "", "scale": ""}
     }
   },
   "8": {
@@ -251,7 +251,7 @@
     "media": { 
       "images": ["./assets/demo.png"], 
       "skyboxes": [], 
-      "gltfObject": ""
+      "gltfObject": {"path": "", "position": "", "scale": ""}
     }
   }
 }
