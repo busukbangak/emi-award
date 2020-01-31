@@ -9,25 +9,28 @@ import VirtualReality from '../../modules/virtual-reality/VirtualReality.vue'
 Vue.use(VueRouter)
 
 const routes = [{
-        path: '/home',
-        name: 'home',
-        component: LandingPage
-    },
-    {
-        path: '/projectOverview',
-        name: 'projectOverview',
-        component: ProjectOverview
-    },
-    {
-        path: '/projectDetail', // TODO: Dynamically add project names
-        name: 'projectDetail',
-        component: ProjectDetail
-    },
-    {
-        path: '/virtualReality',
-        name: 'virtualReality',
-        component: VirtualReality
-    },
+    path: '*',
+    component: LandingPage
+}, {
+    path: '/home',
+    name: 'home',
+    component: LandingPage
+},
+{
+    path: '/projectOverview',
+    name: 'projectOverview',
+    component: ProjectOverview
+},
+{
+    path: '/projectDetail', // TODO: Dynamically add project names
+    name: 'projectDetail',
+    component: ProjectDetail
+},
+{
+    path: '/virtualReality',
+    name: 'virtualReality',
+    component: VirtualReality
+},
 ]
 
 const router = new VueRouter({
