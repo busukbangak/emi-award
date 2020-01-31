@@ -4,7 +4,10 @@
       <!-- router links -->
       <ul class="routerLinks flex">
         <li class="mr-6">
-          <router-link class="text-black hover:text-gray-600" :to="{ name: 'home'}">{{pages.landingPage.name}}</router-link>
+          <router-link
+            class="text-black hover:text-gray-600"
+            :to="{ name: 'home'}"
+          >{{pages.landingPage.name}}</router-link>
         </li>
         <li class="mr-6">
           <router-link
@@ -46,10 +49,12 @@
             style="box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.2);"
           >
             <li
-              class="text-black hover:text-gray-600 cursor-pointer pt-3 pb-3 pl-2 pr-2"
+              @click="toggleLanguageMenu($event)"
+              class="text-gray-500 hover:text-gray-600 cursor-pointer pt-3 pb-3 pl-2 pr-2"
               style="background: #ebebeb;"
             >{{pages.misc.language.english}}</li>
             <li
+              @click="toggleLanguageMenu($event)"
               class="text-black hover:text-gray-600 cursor-pointer pt-3 pb-3 pl-2 pr-2"
               style="background: #ebebeb;"
             >{{pages.misc.language.german}}</li>

@@ -75,7 +75,7 @@
           <div class="languageMenu" :class="[isLanguageMenuOpen ? '' : 'invisible']">
             <ul class="flex flex-col text-center">
               <li
-                class="mt-6 text-white hover:text-gray-600 cursor-pointer"
+                class="mt-6 text-gray-500 hover:text-gray-600 cursor-pointer"
                 @click="toggleMenuBar($event); toggleLanguageMenu($event);"
               >ENGLISH</li>
               <li
