@@ -3,7 +3,7 @@
     <div style="width: 80%; margin: auto;" class="pt-6 pb-12">
       <div class="flex flex-wrap overflow-hidden pb-6">
         <div id="sponsors-section" class="pt-6 w-full overflow-hidden lg:w-1/2">
-          <h3 class="text-xl font-medium">{{pages.misc.footer.sponsorsTitle}}</h3>
+          <h3 class="text-lg font-medium">{{pages.misc.footer.sponsorsTitle}}</h3>
           <div
             id="sponsors"
             class="flex flex-wrap overflow-hidden"
@@ -12,67 +12,77 @@
             <img
               :src="ergosignImg"
               class="w-full overflow-hidden lg:w-1/3"
-              style="margin-top: 15px; height: 50px; width: 125px;"
+              style="margin-top: 15px; height: 40px; width: 115px;"
             />
             <img
               :src="machagImg"
               class="w-full overflow-hidden lg:w-1/3"
-              style="margin-top: 15px; height: 50px; width: 125px;"
+              style="margin-top: 15px; height: 40px; width: 115px;"
             />
             <img
               :src="jungeImg"
               class="w-full overflow-hidden lg:w-1/3"
-              style="margin-top: 15px; height: 50px; width: 125px;"
+              style="margin-top: 15px; height: 40px; width: 115px;"
             />
           </div>
         </div>
 
         <div id="social-section" class="pt-6 w-full overflow-hidden lg:w-1/2">
-          <h3 class="text-xl font-medium">{{pages.misc.footer.socialTitle}}</h3>
+          <h3 class="text-lg font-medium">{{pages.misc.footer.socialTitle}}</h3>
           <div
             id="social"
             class="flex flex-wrap overflow-hidden"
-            style="width: 50%;justify-content: space-between;"
+            style="width: 40%;justify-content: space-between;"
           >
-            <img
+            <a href="https://www.facebook.com/events/186373419415258/" target="_blank"><img
               :src="facebookImg"
               class="w-full overflow-hidden lg:w-1/3"
-              style="margin-top: 15px; height: 50px; width: 50px;"
-            />
-            <img
+              style="margin-top: 15px; height: 40px; width: 40px;"
+            /></a>
+            <a href="https://www.instagram.com/emi_award_luebeck" target="_blank"><img
               :src="instagramImg"
               class="w-full overflow-hidden lg:w-1/3"
-              style="margin-top: 15px; height: 50px; width: 50px;"
-            />
-            <img
+              style="margin-top: 15px; height: 40px; width: 40px;"
+            /></a>
+            <a href="https://twitter.com/HI_MDI" target="_blank"><img
               :src="twitterImg"
               class="w-full overflow-hidden lg:w-1/3"
-              style=" margin-top: 15px; height: 50px; width: 50px;"
-            />
+              style=" margin-top: 15px; height: 40px; width: 40px;"
+            /></a>
           </div>
         </div>
       </div>
       <app-seperator></app-seperator>
       <div class="flex flex-wrap overflow-hidden">
         <div id="leftFooterContentSection" class="pt-6 w-full overflow-hidden lg:w-1/2">
-          <div
-            id="leftFooterContent"
-            class="flex flex-wrap overflow-hidden"
-            style="width: 80%; justify-content: space-between;"
-          >
-            <p class="w-full overflow-hidden lg:w-1/3">{{pages.misc.footer.imprint}}</p>
-            <p class="w-full overflow-hidden lg:w-1/3">{{pages.misc.footer.contact}}</p>
-            <p class="w-full overflow-hidden lg:w-1/3">{{pages.misc.footer.privacy}}</p>
+          <div id="leftFooterContent" class="flex flex-wrap overflow-hidden">
+            <p class="w-full overflow-hidden text-sm lg:w-24 lg:mr-4">
+              <a href="#" class="text-gray-800 hover:text-gray-500">{{pages.misc.footer.imprint}}</a>
+            </p>
+            <p class="w-full overflow-hidden text-sm lg:w-24">
+              <a href="#" class="text-gray-800 hover:text-gray-500">{{pages.misc.footer.contact}}</a>
+            </p>
+            <p class="w-full overflow-hidden text-sm lg:w-32 lg:mr-6">
+              <a href="#" class="text-gray-800 hover:text-gray-500">{{pages.misc.footer.privacy}}</a>
+            </p>
           </div>
         </div>
         <div id="rightFooterContentSection" class="pt-6 w-full overflow-hidden lg:w-1/2">
-          <div
-            id="rightFooterContent"
-            class="flex flex-wrap overflow-hidden"
-            style="width: 80%; justify-content: space-between;"
-          >
-            <p class="w-full overflow-hidden lg:w-1/3">{{pages.misc.footer.contactNumber}}</p>
-            <p class="w-full overflow-hidden lg:w-1/3">E-Mail: {{ pages.misc.footer.email }}</p>
+          <div id="rightFooterContent" class="flex flex-wrap overflow-hidden">
+            <p class="w-full overflow-hidden text-sm lg:w-1/2">
+              {{pages.misc.footer.contactNumberText}}
+              <a
+                :href="`tel:${pages.misc.footer.contactNumber}`"
+                class="text-gray-800 hover:text-gray-500"
+              >{{pages.misc.footer.contactNumber}}</a>
+            </p>
+            <p class="w-full overflow-hidden text-sm lg:w-1/2">
+              E-Mail:
+              <a
+                :href="`mailto:${pages.misc.footer.email}`"
+                class="text-gray-800 hover:text-gray-500"
+              >{{ pages.misc.footer.email }}</a>
+            </p>
           </div>
         </div>
       </div>
