@@ -35,7 +35,10 @@
         <!-- router links -->
         <ul class="routerLinks flex flex-col text-center" style="margin-top: 10;">
           <li @click="toggleMenuBar" class="mt-6">
-            <router-link class="text-white hover:text-gray-600" :to="{ name: 'home'}">{{pages.landingPage.name}}</router-link>
+            <router-link
+              class="text-white hover:text-gray-600"
+              :to="{ name: 'home'}"
+            >{{pages.landingPage.name}}</router-link>
           </li>
           <li @click="toggleMenuBar" class="mt-6">
             <router-link
@@ -77,11 +80,11 @@
               <li
                 class="mt-6 text-gray-500 hover:text-gray-600 cursor-pointer"
                 @click="toggleMenuBar($event); toggleLanguageMenu($event);"
-              >ENGLISH</li>
+              >{{pages.misc.language.english}}</li>
               <li
                 class="mt-6 text-white hover:text-gray-600 cursor-pointer"
                 @click="toggleMenuBar($event); toggleLanguageMenu($event);"
-              >GERMAN</li>
+              >{{pages.misc.language.german}}</li>
             </ul>
           </div>
         </div>
