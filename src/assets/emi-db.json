@@ -23,7 +23,7 @@
     "votes": 45,
     "media": { 
       "images": ["./assets/virtualwear.jpg", "./assets/demo.png", "./assets/demo.png"], 
-      "skyboxes": ["./assets/demo_360.jpg"], 
+      "skyboxes": ["./assets/demo_360.jpg", "./assets/audimax_360.JPG"], 
       "gltfObject": "./assets/t-shirt.gltf"
     }
   },

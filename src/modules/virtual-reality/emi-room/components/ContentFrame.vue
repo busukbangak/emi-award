@@ -32,7 +32,7 @@
     <a-text :value="year" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="left" baseline="top" width="1.8" wrap-count="60" position="-0.78 -0.45 0.05"></a-text>
 
     <!-- Team -->
-    <a-gltf-model v-for="(member, index) in members" :key="member._id" src="#member" scale="0.7 0.7 0.7" :position="calcMemberPosition(index)">
+    <a-gltf-model v-for="(member, index) in members" :key="member._id" src="#member" scale="0.8 0.8 0.8" :position="calcMemberPosition(index)">
       <a-plane color="black" width="0.94" height="0.3" position="0.0 0.6 0.0">
         <a-text :value="member" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="center" width="1.0" wrap-count="20" position="0.0 0.0 0.01"></a-text>
       </a-plane>
@@ -66,7 +66,7 @@ export default {
       // Berechne die Position der Mitglieder
 
       // Platz zwischen Figuren
-      const space = 0.7;
+      const space = 0.8;
 
       // Berechne die x Position der Figuren, diese werden mittig platziert
       const xPos = -(((this.members.length-1)/2)*space)+index*space;

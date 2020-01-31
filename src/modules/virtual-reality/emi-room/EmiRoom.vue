@@ -33,7 +33,7 @@
 
       <!-- Boden 
       <a-cylinder id="ground" color="#5D707F" height="0.1" radius="4" position="0 0 0" segments-radial="8" v-if="showRooms(true)"></a-cylinder>-->
-      <a-gltf-model id="ground" src="#ground" scale="1.5 1.5 1.5" position="0.0 -0.25 0.0"></a-gltf-model>
+      <a-gltf-model src="#ground" scale="1.5 1.5 1.5" position="0.0 -0.25 0.0" v-if="showRooms(true)"></a-gltf-model>
 
       <a-entity id="rooms">
         <!-- Uebersicht -->
@@ -124,6 +124,30 @@ export default {
 
     // Jahr setzen
     _this.selectedYear = _this.years[0];
+
+    /*window.THREE.Cache.add("assetId", "")
+
+    var textureManager = new THREE.LoadingManager();
+    textureManager.onProgress = function ( item, loaded, total ) {
+        // this gets called after any item has been loaded
+    };
+
+    textureManager.onLoad = function () {
+        // all textures are loaded
+        // ...
+    };
+
+    var textureLoader = new THREE.ImageLoader( textureManager );
+
+    for (var p in _this.projects) {
+      const skyboxes = _this.projects[p].media["skyboxes"];
+      for (let i = 0; i < skyboxes.length; i++) {
+        const skyboxPath = skyboxes[i];
+        textureLoader.load(skyboxPath, function ( image ) {
+          console.log("Finish");
+        });
+      }
+    }*/
 
     // Event zum Rotieren des Raumes
     _this.bus.$on('setRotation', (id) => _this.setRotation(id));
