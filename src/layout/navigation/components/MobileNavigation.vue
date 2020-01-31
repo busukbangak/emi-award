@@ -78,12 +78,14 @@
           <div class="languageMenu" :class="[isLanguageMenuOpen ? '' : 'invisible']">
             <ul class="flex flex-col text-center">
               <li
-                class="mt-6 text-gray-500 hover:text-gray-600 cursor-pointer"
-                @click="toggleMenuBar($event); toggleLanguageMenu($event);"
+                class="mt-6 hover:text-gray-600 cursor-pointer"
+                @click="toggleMenuBar($event); toggleLanguageMenu($event); swapLanguage('db-en')"
+                :class="[$i18n.locale === 'db-en' ? 'text-white' : 'text-gray-500']"
               >{{pages.misc.language.english}}</li>
               <li
-                class="mt-6 text-white hover:text-gray-600 cursor-pointer"
-                @click="toggleMenuBar($event); toggleLanguageMenu($event);"
+                class="mt-6 hover:text-gray-600 cursor-pointer"
+                @click="toggleMenuBar($event); toggleLanguageMenu($event); swapLanguage('db-de')"
+                :class="[$i18n.locale === 'db-de' ? 'text-white' : 'text-gray-500']"
               >{{pages.misc.language.german}}</li>
             </ul>
           </div>
@@ -141,6 +143,9 @@ export default {
       } else {
         this.isLanguageMenuOpen = !this.isLanguageMenuOpen;
       }
+    },
+    swapLanguage(language) {
+      this.$i18n.locale = language;
     }
   },
   computed: {

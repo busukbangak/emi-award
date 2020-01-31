@@ -49,13 +49,15 @@
             style="box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.2);"
           >
             <li
-              @click="toggleLanguageMenu($event)"
-              class="text-gray-500 hover:text-gray-600 cursor-pointer pt-3 pb-3 pl-2 pr-2"
+              @click="toggleLanguageMenu($event); swapLanguage('db-en')"
+              class="hover:text-gray-600 cursor-pointer pt-3 pb-3 pl-2 pr-2"
+              :class="[$i18n.locale === 'db-en' ? 'text-black' : 'text-gray-500']"
               style="background: #ebebeb;"
             >{{pages.misc.language.english}}</li>
             <li
-              @click="toggleLanguageMenu($event)"
-              class="text-black hover:text-gray-600 cursor-pointer pt-3 pb-3 pl-2 pr-2"
+              @click="toggleLanguageMenu($event); swapLanguage('db-de')"
+              class="hover:text-gray-600 cursor-pointer pt-3 pb-3 pl-2 pr-2"
+              :class="[$i18n.locale === 'db-de' ? 'text-black' : 'text-gray-500']"
               style="background: #ebebeb;"
             >{{pages.misc.language.german}}</li>
           </ul>
@@ -84,6 +86,9 @@ export default {
   methods: {
     toggleLanguageMenu(event) {
       this.isLanguageMenuOpen = !this.isLanguageMenuOpen;
+    },
+    swapLanguage(language) {
+      this.$i18n.locale = language;
     }
   },
   computed: {

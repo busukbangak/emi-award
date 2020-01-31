@@ -10,7 +10,7 @@ Vue.use(VueRouter)
 
 const routes = [{
     path: '*',
-    component: LandingPage
+    redirect: "/home"
 }, {
     path: '/home',
     name: 'home',
