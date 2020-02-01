@@ -3,7 +3,7 @@
     <div style="width: 80%; margin: auto;" class="pt-6 pb-12">
       <div class="flex flex-wrap overflow-hidden pb-6">
         <div id="sponsors-section" class="pt-6 w-full overflow-hidden lg:w-1/2">
-          <h3 class="text-lg font-medium">{{pages.misc.footer.sponsorsTitle}}</h3>
+          <h3 class="text-lg font-medium">{{$t('pages.misc.footer.sponsorsTitle')}}</h3>
           <div
             id="sponsors"
             class="flex flex-wrap overflow-hidden"
@@ -28,27 +28,33 @@
         </div>
 
         <div id="social-section" class="pt-6 w-full overflow-hidden lg:w-1/2">
-          <h3 class="text-lg font-medium">{{pages.misc.footer.socialTitle}}</h3>
+          <h3 class="text-lg font-medium">{{$t('pages.misc.footer.socialTitle')}}</h3>
           <div
             id="social"
             class="flex flex-wrap overflow-hidden"
             style="width: 40%;justify-content: space-between;"
           >
-            <a href="https://www.facebook.com/events/186373419415258/" target="_blank"><img
-              :src="facebookImg"
-              class="w-full overflow-hidden lg:w-1/3"
-              style="margin-top: 15px; height: 40px; width: 40px;"
-            /></a>
-            <a href="https://www.instagram.com/emi_award_luebeck" target="_blank"><img
-              :src="instagramImg"
-              class="w-full overflow-hidden lg:w-1/3"
-              style="margin-top: 15px; height: 40px; width: 40px;"
-            /></a>
-            <a href="https://twitter.com/HI_MDI" target="_blank"><img
-              :src="twitterImg"
-              class="w-full overflow-hidden lg:w-1/3"
-              style=" margin-top: 15px; height: 40px; width: 40px;"
-            /></a>
+            <a href="https://www.facebook.com/events/186373419415258/" target="_blank">
+              <img
+                :src="facebookImg"
+                class="w-full overflow-hidden lg:w-1/3"
+                style="margin-top: 15px; height: 40px; width: 40px;"
+              />
+            </a>
+            <a href="https://www.instagram.com/emi_award_luebeck" target="_blank">
+              <img
+                :src="instagramImg"
+                class="w-full overflow-hidden lg:w-1/3"
+                style="margin-top: 15px; height: 40px; width: 40px;"
+              />
+            </a>
+            <a href="https://twitter.com/HI_MDI" target="_blank">
+              <img
+                :src="twitterImg"
+                class="w-full overflow-hidden lg:w-1/3"
+                style=" margin-top: 15px; height: 40px; width: 40px;"
+              />
+            </a>
           </div>
         </div>
       </div>
@@ -56,32 +62,42 @@
       <div class="flex flex-wrap overflow-hidden">
         <div id="leftFooterContentSection" class="pt-6 w-full overflow-hidden lg:w-1/2">
           <div id="leftFooterContent" class="flex flex-wrap overflow-hidden">
-            <p class="w-full overflow-hidden text-sm lg:w-24 lg:mr-4">
-              <a href="#" class="text-gray-800 hover:text-gray-500">{{pages.misc.footer.imprint}}</a>
+            <p class="w-full overflow-hidden text-sm lg:w-24"
+            :class="[$i18n.locale === 'db-de' ? 'lg:mr-4' : 'lg:-mr-2']">
+              <a
+                href="#"
+                class="text-gray-800 hover:text-gray-500"
+              >{{$t('pages.misc.footer.imprint')}}</a>
             </p>
             <p class="w-full overflow-hidden text-sm lg:w-24">
-              <a href="#" class="text-gray-800 hover:text-gray-500">{{pages.misc.footer.contact}}</a>
+              <a
+                href="#"
+                class="text-gray-800 hover:text-gray-500"
+              >{{$t('pages.misc.footer.contact')}}</a>
             </p>
             <p class="w-full overflow-hidden text-sm lg:w-32 lg:mr-6">
-              <a href="#" class="text-gray-800 hover:text-gray-500">{{pages.misc.footer.privacy}}</a>
+              <a
+                href="#"
+                class="text-gray-800 hover:text-gray-500"
+              >{{$t('pages.misc.footer.privacy')}}</a>
             </p>
           </div>
         </div>
         <div id="rightFooterContentSection" class="pt-6 w-full overflow-hidden lg:w-1/2">
           <div id="rightFooterContent" class="flex flex-wrap overflow-hidden">
             <p class="w-full overflow-hidden text-sm lg:w-1/2">
-              {{pages.misc.footer.contactNumberText}}
+              {{$t('pages.misc.footer.contactNumberText')}}
               <a
-                :href="`tel:${pages.misc.footer.contactNumber}`"
+                :href="`tel:${$t('pages.misc.footer.contactNumber')}`"
                 class="text-gray-800 hover:text-gray-500"
-              >{{pages.misc.footer.contactNumber}}</a>
+              >{{$t('pages.misc.footer.contactNumber')}}</a>
             </p>
             <p class="w-full overflow-hidden text-sm lg:w-1/2">
               E-Mail:
               <a
-                :href="`mailto:${pages.misc.footer.email}`"
+                :href="`mailto:${$t('pages.misc.footer.email')}`"
                 class="text-gray-800 hover:text-gray-500"
-              >{{ pages.misc.footer.email }}</a>
+              >{{ $t('pages.misc.footer.email') }}</a>
             </p>
           </div>
         </div>
@@ -91,7 +107,6 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex";
 import ergosignImg from "../../assets/sponsors/ergosign.png";
 import machagImg from "../../assets/sponsors/machag.jpeg";
 import jungeImg from "../../assets/sponsors/junge.svg";
@@ -114,9 +129,6 @@ export default {
       instagramImg: instagramImg,
       twitterImg: twitterImg
     };
-  },
-  computed: {
-    ...mapGetters(["pages"])
   }
 };
 </script>

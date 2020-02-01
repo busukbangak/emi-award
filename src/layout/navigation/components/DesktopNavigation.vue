@@ -7,13 +7,13 @@
           <router-link
             class="text-black hover:text-gray-600"
             :to="{ name: 'home'}"
-          >{{pages.landingPage.name}}</router-link>
+          >{{$t('pages.landingPage.name')}}</router-link>
         </li>
         <li class="mr-6">
           <router-link
             class="text-black hover:text-gray-600"
             :to="{ name: 'projectOverview'}"
-          >{{pages.projectOverviewPage.name}}</router-link>
+          >{{$t('pages.projectOverviewPage.name')}}</router-link>
         </li>
         <li class="mr-6">
           <router-link
@@ -53,13 +53,13 @@
               class="hover:text-gray-600 cursor-pointer pt-3 pb-3 pl-2 pr-2"
               :class="[$i18n.locale === 'db-en' ? 'text-black' : 'text-gray-500']"
               style="background: #ebebeb;"
-            >{{pages.misc.language.english}}</li>
+            >{{$t('pages.misc.language.english')}}</li>
             <li
               @click="toggleLanguageMenu($event); swapLanguage('db-de')"
               class="hover:text-gray-600 cursor-pointer pt-3 pb-3 pl-2 pr-2"
               :class="[$i18n.locale === 'db-de' ? 'text-black' : 'text-gray-500']"
               style="background: #ebebeb;"
-            >{{pages.misc.language.german}}</li>
+            >{{$t('pages.misc.language.german')}}</li>
           </ul>
         </div>
       </div>
@@ -69,7 +69,6 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex";
 import languageSvg from "../../../assets/navigation/language.svg?inline";
 import caretSvg from "../../../assets/navigation/caret.svg?inline";
 
@@ -90,9 +89,6 @@ export default {
     swapLanguage(language) {
       this.$i18n.locale = language;
     }
-  },
-  computed: {
-    ...mapGetters(["pages"])
   }
 };
 </script>
