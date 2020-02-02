@@ -1,6 +1,6 @@
 <template>
   <nav
-    class="fixed w-full flex items-center justify-between flex-wrap p-3 z-50"
+    class="fixed w-full flex items-center justify-between flex-wrap p-3 z-50 top-0"
     style="background: #ebebeb"
   >
     <app-branding></app-branding>

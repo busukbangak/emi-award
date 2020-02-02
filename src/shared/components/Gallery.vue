@@ -1,34 +1,37 @@
 <template >
-  <div
-    style="background: #343434; margin: 0 auto 0; display: flex; flex-direction: column;"
-    class="galleryContainer"
-  >
-    <h2 class="title text-center text-4xl font-bold text-white p-6">{{title}}</h2>
+  <div class="componentWrapper bg-gray-1337">
+    <div
+      class="flex flex-col m-auto galleryContainer bg-gray-1337 w-full"
+      :class="[`lg:w-${galleryPageMargin}`]"
+    >
+      <h2 class="title text-center text-4xl font-bold text-white p-6">{{title}}</h2>
 
-    <div style="margin: auto; display: flex;" class="previewContainer">
-      <div @click="previousMedia" class="arrow-left">
-        <leftSvg />
-      </div>
+      <div style="margin: auto; display: flex;" class="previewContainer">
+        <div @click="previousMedia" class="arrow-left">
+          <leftSvg />
+        </div>
 
-      <div class="mediaSection" style="margin:auto;">
-        <img
-          :src="media[currentMediaIndex]"
-          style="object-fit: cover; width: 100%; height: 500px; margin: auto;"
-          class="previewMedia"
-        />
-        <div class="thumbnailBar flex overflow-hidden mt-6 mb-10">
-          <div v-for="(medium, index) in media" :key="index" class="thumbnail overflow-hidden">
-            <img
-              @click="swapMedia($event)"
-              :src="medium"
-              :class="[isCurrentMedia(medium) ? 'selectedMedia' : '']"
-            />
+        <div class="mediaSection w-full" style="margin:auto;">
+          <img
+            :src="media[currentMediaIndex]"
+            style="width: 100%; height: 500px; margin: auto;"
+            class="previewMedia object-cover lg:object-contain"
+          />
+          <div class="thumbnailBar flex overflow-hidden mt-6 mb-10">
+            <div v-for="(medium, index) in media" :key="index" class="thumbnail overflow-hidden">
+              <img
+                @click="swapMedia($event)"
+                :src="medium"
+                style="max-height: 200px;"
+                :class="[isCurrentMedia(medium) ? 'selectedMedia' : '']"
+              />
+            </div>
           </div>
         </div>
-      </div>
 
-      <div @click="nextMedia" class="arrow-right">
-        <rightSvg />
+        <div @click="nextMedia" class="arrow-right">
+          <rightSvg />
+        </div>
       </div>
     </div>
   </div>
@@ -45,11 +48,12 @@ export default {
   },
   props: {
     title: String,
-    media: Array
+    media: Array,
+    galleryPageMargin: String
   },
   data() {
     return {
-      currentMediaIndex: 0,
+      currentMediaIndex: 0
     };
   },
   methods: {
@@ -83,10 +87,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.galleryContainer {
-  width: 80%;
-}
-
 .previewContainer {
   width: 100%;
 }
@@ -124,10 +124,6 @@ export default {
 @media (max-width: 1024px) {
   .title {
     display: none;
-  }
-
-  .galleryContainer {
-    width: 100%;
   }
   .thumbnailBar {
     display: none;

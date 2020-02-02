@@ -1,18 +1,18 @@
 <template>
-  <div class="flex flex-wrap overflow-hidden" style="width:80%; margin: 24px auto 24px;">
+  <div class="flex flex-wrap overflow-hidden">
     <div class="w-full overflow-hidden lg:w-1/2 text-4xl">
-      <h1 class="text-left mb-6 font-bold">
+      <h1 class="text-left mb-3 font-bold">
         {{ titleFirstLine }}
-        <br />
+        <br v-if="titleSecondLine"/>
         {{ titleSecondLine }}
-        <br />
+        <br v-if="titleThirdLine"/>
         {{ titleThirdLine }}
       </h1>
     </div>
 
     <div class="w-full overflow-hidden lg:w-1/2">
       <div class="mt-2 text-left">
-        <div v-html="htmlText"></div>
+        <slot></slot>
       </div>
     </div>
   </div>
@@ -24,8 +24,7 @@ export default {
   props: {
     titleFirstLine: String,
     titleSecondLine: String,
-    titleThirdLine: String,
-    htmlText: String
+    titleThirdLine: String
   }
 };
 </script>

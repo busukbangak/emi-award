@@ -10,12 +10,14 @@ Vue.use(VueAxios, axios)
 export default new Vuex.Store({
   state: {
     projects: database.projects,
-    pages: database.pages
+    pages: database.pages,
+    navigation: true,
+    footer: true
     
   },
   actions: {
     initDatabase() {
-      // here should be the axios code loaded 
+      // TODO: here should be the axios code loaded 
     }
   },
   getters: {

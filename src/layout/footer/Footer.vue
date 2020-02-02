@@ -1,13 +1,13 @@
 <template>
   <div style="background: rgb(235, 235, 235);">
-    <div style="width: 80%; margin: auto;" class="pt-6 pb-12">
+    <div class="pt-6 pb-12 w-10/12 m-auto">
       <div class="flex flex-wrap overflow-hidden pb-6">
         <div id="sponsors-section" class="pt-6 w-full overflow-hidden lg:w-1/2">
-          <h3 class="text-lg font-medium">{{$t('pages.misc.footer.sponsorsTitle')}}</h3>
+          <h3 class="text-lg">{{$t('pages.misc.footer.sponsorsTitle')}}</h3>
           <div
             id="sponsors"
-            class="flex flex-wrap overflow-hidden"
-            style="width: 80%; justify-content: space-between;"
+            class="flex flex-wrap overflow-hidden w-9/12"
+            style="justify-content: space-between;"
           >
             <img
               :src="ergosignImg"
@@ -28,7 +28,7 @@
         </div>
 
         <div id="social-section" class="pt-6 w-full overflow-hidden lg:w-1/2">
-          <h3 class="text-lg font-medium">{{$t('pages.misc.footer.socialTitle')}}</h3>
+          <h3 class="text-lg">{{$t('pages.misc.footer.socialTitle')}}</h3>
           <div
             id="social"
             class="flex flex-wrap overflow-hidden"
@@ -66,19 +66,19 @@
             :class="[$i18n.locale === 'db-de' ? 'lg:mr-4' : 'lg:-mr-2']">
               <a
                 href="#"
-                class="text-gray-800 hover:text-gray-500"
+                class="text-gray-1337 hover:text-gray-600"
               >{{$t('pages.misc.footer.imprint')}}</a>
             </p>
             <p class="w-full overflow-hidden text-sm lg:w-24">
               <a
                 href="#"
-                class="text-gray-800 hover:text-gray-500"
+                class="text-gray-1337 hover:text-gray-600"
               >{{$t('pages.misc.footer.contact')}}</a>
             </p>
             <p class="w-full overflow-hidden text-sm lg:w-32 lg:mr-6">
               <a
                 href="#"
-                class="text-gray-800 hover:text-gray-500"
+                class="text-gray-1337 hover:text-gray-600"
               >{{$t('pages.misc.footer.privacy')}}</a>
             </p>
           </div>
@@ -89,14 +89,14 @@
               {{$t('pages.misc.footer.contactNumberText')}}
               <a
                 :href="`tel:${$t('pages.misc.footer.contactNumber')}`"
-                class="text-gray-800 hover:text-gray-500"
+                class="text-gray-1337 hover:text-gray-600"
               >{{$t('pages.misc.footer.contactNumber')}}</a>
             </p>
             <p class="w-full overflow-hidden text-sm lg:w-1/2">
               E-Mail:
               <a
                 :href="`mailto:${$t('pages.misc.footer.email')}`"
-                class="text-gray-800 hover:text-gray-500"
+                class="text-gray-1337 hover:text-gray-600"
               >{{ $t('pages.misc.footer.email') }}</a>
             </p>
           </div>

@@ -8,6 +8,8 @@ import VirtualReality from '../../modules/virtual-reality/VirtualReality.vue'
 
 Vue.use(VueRouter)
 
+/*  TODO: add language routes (../de/.. and ../en/..) */
+
 const routes = [{
     path: '*',
     redirect: "/home"
