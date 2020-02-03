@@ -14,10 +14,9 @@
         "Anna-Tabea Manske"
       ],
       "categories": [
-        "VR",
         "AR",
         "Online",
-        "Game"
+        "T-Shirt"
       ],
       "year": "2019",
       "emiTopic": "Das Thema der EMI",
@@ -52,7 +51,6 @@
         "Julia Richter"
       ],
       "categories": [
-        "VR",
         "AR",
         "Online",
         "Game"
@@ -87,7 +85,6 @@
       "categories": [
         "VR",
         "AR",
-        "Online",
         "Game"
       ],
       "year": "2019",
@@ -97,6 +94,204 @@
       "media": {
         "images": [
           "./assets/thereality.png"
+        ],
+        "skyboxes": [],
+        "gltfObject": {"path": "", "position": "", "scale": ""}
+      }
+    },
+    {
+      "id": 3,
+      "title": "3. ABC",
+      "subtitle": "ABC",
+      "description": "ABC",
+      "topic": "ABC",
+      "approach": "ABC",
+      "conclusion": "ABC",
+      "participants": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "year": "2019",
+      "emiTopic": "Das Thema der EMI",
+      "placement": 0,
+      "votes": 14,
+      "media": {
+        "images": [
+          "./assets/demo.png"
+        ],
+        "skyboxes": [],
+        "gltfObject": {"path": "", "position": "", "scale": ""}
+      }
+    },
+    {
+      "id": 4,
+      "title": "4. ABC",
+      "subtitle": "ABC",
+      "description": "ABC",
+      "topic": "ABC",
+      "approach": "ABC",
+      "conclusion": "ABC",
+      "participants": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "year": "2019",
+      "emiTopic": "Das Thema der EMI",
+      "placement": 0,
+      "votes": 14,
+      "media": {
+        "images": [
+          "./assets/demo.png"
+        ],
+        "skyboxes": [],
+        "gltfObject": {"path": "", "position": "", "scale": ""}
+      }
+    },
+    {
+      "id": 5,
+      "title": "5. ABC",
+      "subtitle": "ABC",
+      "description": "ABC",
+      "topic": "ABC",
+      "approach": "ABC",
+      "conclusion": "ABC",
+      "participants": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "year": "2019",
+      "emiTopic": "Das Thema der EMI",
+      "placement": 0,
+      "votes": 14,
+      "media": {
+        "images": [
+          "./assets/demo.png"
+        ],
+        "skyboxes": [],
+        "gltfObject": {"path": "", "position": "", "scale": ""}
+      }
+    },
+    {
+      "id": 6,
+      "title": "6. ABC",
+      "subtitle": "ABC",
+      "description": "ABC",
+      "topic": "ABC",
+      "approach": "ABC",
+      "conclusion": "ABC",
+      "participants": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "year": "2019",
+      "emiTopic": "Das Thema der EMI",
+      "placement": 0,
+      "votes": 14,
+      "media": {
+        "images": [
+          "./assets/demo.png"
+        ],
+        "skyboxes": [],
+        "gltfObject": {"path": "", "position": "", "scale": ""}
+      }
+    },
+    {
+      "id": 7,
+      "title": "7. ABC",
+      "subtitle": "ABC",
+      "description": "ABC",
+      "topic": "ABC",
+      "approach": "ABC",
+      "conclusion": "ABC",
+      "participants": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "year": "2019",
+      "emiTopic": "Das Thema der EMI",
+      "placement": 0,
+      "votes": 14,
+      "media": {
+        "images": [
+          "./assets/demo.png"
+        ],
+        "skyboxes": [],
+        "gltfObject": {"path": "", "position": "", "scale": ""}
+      }
+    },
+    {
+      "id": 8,
+      "title": "8. ABC",
+      "subtitle": "ABC",
+      "description": "ABC",
+      "topic": "ABC",
+      "approach": "ABC",
+      "conclusion": "ABC",
+      "participants": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "year": "2019",
+      "emiTopic": "Das Thema der EMI",
+      "placement": 0,
+      "votes": 14,
+      "media": {
+        "images": [
+          "./assets/demo.png"
         ],
         "skyboxes": [],
         "gltfObject": {"path": "", "position": "", "scale": ""}

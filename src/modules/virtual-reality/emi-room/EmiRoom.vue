@@ -152,6 +152,11 @@ export default {
     // Event zum Rotieren des Raumes
     _this.bus.$on('setRotation', (id) => _this.setRotation(id));
 
+    /*setTimeout(() => {
+      _this.deleteRoom = true;
+      _this.$router.push({ path: '/home' })
+    }, 5000);*/
+
     AFRAME.registerComponent('loaded-scene', {
       init: function () {
         setTimeout(() => {_this.loadingscene = false;}, 500);
@@ -323,7 +328,8 @@ export default {
       // Richte den Raum der Kamera aus
       if (document.getElementById('camera') != null) {
         if (document.getElementById("rooms") != null) {
-          //document.getElementById("rooms").setAttribute('rotation', '0 ' + String(document.getElementById('camera').getAttribute('rotation').y) + ' 0');
+          if( /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) return;
+          document.getElementById("rooms").setAttribute('rotation', '0 ' + String(document.getElementById('camera').getAttribute('rotation').y) + ' 0');
         }
       }
     },
@@ -337,6 +343,9 @@ export default {
       return room && !this.skyboxView;
     }
   },
+  beforeDestroy(){
+    this.$router.go();
+  },
   computed: {
     ...mapGetters(["projects", "pages"])
   }
@@ -345,6 +354,11 @@ export default {
 </script>
 
 <style>
+
+.a-enter-ar, .a-enter-vr {
+  bottom: 70px;
+}
+
 /* Quelle https://stackoverflow.com/questions/48032829/set-a-loading-animation-with-a-frame, Noam Almosnino, 2017 */
 
 #splash {

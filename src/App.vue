@@ -1,8 +1,8 @@
 <template>
   <div id="app">
-    <app-navigation v-if="true"></app-navigation>
+    <app-navigation v-if="ifEmiRoom"></app-navigation>
     <app-content></app-content>
-    <app-footer v-if="true"></app-footer>
+    <app-footer v-if="ifEmiRoom"></app-footer>
   </div>
 </template>
 
@@ -19,6 +19,12 @@ export default {
     appNavigation: navigation,
     appContent: content,
     appFooter: footer
+  },
+  computed: {
+    // Zeige die Navigation und den Footer beim 3-D Raum nicht
+    ifEmiRoom() {
+      return !(this.$route.name === "emiRoom");
+    }
   }
 };
 </script>
