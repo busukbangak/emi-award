@@ -7,13 +7,13 @@
           <router-link
             class="text-black hover:text-gray-600"
             :to="{ name: 'home'}"
-          >{{$t('pages.landingPage.name')}}</router-link>
+          >{{$t('pages.landingPage.name') | uppercase}}</router-link>
         </li>
         <li class="mr-6">
           <router-link
             class="text-black hover:text-gray-600"
             :to="{ name: 'projectOverview'}"
-          >{{$t('pages.projectOverviewPage.name')}}</router-link>
+          >{{$t('pages.projectOverviewPage.name') | uppercase}}</router-link>
         </li>
         <li class="mr-6">
           <router-link class="text-black hover:text-gray-600" :to="{ name: 'virtualReality'}">VR</router-link>
@@ -43,17 +43,17 @@
             style="box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.2);"
           >
             <li
-              @click="toggleLanguageMenu($event); swapLanguage('db-en')"
+              @click="toggleLanguageMenu($event); swapLanguage('en')"
               class="hover:text-gray-600 cursor-pointer pt-3 pb-3 pl-2 pr-2"
-              :class="[$i18n.locale === 'db-en' ? 'text-black' : 'text-gray-500']"
+              :class="[$i18n.locale === 'en' ? 'text-black' : 'text-gray-500']"
               style="background: #ebebeb;"
-            >{{$t('pages.misc.language.english')}}</li>
+            >{{$t('pages.misc.language.english') | uppercase}}</li>
             <li
-              @click="toggleLanguageMenu($event); swapLanguage('db-de')"
+              @click="toggleLanguageMenu($event); swapLanguage('de')"
               class="hover:text-gray-600 cursor-pointer pt-3 pb-3 pl-2 pr-2"
-              :class="[$i18n.locale === 'db-de' ? 'text-black' : 'text-gray-500']"
+              :class="[$i18n.locale === 'de' ? 'text-black' : 'text-gray-500']"
               style="background: #ebebeb;"
-            >{{$t('pages.misc.language.german')}}</li>
+            >{{$t('pages.misc.language.german') | uppercase}}</li>
           </ul>
         </div>
       </div>

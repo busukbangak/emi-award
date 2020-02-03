@@ -13,7 +13,7 @@
       <router-link
         class="text-white"
         :to="{ name: 'projectOverview'}"
-      >{{$t('pages.landingPage.forwardingSection.buttonText')}}</router-link>
+      >{{$t('pages.landingPage.forwardingSection.buttonText') | uppercase}}</router-link>
     </button>
   </app-text-section>
 </template>

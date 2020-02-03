@@ -38,13 +38,13 @@
             <router-link
               class="text-white hover:text-gray-600"
               :to="{ name: 'home'}"
-            >{{$t('pages.landingPage.name')}}</router-link>
+            >{{$t('pages.landingPage.name') | uppercase}}</router-link>
           </li>
           <li @click="toggleMenuBar" class="mt-6">
             <router-link
               class="text-white hover:text-gray-600"
               :to="{ name: 'projectOverview'}"
-            >{{$t('pages.projectOverviewPage.name')}}</router-link>
+            >{{$t('pages.projectOverviewPage.name') | uppercase}}</router-link>
           </li>
           <li @click="toggleMenuBar" class="mt-6">
             <router-link class="text-white hover:text-gray-600" :to="{ name: 'virtualReality'}">VR</router-link>
@@ -73,14 +73,14 @@
             <ul class="flex flex-col text-center">
               <li
                 class="mt-6 hover:text-gray-600 cursor-pointer"
-                @click="toggleMenuBar($event); toggleLanguageMenu($event); swapLanguage('db-en')"
-                :class="[$i18n.locale === 'db-en' ? 'text-white' : 'text-gray-500']"
-              >{{$t('pages.misc.language.english')}}</li>
+                @click="toggleMenuBar($event); toggleLanguageMenu($event); swapLanguage('en')"
+                :class="[$i18n.locale === 'en' ? 'text-white' : 'text-gray-500']"
+              >{{$t('pages.misc.language.english') | uppercase}}</li>
               <li
                 class="mt-6 hover:text-gray-600 cursor-pointer"
-                @click="toggleMenuBar($event); toggleLanguageMenu($event); swapLanguage('db-de')"
-                :class="[$i18n.locale === 'db-de' ? 'text-white' : 'text-gray-500']"
-              >{{$t('pages.misc.language.german')}}</li>
+                @click="toggleMenuBar($event); toggleLanguageMenu($event); swapLanguage('de')"
+                :class="[$i18n.locale === 'de' ? 'text-white' : 'text-gray-500']"
+              >{{$t('pages.misc.language.german') | uppercase}}</li>
             </ul>
           </div>
         </div>
