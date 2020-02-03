@@ -1,21 +1,48 @@
 <template>
-  <div id="overview">
-    <overviewNav></overviewNav>
-    <div>
-      <img class="object-cover w-screen h-56" src="../../../public/assets/teaserimage01_01.png" alt="">
+  <div id="overview" class="static overflow-hidden">
+    <div class="">
+      <overviewNav></overviewNav>
+      <div>
+        <img class="object-cover w-screen h-56" src="../../../public/assets/teaserimage01_01.png" alt="">
+      </div>
+      <gallery/>
     </div>
-    <gallery/>
   </div>
 </template>
 
 <script>
 import OverviewNav from './components/OverviewNav.vue'
 import ProjectGallery from './components/ProjectGallery.vue'
+import ProjectFilter from './components/Filter.vue'
+import store from '../../core/store/store.js'
+import { mapState } from 'vuex'
 
 export default {
   components: {
     overviewNav: OverviewNav,
-    gallery: ProjectGallery
+    gallery: ProjectGallery,
+    pFilter: ProjectFilter
+  },
+  store,
+  methods: {
+    
+  },
+  computed: {
+    getFilter() {
+      return this.$store.getters.getFilter 
+    }
+  },
+  data() {
+    return {
+      filterClicked: false,
+    }
   },
 }
 </script>
+
+<style scoped>
+  .noscroll {
+    height: 100%;
+    overflow-y: hidden;
+  }
+</style>

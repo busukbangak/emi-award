@@ -9,7 +9,25 @@ Vue.use(VueAxios, axios)
 
 export default new Vuex.Store({
   state: {
-    projects: database
+    projects: database,
+    filterClicked: false,
+    yearsClicked: false,
+    keywordsClicked: false,
+    placementClicked: false
+  },
+  mutations: {
+    toggleFilter(state) {
+      state.filterClicked = !state.filterClicked;
+    },
+    toggleYears(state) {
+      state.yearsClicked = !state.yearsClicked;
+    },
+    toggleKeywords(state) {
+      state.keywordsClicked = !state.keywordsClicked;
+    },
+    togglePlacements(state) {
+      state.placementClicked = !state.placementClicked;
+    }
   },
   actions: {
     initDatabase() {
@@ -19,6 +37,18 @@ export default new Vuex.Store({
   getters: {
     projects (state) {
       return state.projects;
+    },
+    getFilter (state) {
+      return state.filterClicked;
+    },
+    getYearToggle (state) {
+      return state.yearsClicked;
+    },
+    getKeywordToggle (state) {
+      return state.keywordsClicked;
+    },
+    getPlacementToggle (state) {
+      return state.placementClicked;
     }
   }
 })
