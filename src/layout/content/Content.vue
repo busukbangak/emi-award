@@ -1,3 +1,3 @@
 <template>
-    <router-view></router-view>
+    <router-view style="padding-top: 50px;"></router-view>
 </template>

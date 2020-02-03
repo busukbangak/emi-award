@@ -1,0 +1,51 @@
+<template>
+  <div>
+    <div
+      style="height: 600px; background-repeat: no-repeat; background-size: cover; background-clip: border-box;"
+      :style="{ backgroundImage: `url('${image}')` }"
+    >
+      <div style="width: 80%; margin: auto;">
+        <h1
+          class="herobannerTitle text-6xl"
+          style="color: white; line-height: 1; padding-top: 125px; font-weight: 600;"
+        >
+          {{ titleFirstLine }}
+          <br />
+          {{ titleSecondLine }}
+        </h1>
+        <h2
+          class="herobannerSubtitle text-4xl"
+          style="color: white; font-weight: 500; margin-top: 25px;"
+        >
+          {{ subtitleFirstLine }}
+          <br />
+          {{ subtitleSecondLine }}
+        </h2>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+export default {
+  props: {
+    image: String,
+    titleFirstLine: String,
+    titleSecondLine: String,
+    subtitleFirstLine: String,
+    subtitleSecondLine: String
+  }
+};
+</script>
+
+<style lang="scss" scoped>
+@media (max-width: 1024px) {
+  .herobannerTitle {
+    text-align: left;
+  }
+
+  .herobannerSubtitle {
+    text-align: left;
+  }
+}
+</style>
