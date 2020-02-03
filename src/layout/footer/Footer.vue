@@ -62,8 +62,10 @@
       <div class="flex flex-wrap overflow-hidden">
         <div id="leftFooterContentSection" class="pt-6 w-full overflow-hidden lg:w-1/2">
           <div id="leftFooterContent" class="flex flex-wrap overflow-hidden">
-            <p class="w-full overflow-hidden text-sm lg:w-24"
-            :class="[$i18n.locale === 'db-de' ? 'lg:mr-4' : 'lg:-mr-2']">
+            <p
+              class="w-full overflow-hidden text-sm lg:w-24"
+              :class="[$i18n.locale === 'db-de' ? 'lg:mr-4' : 'lg:-mr-2']"
+            >
               <a
                 href="#"
                 class="text-gray-1337 hover:text-gray-600"
@@ -113,9 +115,9 @@ import jungeImg from "../../assets/sponsors/junge.svg";
 import facebookImg from "../../assets/social/facebook.png";
 import instagramImg from "../../assets/social/instagram.png";
 import twitterImg from "../../assets/social/twitter.png";
-
 import seperatorComponent from "../../shared/components/Seperator.vue";
 
+/* TODO: Add navigaion hide/show state method */
 export default {
   components: {
     appSeperator: seperatorComponent

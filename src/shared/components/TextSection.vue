@@ -2,11 +2,11 @@
   <div class="flex flex-wrap overflow-hidden">
     <div class="w-full overflow-hidden lg:w-1/2 text-4xl">
       <h1 class="text-left mb-3 font-bold">
-        {{ titleFirstLine }}
+        {{ titleFirstLine | uppercase}}
         <br v-if="titleSecondLine"/>
-        {{ titleSecondLine }}
+        {{ titleSecondLine | uppercase}}
         <br v-if="titleThirdLine"/>
-        {{ titleThirdLine }}
+        {{ titleThirdLine | uppercase}}
       </h1>
     </div>
 

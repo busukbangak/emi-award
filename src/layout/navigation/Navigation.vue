@@ -14,6 +14,9 @@ import appBranding from "./components/Branding.vue";
 import appDesktopNavigation from "./components/DesktopNavigation.vue";
 import appMobileNavigation from "./components/MobileNavigation.vue";
 
+
+/* TODO: Add navigaion hide/show state method */
+/* TODO: Translate navigation links  */
 export default {
   components: {
     appBranding,

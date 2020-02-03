@@ -47,12 +47,6 @@
             >{{$t('pages.projectOverviewPage.name')}}</router-link>
           </li>
           <li @click="toggleMenuBar" class="mt-6">
-            <router-link
-              class="text-white hover:text-gray-600"
-              :to="{ name: 'projectDetail'}"
-            >PROJEKTDETAIL</router-link>
-          </li>
-          <li @click="toggleMenuBar" class="mt-6">
             <router-link class="text-white hover:text-gray-600" :to="{ name: 'virtualReality'}">VR</router-link>
           </li>
         </ul>

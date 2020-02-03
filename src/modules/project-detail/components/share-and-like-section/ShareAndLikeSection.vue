@@ -22,7 +22,9 @@ import textSection from "../../../../shared/components/TextSection";
 import shareSvg from "../../../../assets/social/share.svg?inline";
 import likeSvg from "../../../../assets/social/like.svg?inline";
 
-/* TODO: Create href to jury external site here and not in db */
+/* TODO: Make working like button */
+/* TODO: Make working share dialog */
+/* TODO: Parallax effect */
 export default {
   props: {
     likes: Number

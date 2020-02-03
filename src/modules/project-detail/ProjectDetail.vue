@@ -4,9 +4,9 @@
     <app-hero-banner
       id="pd-herobanner-section"
       class="w-full overflow-hidden mb-10"
-      :image="$t(`projects[2].media.images[0]`)"
-      :titleFirstLine="$t('projects[2].title')"
-      :subtitleFirstLine="$t('projects[2].subtitle')"
+      :image="$t(`projects[${projectID}].media.images[0]`)"
+      :titleFirstLine="$t(`projects[${projectID}].title`)"
+      :subtitleFirstLine="$t(`projects[${projectID}].subtitle`)"
       :isTextCentered="true"
       :textPageMargin="'10/12'"
       :backgroundOverlayOpacity="75"
@@ -18,14 +18,14 @@
       id="pd-description-section"
       class="overflow-hidden w-10/12 m-auto mb-16"
       :titleFirstLine="$t('pages.projectDetailPage.description')"
-      :titleSecondLine="`${projects[2].title}?`"
-    >{{$t('projects[2].description')}}</app-text-section>
+      :titleSecondLine="`${projects[projectID].title}?`"
+    >{{$t(`projects[${projectID}].description`)}}</app-text-section>
 
     <!-- gallery section -->
     <app-gallery
       id="pd-gallery-section"
       class="w-full overflow-hidden mb-10"
-      :media="$t('projects[2].media.images')"
+      :media="$t(`projects[${projectID}].media.images`)"
       :galleryPageMargin="'10/12'"
     ></app-gallery>
 
@@ -34,7 +34,7 @@
       id="pd-topic-section"
       class="overflow-hidden w-10/12 m-auto mb-10"
       :titleFirstLine="$t('pages.projectDetailPage.topic')"
-    >{{$t('projects[2].topic')}}</app-text-section>
+    >{{$t(`projects[${projectID}].topic`)}}</app-text-section>
 
     <!-- separator -->
     <app-seperator id="lp-landing-page-separator" class="overflow-hidden w-10/12 m-auto mb-10"></app-seperator>
@@ -44,7 +44,7 @@
       id="pd-approach-section"
       class="overflow-hidden w-10/12 m-auto mb-10"
       :titleFirstLine="$t('pages.projectDetailPage.approach')"
-    >{{$t('projects[2].approach')}}</app-text-section>
+    >{{$t(`projects[${projectID}].approach`)}}</app-text-section>
 
     <!-- separator -->
     <app-seperator id="lp-landing-page-separator" class="overflow-hidden w-10/12 m-auto mb-10"></app-seperator>
@@ -54,14 +54,14 @@
       id="pd-conclusion-section"
       class="overflow-hidden w-10/12 m-auto mb-10"
       :titleFirstLine="$t('pages.projectDetailPage.conclusion')"
-    >{{$t('projects[2].conclusion')}}</app-text-section>
+    >{{$t(`projects[${projectID}].conclusion`)}}</app-text-section>
 
     <!-- separator -->
     <app-seperator id="lp-landing-page-separator" class="overflow-hidden w-10/12 m-auto mb-10"></app-seperator>
 
     <!-- participants section -->
     <app-participants-section
-      :participants="projects[2].participants"
+      :participants="projects[projectID].participants"
       id="pd-share-and-like-section"
       class="overflow-hidden w-10/12 m-auto mb-10"
     ></app-participants-section>
@@ -71,7 +71,7 @@
 
     <!-- share-and-like section -->
     <app-share-and-like-section
-      :likes="projects[2].likes"
+      :likes="projects[projectID].likes"
       id="pd-share-and-like-section"
       class="overflow-hidden w-10/12 m-auto mb-10"
     ></app-share-and-like-section>
@@ -89,11 +89,14 @@ import seperator from "../../shared/components/Seperator.vue";
 import gallery from "../../shared/components/Gallery.vue";
 import participantsSection from "./components/participants-section/ParticipantsSection";
 import shareAndLikeSection from "./components/share-and-like-section/ShareAndLikeSection";
-/* TODO: Load project dynamically */
+
+/* TODO: Uppercase Filter */
 
 export default {
-  props: {
-    projectID: Number
+  data() {
+    return {
+      projectID: this.$route.params.id
+    };
   },
   components: {
     appHeroBanner: heroBanner,
@@ -105,6 +108,7 @@ export default {
   },
   computed: {
     ...mapGetters(["projects"])
-  }
+  },
+  
 };
 </script>

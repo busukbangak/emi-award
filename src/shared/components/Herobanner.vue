@@ -16,22 +16,22 @@
         class="herobannerTitle text-6xl"
         style="color: white; line-height: 1; padding-top: 125px; font-weight: 600;"
       >
-        {{ titleFirstLine }}
+        {{ titleFirstLine | uppercase}}
         <br />
-        {{ titleSecondLine }}
+        {{ titleSecondLine | uppercase}}
       </h1>
       <h2
         class="herobannerSubtitle text-4xl"
         :class="[isTextCentered ? 'text-center' : '']"
         style="color: white; font-weight: 500; margin-top: 25px;"
       >
-        {{ subtitleFirstLine }}
+        {{ subtitleFirstLine | uppercase}}
         <br />
-        {{ subtitleSecondLine }}
+        {{ subtitleSecondLine | uppercase}}
       </h2>
     </div>
     <a :href="`#${scrollToID}`">
-      <down-svg class="absolute z-20 text-white m-auto left-0 right-0 bottom-0"></down-svg>
+      <down-svg class="absolute z-20 text-white m-auto left-0 right-0 bottom-0 hover:text-gray-500"></down-svg>
     </a>
   </div>
 </template>
