@@ -1,5 +1,5 @@
 <template>
-    <div class="absolute overflow-y-scroll text-white bg-gray-800 right-0 w-full md:w-1/2 lg:w-1/3 min-h-full h-full">
+    <div v-body-scroll-lock="getFilter == true" class="absolute overflow-y-scroll text-white bg-gray-800 right-0 w-full md:w-1/2 lg:w-1/3 min-h-full h-full">
         <div class="flex flex-row mt-2 ml-3 mb-2">
             <p class="text-3xl mr-20 md:mr-32 lg:mr-24 xl:mr-40">Projekte Filtern</p>
             <button @click="toggleFilter" class="flex items-center p-2 border rounded text-white border-white hover:text-black hover:bg-gray-300">
@@ -161,6 +161,9 @@ export default {
         },
     },
     computed: {
+        getFilter() {
+            return this.$store.getters.getFilter;
+        },
         getYearToggle() {
             return this.$store.getters.getYearToggle; 
         },
