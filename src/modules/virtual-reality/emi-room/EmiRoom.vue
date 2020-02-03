@@ -5,7 +5,7 @@
     </div>
     <div style="position: absolute; height: 100%; width: 100%;">
     <!-- Uebersicht Szene -->
-    <a-scene stats loading-screen="enabled: false" background="color: #FAFAFA" cursor="rayOrigin: mouse" raycaster="objects: .clickable" loaded-scene>
+    <a-scene loading-screen="enabled: false" background="color: #FAFAFA" cursor="rayOrigin: mouse" raycaster="objects: .clickable" loaded-scene>
 
       <!-- Modelle -->
       <a-assets>
