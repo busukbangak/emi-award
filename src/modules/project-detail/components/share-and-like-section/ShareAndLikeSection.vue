@@ -30,7 +30,6 @@ import shareOptions from "../share-options/ShareOptions";
 import modalBox from "../../../../shared/components/ModalBox";
 
 /* TODO(HIGH): Make working like button */
-/* TODO(EMI): Make working share dialog */
 /* TODO(EMI): Parallax effect */
 export default {
   props: {
