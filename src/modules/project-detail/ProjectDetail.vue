@@ -10,7 +10,6 @@
       :isTextCentered="true"
       :textPageMargin="'10/12'"
       :backgroundOverlayOpacity="75"
-      :scrollToID="'pd-description-section'"
     ></app-hero-banner>
 
     <!-- description section -->
@@ -90,8 +89,7 @@ import gallery from "../../shared/components/Gallery.vue";
 import participantsSection from "./components/participants-section/ParticipantsSection";
 import shareAndLikeSection from "./components/share-and-like-section/ShareAndLikeSection";
 
-/* TODO: Uppercase Filter */
-
+/* TODO (EMI): update db !!!! */
 export default {
   data() {
     return {

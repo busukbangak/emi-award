@@ -30,8 +30,8 @@
         {{ subtitleSecondLine | uppercase}}
       </h2>
     </div>
-    <a :href="`#${scrollToID}`">
-      <down-svg class="absolute z-20 text-white m-auto left-0 right-0 bottom-0 hover:text-gray-500"></down-svg>
+    <a :href="`#downSvg`">
+      <down-svg id="downSvg" class="absolute z-20 text-white m-auto left-0 right-0 bottom-0 hover:text-gray-500"></down-svg>
     </a>
   </div>
 </template>
@@ -39,7 +39,6 @@
 <script>
 import downSvg from "../../assets/herobanner/down.svg?inline?";
 
-/* TODO: Fix scroll anchor under navigation */
 /* TODO: Fix unresponsive title text on long titles */
 export default {
   components: {
@@ -53,8 +52,7 @@ export default {
     subtitleSecondLine: String,
     isTextCentered: Boolean,
     textPageMargin: String,
-    backgroundOverlayOpacity: Number,
-    scrollToID: String
+    backgroundOverlayOpacity: Number
   }
 };
 </script>

@@ -4,9 +4,8 @@ import router from './core/router/router.js'
 import store from './core/store/store.js'
 import './assets/tailwind.css'
 import i18n from './core/i18n/i18n.js'
-import initUppercaseFilter from './shared/filters/uppercase'
-
-initUppercaseFilter();
+import './shared/filters/filters'
+import './shared/directives/directives';
 
 Vue.config.productionTip = false
 

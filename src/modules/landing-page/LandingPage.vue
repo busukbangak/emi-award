@@ -11,7 +11,6 @@
       :isTextCentered="false"
       :textPageMargin="'10/12'"
       :backgroundOverlayOpacity="25"
-      :scrollToID="'lp-introduction-section'"
     ></app-hero-banner>
 
     <!-- introduction section -->
@@ -45,7 +44,7 @@ import procedureSection from "./components/procedure-section/ProcedureSection.vu
 import gallery from "../../shared/components/Gallery.vue";
 import forwardingSection from "./components/forwarding-section/ForwardingSection";
 
-/* TODO: Save page margin (w-10/12) globally (vuex or app level) for easy refactoring */
+/* TODO: Save page margin value (w-10/12) globally (vuex or app level) for easy refactoring */
 
 export default {
   components: {

@@ -117,7 +117,7 @@ import instagramImg from "../../assets/social/instagram.png";
 import twitterImg from "../../assets/social/twitter.png";
 import seperatorComponent from "../../shared/components/Seperator.vue";
 
-/* TODO: Add navigaion hide/show state method */
+/* TODO: Add footer hide/show state method */
 export default {
   components: {
     appSeperator: seperatorComponent
