@@ -1,0 +1,419 @@
+<template>
+  <div style="margin-top: -50px;">
+    <div id="splash" v-if="loadingscene">
+      <div class="loading"></div>
+    </div>
+    <div style="position: absolute; height: 100%; width: 100%;">
+    <!-- Uebersicht Szene -->
+    <a-scene loading-screen="enabled: false" background="color: #FAFAFA" cursor="rayOrigin: mouse" raycaster="objects: .clickable" embedded loaded-scene deallocate>
+
+      <!-- Modelle -->
+      <a-assets>
+        <!-- Rahmen -->
+        <a-asset-item id="frame_first" src="/assets/models/frames/frame_first.gltf"></a-asset-item>
+        <a-asset-item id="frame_second" src="/assets/models/frames/frame_second.gltf"></a-asset-item>
+        <a-asset-item id="frame_third" src="/assets/models/frames/frame_third.gltf"></a-asset-item>
+        <a-asset-item id="frame_standard" src="/assets/models/frames/frame_standard.gltf"></a-asset-item>
+        <a-asset-item id="frame_content" src="/assets/models/frames/frame_content.gltf"></a-asset-item>
+
+        <!-- Modelle -->
+        <a-asset-item id="emi_pokal" src="/assets/models/emi_pokal.gltf"></a-asset-item>
+        <a-asset-item id="tags" src="/assets/models/tags.gltf"></a-asset-item>
+        <a-asset-item id="member" src="/assets/models/member.gltf"></a-asset-item>
+        <a-asset-item id="arrow" src="/assets/models/arrow.gltf"></a-asset-item>
+        <a-asset-item id="ground" src="/assets/models/ground.gltf"></a-asset-item>
+
+        <!-- Buttons -->
+        <a-asset-item id="button_project" src="/assets/models/buttons/button_project.gltf"></a-asset-item>
+        <a-asset-item id="button_year" src="/assets/models/buttons/button_year.gltf"></a-asset-item>
+
+        <!-- Bilder -->
+        <img id="default_skybox" src="/assets/skybox.jpg">
+      </a-assets>
+
+      <!-- Boden 
+      <a-cylinder id="ground" color="#5D707F" height="0.1" radius="4" position="0 0 0" segments-radial="8" v-if="showRooms(true)"></a-cylinder>-->
+      <a-gltf-model src="#ground" scale="1.5 1.5 1.5" position="0.0 -0.25 0.0" v-if="showRooms(true)"></a-gltf-model>
+
+      <a-entity id="rooms">
+        <!-- Uebersicht -->
+        <Uebersicht :projects="projects" :years="years" :selectedYear="selectedYear" v-if="showRooms(uebersicht)"/>
+
+        <!-- Detail -->
+        <Detail :project="selectedProject" :bus="bus" v-if="showRooms(detail)"/>
+
+        <Skybox :bus="bus" v-if="skyboxView"/>
+      </a-entity>
+
+      <!-- Nullpunkt -->
+      <a-entity id="zero" position="0.0 1.6 0.0" />
+
+      <!-- Licht -->
+      <a-entity light="type: point; intensity: 0.6;" position="0.0 3.0 0.0"></a-entity>
+      <a-entity light="type: ambient; color: #BBB"></a-entity>
+
+      <!-- Skybox -->
+      <a-sky :src="skyboxImage"radius="10"></a-sky>
+
+      <!-- Kamera -->
+      <a-camera id="camera" look-controls fov="60" position="0 1.6 0" reverse-mouse-drag="true">
+        <a-cursor fuse="true" fuse-timeout="1000" position="0 0 -0.1" raycaster="objects: .clickable" geometry="primitive: ring; radiusInner: 0.0015; radiusOuter: 0.0025" material="color: #fafafa; shader: flat; opacity: 0.5" scale="1 1 1" animation="startEvents: fusing; property: scale; from: 1 1 1; to: 0.5 0.5 0.5; dur: 900" animation__out="startEvents: mouseleave; property: scale; to: 1 1 1; dur: 200">
+        </a-cursor>
+      </a-camera>
+    </a-scene>
+  </div>
+  </div>
+</template>
+
+<script>
+require('aframe');
+require('aframe-layout-component');
+require('aframe-look-at-component');
+
+import Vue from 'vue';
+import Uebersicht from "./rooms/Uebersicht"
+import Detail from "./rooms/Detail"
+import Skybox from "./rooms/Skybox"
+import { mapGetters } from 'vuex'
+
+export default {
+  data: function () {
+    return {
+      // Uebersicht Raum
+      loadingscene: true,
+
+      // Uebersicht Raum
+      uebersicht: true,
+
+      // Detail Raum
+      detail: false,
+
+      // Skybox Modus
+      skyboxView: false,
+
+      // Ausgewaeltes Projekt
+      selectedProject: {},
+
+      // Verschiedene Projektjahre 
+      years: [2020, 2019, 2018, 2017, 2016],
+
+      // Ausgewaeltes Projektjahr
+      selectedYear: Number,
+
+      // Skybox
+      skyboxImage: "#default_skybox",
+
+      // Animationsgeschwindigkeit
+      rotationSpeed: 0.0,
+
+      // Schritte zur Steuerung der Animationsgeschwindigkeit
+      speedSteps: 0.0,
+
+      // Bus fuer Kommunikation
+      bus: new Vue()
+    }
+  },
+  components: {
+    Uebersicht,
+    Detail,
+    Skybox
+  },
+  created: function () {
+    // Referenz speichern
+    const _this = this; 
+
+    // Jahr setzen
+    _this.selectedYear = _this.years[0];
+
+    console.log(AFRAME.components);
+
+    /*window.THREE.Cache.add("assetId", "")
+
+    var textureManager = new THREE.LoadingManager();
+    textureManager.onProgress = function ( item, loaded, total ) {
+        // this gets called after any item has been loaded
+    };
+
+    textureManager.onLoad = function () {
+        // all textures are loaded
+        // ...
+    };
+
+    var textureLoader = new THREE.ImageLoader( textureManager );
+
+    for (var p in _this.projects) {
+      const skyboxes = _this.projects[p].media["skyboxes"];
+      for (let i = 0; i < skyboxes.length; i++) {
+        const skyboxPath = skyboxes[i];
+        textureLoader.load(skyboxPath, function ( image ) {
+          console.log("Finish");
+        });
+      }
+    }*/
+
+    // Event zum Rotieren des Raumes
+    _this.bus.$on('setRotation', (id) => _this.setRotation(id));
+
+    /*setTimeout(() => {
+      _this.deleteRoom = true;
+      _this.$router.push({ path: '/home' })
+    }, 5000);*/
+    AFRAME.registerComponent('loaded-scene', {
+      init: function () {
+        setTimeout(() => {_this.loadingscene = false;}, 500);
+      }
+    });
+    
+    AFRAME.registerComponent('deallocate', {
+      remove: function () {
+        THREE.Cache.clear();
+        this.el.renderer.forceContextLoss();
+
+        delete AFRAME.components['loaded-scene'];
+        delete AFRAME.components['rotation-animation'];
+        delete AFRAME.components['scale-on-mouseenter'];
+        delete AFRAME.components['scale-on-mouseleave'];
+        delete AFRAME.components['cursor-listener-year'];
+        delete AFRAME.components['cursor-listener-project'];
+        delete AFRAME.components['cursor-listener-back'];
+        delete AFRAME.components['cursor-listener-preview'];
+        delete AFRAME.components['cursor-listener-gallery-buttons'];
+        delete AFRAME.components['cursor-listener-skybox'];
+        delete AFRAME.components['deallocate'];
+      },
+    });
+
+    // Tastatursteuerung
+    window.addEventListener("keydown", function(e){
+      if(e.keyCode === 81) {
+        // Taste Q
+        _this.rotationSpeed += _this.speedSteps;
+      }else if (e.keyCode === 69) {
+        // Taste E
+         _this.rotationSpeed -= _this.speedSteps;
+      }
+    });
+
+    // Rotieranimation
+    AFRAME.registerComponent('rotation-animation', {
+      schema: {
+        initSpeed: {type: 'number', default: 0.002}
+      },
+      init: function () {
+        _this.rotationSpeed = this.data.initSpeed;
+        _this.speedSteps = this.data.initSpeed/2;
+      },
+      tick: function (time, timeDelta) {
+        var el = this.el;
+        var rotationTmp = this.rotationTmp = this.rotationTmp || {x: 0, y: 0, z: 0};
+
+        // Setzte Geschwindigkeit auf maximale gesetzte Geschwindigkeit, falls diese ueberschritten wird
+        const maxSpeed = (this.data.initSpeed)*2;
+        if (_this.rotationSpeed > maxSpeed) {
+          _this.rotationSpeed = maxSpeed;
+        }else if (_this.rotationSpeed < -(maxSpeed)) {
+          _this.rotationSpeed = -(maxSpeed);
+        }
+        
+        var rotation = el.getAttribute('rotation');
+        rotationTmp.y = rotation.y + _this.rotationSpeed*timeDelta;
+        el.setAttribute('rotation', rotationTmp);
+      }
+    });
+
+    // Button Fokus Animation
+    AFRAME.registerComponent('scale-on-mouseenter', {
+      schema: {
+        to: {default: '1.2 1.2 1.2', type: 'vec3'}
+      },
+      init: function () {
+        var data = this.data;
+        var el = this.el;
+        this.el.addEventListener('mouseenter', function () {
+          el.setAttribute('animation', {property: 'scale', to: data.to, dur: '200'});
+        });
+      }
+    });
+
+    // Button De-Fokus Animation
+    AFRAME.registerComponent('scale-on-mouseleave', {
+      schema: {
+        to: {default: '1.0 1.0 1.0', type: 'vec3'}
+      },
+      init: function () {
+        var data = this.data;
+        var el = this.el;
+        this.el.addEventListener('mouseleave', function () {
+          el.setAttribute('animation', {property: 'scale', to: data.to, dur: '200'});
+        });
+      }
+    });
+
+    // Fokus Aktion fuer Jahres-Button
+    AFRAME.registerComponent('cursor-listener-year', {
+      init: function () {
+        var el = this.el;
+        el.addEventListener('click', function (evt) {
+          _this.selectedYear = parseInt(el.id);
+        });
+      }
+    });
+
+    // Fokus Aktion fuer Projekt-Button
+    AFRAME.registerComponent('cursor-listener-project', {
+      init: function () {
+        var el = this.el;
+
+        el.addEventListener('click', function (evt) {
+          _this.uebersicht = false;
+          _this.detail = true;
+          _this.selectedProject = _this.projects[el.id];
+        });
+      }
+    });
+
+    // Fokus Aktion fuer Zurueckbutton
+    AFRAME.registerComponent('cursor-listener-back', {
+      init: function () {
+        var el = this.el;
+
+        el.addEventListener('click', function (evt) {
+          _this.uebersicht = true;
+          _this.detail = false;
+        });
+      }
+    });
+
+    //
+    // Bildergalerie in Details
+    //
+
+    _this.bus.$on('setSkyboxImage', (image) => _this.setSkyboxImage(image));
+
+    // Aktion fuer Vorschaubilder
+    AFRAME.registerComponent('cursor-listener-preview', {
+      init: function () {
+        var el = this.el;
+
+        el.addEventListener('click', function (evt) {
+          _this.bus.$emit('selectPreview', el.id);
+        });
+      }
+    });
+
+    // Aktion fuer rechten Galerie-Pfeil
+    AFRAME.registerComponent('cursor-listener-gallery-buttons', {
+      init: function () {
+        var el = this.el;
+
+        el.addEventListener('click', function (evt) {
+          if (el.id === 'gallery-right-control') {
+            _this.bus.$emit('gallery-control', 1);
+          }else {
+            _this.bus.$emit('gallery-control', -1);
+          }
+        });
+      }
+    });
+
+    //
+    // Funktionen fuer Skybox
+    //
+
+    // Aktion fuer Exit-Skybox-Button
+    AFRAME.registerComponent('cursor-listener-skybox', {
+      init: function () {
+        var el = this.el;
+
+        el.addEventListener('click', function (evt) {
+          _this.skyboxView = false;
+          _this.skyboxImage = "#default_skybox";
+        });
+      }
+    });
+  },
+  methods: {
+    // Bekomme das Projekt
+    getProject: function(title) {
+      for (var p in this.projects) {
+        const project = this.projects[p];
+        if (project.title == title) {
+          return project;
+        }
+      }
+
+      return undefined;
+    },
+    setRotation: function() {
+      // Richte den Raum der Kamera aus
+      if (document.getElementById('camera') != null) {
+        if (document.getElementById("rooms") != null) {
+          if( /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) return;
+          document.getElementById("rooms").setAttribute('rotation', '0 ' + String(document.getElementById('camera').getAttribute('rotation').y) + ' 0');
+        }
+      }
+    },
+    setSkyboxImage: function(image) {
+      // Skybox wird aktiviert
+      this.skyboxImage = image;
+      this.skyboxView = true;
+    },
+    showRooms: function(room) {
+      // Zeige Raeume nur, wenn keine Skybox aktiviert ist
+      return room && !this.skyboxView;
+    }
+  },
+  beforeDestroy(){
+    //this.$router.go();
+  },
+  computed: {
+    ...mapGetters(["projects", "pages"])
+  }
+}
+
+</script>
+
+<style>
+
+/* Quelle https://stackoverflow.com/questions/48032829/set-a-loading-animation-with-a-frame, Noam Almosnino, 2017 */
+
+#splash {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.95);
+
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  width: 100%;
+  height: 100%;
+
+  margin: auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0.25rem solid rgba(255, 255, 255, 0.2);
+  border-top-color: white;
+  animation: spin 1s infinite linear;
+}
+
+</style>

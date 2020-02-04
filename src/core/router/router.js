@@ -6,6 +6,7 @@ import LandingPage from '../../modules/landing-page/LandingPage.vue'
 import ProjectOverview from '../../modules/project-overview/ProjectOverview.vue'
 import ProjectDetail from '../../modules/project-detail/ProjectDetail.vue'
 import VirtualReality from '../../modules/virtual-reality/VirtualReality.vue'
+import EmiRoom from '../../modules/virtual-reality/emi-room/EmiRoom.vue' 
 
 Vue.use(VueRouter)
 
@@ -42,6 +43,11 @@ const routes = [{
     name: 'virtualReality',
     component: VirtualReality
 },
+{
+    path: '/emiRoom',
+    name: 'emiRoom',
+    component: EmiRoom
+}
 ]
 
 const router = new VueRouter({

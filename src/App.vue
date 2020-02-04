@@ -1,8 +1,8 @@
 <template>
   <div id="app">
-    <app-navigation></app-navigation>
+    <app-navigation v-if="ifEmiRoom"></app-navigation>
     <app-content></app-content>
-    <app-footer></app-footer>
+    <app-footer v-if="ifEmiRoom"></app-footer>
     <app-back-to-top></app-back-to-top>
   </div>
 </template>
@@ -14,11 +14,19 @@ import footer from "./layout/footer/Footer.vue";
 import backToTop from "./shared/components/BackToTop.vue"
 
 export default {
+  data: {
+
+  },
   components: {
     appNavigation: navigation,
     appContent: content,
-    appFooter: footer,
-    appBackToTop: backToTop
+    appFooter: footer
+  },
+  computed: {
+    // Zeige die Navigation und den Footer beim 3-D Raum nicht
+    ifEmiRoom() {
+      return !(this.$route.name === "emiRoom");
+    }
   }
 };
 </script>
