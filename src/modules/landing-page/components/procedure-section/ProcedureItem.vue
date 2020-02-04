@@ -68,7 +68,7 @@ export default {
   }
 
   .imageFrame {
-    width: 500px;
+    width: 400px;
     height: 300px;
   }
 }

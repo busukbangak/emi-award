@@ -30,7 +30,6 @@ import shareOptions from "../share-options/ShareOptions";
 import modalBox from "../../../../shared/components/ModalBox";
 
 /* TODO(HIGH): Make working like button */
-/* TODO(EMI): Parallax effect */
 export default {
   props: {
     likes: Number

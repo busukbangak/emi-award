@@ -1,7 +1,7 @@
 <template>
   <div
     class="relative"
-    style="height: 700px; background-repeat: no-repeat; background-size: cover; background-clip: border-box; background-attachment: fixed;"
+    style="height: 600px; background-repeat: no-repeat; background-size: cover; background-clip: border-box; background-attachment: fixed;"
     :style="{ backgroundImage: `url('${image}')` }"
   >
     <div
@@ -14,7 +14,7 @@
     >
       <h1
         class="herobannerTitle text-6xl"
-        style="color: white; line-height: 1; padding-top: 175px; font-weight: 600;"
+        style="color: white; line-height: 1; padding-top: 150px; font-weight: 600;"
       >
         {{ titleFirstLine | uppercase}}
         <br />
