@@ -14,6 +14,7 @@
 import OverviewNav from './components/OverviewNav.vue'
 import ProjectGallery from './components/ProjectGallery.vue'
 import ProjectFilter from './components/Filter.vue'
+import Parallax from "vue-parallaxy";
 import store from '../../core/store/store.js'
 import { mapState } from 'vuex'
 
@@ -21,7 +22,8 @@ export default {
   components: {
     overviewNav: OverviewNav,
     gallery: ProjectGallery,
-    pFilter: ProjectFilter
+    pFilter: ProjectFilter,
+    Parallax
   },
   store,
   methods: {
