@@ -3,48 +3,53 @@
     {
       "id": 0,
       "title": "Virtual Wear",
-      "subtitle": "Trage was du willst",
-      "description": "Durch AR-Technologie ermöglichen, beliebige Logos, Zeichnungen, etc. auf dem Shirt anzuzeigen.",
-      "topic": "'Wer hätte nicht gerne die neuesten Markenshirts oder die neuesten Supreme Logos in seinem Kleiderschrank?' Eine Frage, welche sich Raimund Canzler, Finn Karsten und Anna-Tabea Manske stellten und ein T-Shirt mit einem besonderen Logo kreierten.",
-      "approach": "Um mit dem Trend der Mode und Zukunft mitzugehen, entwickelte die Gruppe ein Shirt mit einem speziellen Marker, der es ermöglicht, beliebige Logos, Zeichnungen, Animationen, etc. mittels AR-Technologie anzuzeigen. In Zukunft sollen alle Menschen AR-Brillen verwenden, so wie heutzutage Smartphones zum Alltag gehören. Durch diese soll es möglich sein, die Grafiken anderer Nutzer und ihrer T-Shirts zu sehen und das lästige Bedrucken sowie die Kosten dabei durch die Technologie zu ersetzen.",
-      "conclusion": "Mit ihrer Idee und der technischen Umsetzungen belegte die Gruppe den 1. Platz und erhielt somit den Wanderpokal für das beste Projekt 2019.",
+      "subtitle": "Wear what you want",
+      "Description": "Enable AR logos to display any logos, drawings, etc. on the shirt. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod temporarily invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua . At vero eos et accusam et justo duo dolores et ea rebum. ",
+      "topic": "'Who wouldn't want the latest brand shirts or the latest Supreme logos in their closets?' A question that Raimund Canzler, Finn Karsten and Anna-Tabea Manske asked themselves and created a t-shirt with a special logo: Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat , sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. ",
+      "approach": "In order to keep up with the trend of fashion and future, the group developed a shirt with a special marker that makes it possible to display any logos, drawings, animations, etc. using AR technology. In the future, all people should AR -Use glasses, like smartphones are part of everyday life, to make it possible to see the graphics of other users and their T-shirts and to replace the annoying printing and the costs with the technology. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod temporally invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. ",
+      "Conclusion": "With their idea and the technical implementation, the group took 1st place and thus received the challenge cup for the best project 2019. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod temporally invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. ",
       "participants": [
         "Raimund Canzler",
         "Finn Karsten",
         "Anna-Tabea Manske"
       ],
       "categories": [
-        "VR",
         "AR",
         "Online",
-        "Game"
+        "T-Shirt"
       ],
       "year": "2019",
-      "emiTopic": "Das Thema der EMI",
+      "emiTopic": "The topic of the EMI",
       "placement": 1,
-      "votes": 45,
+      "likes": 45,
       "media": {
         "images": [
-          "./assets/virtualwear.jpg",
-          "./assets/demo.png",
-          "./assets/demo.png"
+          "/assets/projects/virtualwear.jpg",
+          "/assets/projects/tmp1.png",
+          "/assets/projects/tmp2.jpg",
+          "/assets/projects/tmp3.jpg",
+          "/assets/projects/tmp4.jpeg"
         ],
         "skyboxes": [
-          "./assets/demo_360.jpg",
-          "./assets/demo_360.jpg",
-          "./assets/demo_360.jpg"
+          "/assets/demo_360.jpg",
+          "/assets/demo_360.jpg",
+          "/assets/demo_360.jpg"
         ],
-        "gltfObject": {"path": "", "position": "", "scale": ""}
+        "gltfObject": {
+          "path": "",
+          "position": "",
+          "scale": ""
+        }
       }
     },
     {
       "id": 1,
-      "title": "AR im Echten Leben",
-      "subtitle": "Wie Augmented Reality die Architektur beeinflusst",
-      "description": "Ein neues Zuhause mithilfe von AR-Technologie entwerfen und bereits vor der Fertigstellung begehen",
-      "topic": "Inspiriert von der Fernsehsendung 'Willi will's wissen' zeigen sie in einer 6-minütigen Kurzreportage, wie AR im Bereich Architektur eingesetzt werden kann, wie Architekten und Käufer von den Möglichkeiten profitieren können und welche Probleme und Herausforderungen es dabei gibt.",
-      "approach": "Sie zeigen, wie Gebäude zukünftig für Kunden nach ihren Wünschen erstellt und draußen durch AR präsentiert werden können.",
-      "conclusion": "Mit ihrem Projekt belegten sie den ersten 2. Platz.",
+      "title": "AR in real life",
+      "subtitle": "How augmented reality influences architecture",
+      "description": "Designing a new home using AR technology and committing it before completion. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod temporally invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. ",
+      "topic": "Inspired by the television program 'Willi wants to know', they show in a 6-minute short report how AR can be used in the field of architecture, how architects and buyers can benefit from the possibilities and what problems and challenges there are. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod temporally invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. ",
+      "Approach": "They show how buildings can be created for customers according to their wishes in the future and presented outside by AR. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. ",
+      "Conclusion": "With their project they took first place. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod temporally invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. ",
       "participants": [
         "Alexander Bergmann",
         "Mia Lieser",
@@ -52,31 +57,38 @@
         "Julia Richter"
       ],
       "categories": [
-        "VR",
         "AR",
         "Online",
         "Game"
       ],
       "year": "2019",
-      "emiTopic": "Das Thema der EMI",
+      "emiTopic": "The topic of the EMI",
       "placement": 2,
-      "votes": 0,
+      "likes": 0,
       "media": {
         "images": [
-          "./assets/arreallife.png"
+          "/assets/projects/arreallife.png",
+          "/assets/projects/tmp1.png",
+          "/assets/projects/tmp2.jpg",
+          "/assets/projects/tmp3.jpg",
+          "/assets/projects/tmp4.jpeg"
         ],
         "skyboxes": [],
-        "gltfObject": {"path": "./assets/house.gltf", "position": "0.0 0.3 0.0", "scale": "0.08 0.08 0.08"}
+        "gltfObject": {
+          "path": "./assets/house.gltf",
+          "position": "0.0 0.3 0.0",
+          "scale": "0.08 0.08 0.08"
+        }
       }
     },
     {
       "id": 2,
       "title": "THEREALITY",
-      "subtitle": "Die VR-Simulation für Entdecker",
-      "description": "Die Gruppe möchte die Nutzer in eine neue Realität eintauchen lassen.",
-      "topic": "Eine lauffähige VR-Simulation, in welcher Benutzer sich durch eine virtuelle Welt bewegen, eine Maschine reparieren oder einen Parkour in einer Höhle durchlaufen können.",
-      "approach": "In einem Startraum werden die Nutzer von diesem kleinen Minion begrüßt und in das System eingeführt. Danach können man sich entscheiden, ob man in der 'Factory' einen kaputten Bagger mit einfachen Hilfswerkzeugen wieder funktionstüchtig machen will  oder in der 'Cave' einen spannenden und abwechslungsreichen Parkour mit verschiedenen Hindernissen durchlaufen will.",
-      "conclusion": "Mit diesem Projekt will die Gruppe VR näher an die Benutzer bringen und zeigen, dass dieses Technologie in Zukunft durchaus Potential hat. Ihre Simulation bringt ihnen den zweiten 2. Platz.",
+      "subtitle": "The VR simulation for explorers",
+      "description": "The group wants to immerse users in a new reality. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod temporally invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. ",
+      "topic": "An executable VR simulation in which users can move through a virtual world, repair a machine or go through a parkour in a cave. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod temporally invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. ",
+      "approach": "In a launch room, the users are greeted by this little Minion and introduced into the system. Afterwards, they can decide whether they want to restore a broken excavator with simple auxiliary tools in the 'Factory' or in the 'Cave 'wants to go through an exciting and varied parkour with various obstacles.Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod temporally invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.At vero eos et accusam et justo duo dolores et ea rebum. ",
+      "Conclusion": "With this project, the group wants to bring VR closer to the users and show that this technology will definitely have potential in the future. Their simulation will bring them second 2nd place. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. ",
       "participants": [
         "Nico Clasen",
         "Hanno Goedecke",
@@ -87,100 +99,341 @@
       "categories": [
         "VR",
         "AR",
-        "Online",
         "Game"
       ],
       "year": "2019",
-      "emiTopic": "Das Thema der EMI",
+      "emiTopic": "The topic of the EMI",
       "placement": 3,
+      "likes": 14,
+      "media": {
+        "images": [
+          "/assets/projects/thereality.png",
+          "/assets/projects/tmp1.png",
+          "/assets/projects/tmp2.jpg",
+          "/assets/projects/tmp3.jpg",
+          "/assets/projects/tmp4.jpeg"
+        ],
+        "skyboxes": [],
+        "gltfObject": {
+          "path": "",
+          "position": "",
+          "scale": ""
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "3rd ABC",
+      "subtitle": "ABC",
+      "description": "ABC",
+      "topic": "ABC",
+      "approach": "ABC",
+      "conclusion": "ABC",
+      "participants": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "year": "2019",
+      "emiTopic": "The topic of the EMI",
+      "placement": 0,
       "votes": 14,
       "media": {
         "images": [
-          "./assets/thereality.png"
+          "./assets/demo.png"
         ],
         "skyboxes": [],
-        "gltfObject": {"path": "", "position": "", "scale": ""}
+        "gltfObject": {
+          "path": "",
+          "position": "",
+          "scale": ""
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "4th ABC",
+      "subtitle": "ABC",
+      "description": "ABC",
+      "topic": "ABC",
+      "approach": "ABC",
+      "conclusion": "ABC",
+      "participants": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "year": "2019",
+      "emiTopic": "The topic of the EMI",
+      "placement": 0,
+      "votes": 14,
+      "media": {
+        "images": [
+          "./assets/demo.png"
+        ],
+        "skyboxes": [],
+        "gltfObject": {
+          "path": "",
+          "position": "",
+          "scale": ""
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "5th ABC",
+      "subtitle": "ABC",
+      "description": "ABC",
+      "topic": "ABC",
+      "approach": "ABC",
+      "conclusion": "ABC",
+      "participants": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "year": "2019",
+      "emiTopic": "The topic of the EMI",
+      "placement": 0,
+      "votes": 14,
+      "media": {
+        "images": [
+          "./assets/demo.png"
+        ],
+        "skyboxes": [],
+        "gltfObject": {
+          "path": "",
+          "position": "",
+          "scale": ""
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "6th ABC",
+      "subtitle": "ABC",
+      "description": "ABC",
+      "topic": "ABC",
+      "approach": "ABC",
+      "conclusion": "ABC",
+      "participants": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "year": "2019",
+      "emiTopic": "The topic of the EMI",
+      "placement": 0,
+      "votes ": 14,
+      "media": {
+        "images": [
+          "./assets/demo.png"
+        ],
+        "skyboxes": [],
+        "gltfObject": {
+          "path": "",
+          "position": "",
+          "scale": ""
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "7th ABC",
+      "subtitle": "ABC",
+      "description": "ABC",
+      "topic": "ABC",
+      "approach": "ABC",
+      "conclusion": "ABC",
+      "participants": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "year": "2019",
+      "emiTopic": "The topic of the EMI",
+      "placement": 0,
+      "votes": 14,
+      "media": {
+        "images": [
+          "./assets/demo.png"
+        ],
+        "skyboxes": [],
+        "gltfObject": {
+          "path": "",
+          "position": "",
+          "scale": ""
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "8. ABC",
+      "subtitle": "ABC",
+      "description": "ABC",
+      "topic": "ABC",
+      "approach": "ABC",
+      "conclusion": "ABC",
+      "participants": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "categories": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "year": "2019",
+      "emiTopic": "The topic of the EMI",
+      "placement": 0,
+      "votes": 14,
+      "media": {
+        "images": [
+          "./assets/demo.png"
+        ],
+        "skyboxes": [],
+        "gltfObject": {
+          "path": "",
+          "position": "",
+          "scale": ""
+        }
       }
     }
   ],
   "pages": {
-    "misc":{
+    "misc": {
       "language": {
-        "german": "GERMAN",
-        "english": "ENGLISH"
+        "german": "German",
+        "english": "English"
       },
       "footer": {
-        "sponsorsTitle": "OUR SPONSORS",
+        "sponsorsTitle": "OUR SUPPORTERS",
         "socialTitle": "FOLLOW US",
         "imprint": "IMPRINT",
         "contact": "CONTACT",
         "privacy": "PRIVACY",
-        "contactNumberText":"CALL US:",
+        "contactNumberText": "call us",
         "contactNumber": "+49 451-3101 5101",
         "email": "office@imis.uni-luebeck.de"
-
+      },
+      "dialogs": {
+        "share": "share project"
       }
-    }, 
+    },
     "landingPage": {
-      "name": "HOME",
+      "name": "home",
       "herobannerSection": {
         "titleFirstLine": "EMI",
-        "titleSecondLine": "AWARD",
-        "subtitleFirstLine": "GAME CHANGING TECHNOLOGY",
+        "titleSecondLine": "Award",
+        "subtitleFirstLine": "game changing technology",
         "subtitleSecondLine": "",
-        "image": "./assets/landingPage/herobanner.png"
+        "image": "/assets/landingPage/herobanner.png"
       },
       "introductionSection": {
-        "titleFirstLine": "WHAT IS THE",
-        "titleSecondLine": "EMI-AWARD?",
+        "titleFirstLine": "What's the",
+        "titleSecondLine": "EMI Award?",
         "titleThirdLine": "",
-        "text": "Each year, the Media Informatics course honors the most creative and successful group results from the freshman event 'Introduction to Media Informatics' (EMI). This time the motto of the competition is 'Game-changing technology. It illuminates current issues with high social importance for all areas of life. To the winner of the <a href='https://www.uni-luebeck.de/aktuelles/nachricht/artikel/emi-award-2020.html' target='_blank' style='color: #fc7f31; font-weight:600; text-decoration: underline;'>Jury </a> is chosen, the EMI challenge cup will be awarded - presented by the respective previous year's winners."
+        "text": "Each year, the Media Informatics course honors the most creative and successful group results from the first semester event 'Introduction to Media Informatics' (EMI). This time the motto of the competition is 'Game-changing technology' (groundbreaking technology). It sheds light on current issues of great social importance for all areas of life, to the winner, who was <a href = 'https: //www.uni-luebeck.de/aktuelles/news/artikel/emi-award-2020.html 'target =' _ blank 'style =' color: # fc7f31; font-weight: 600; text-decoration: underline; '> Jury </a>, the EMI challenge cup will be awarded - presented by the previous year's winners. "
       },
       "procedureSection": {
-        "title": "PROCEDURE",
+        "title": "Procedure",
         "steps": [
           {
             "stepIndex": 1,
             "stepImage": "https://www.uni-luebeck.de/fileadmin/_processed_/1/e/csm_EMI2018_uniu_b0431a811b.png",
             "stepTitle": "Presentation and examination of the bachelor projects",
-            "stepText": "The students of the fifth semester work on a project within the framework of their curriculum in the module 'Bachelor project UI and media design' (module CS3210). Based on a fixed task, the theoretical content of the first four semesters is applied as part of a practical task. In addition to a final report and a classic final presentation, the students have to prepare their project results in the media for a successful completion of the module and present them in the form of an elevator pitch. The project results will also be exhibited as part of the get-together in the Audimax foyer."
+            "stepText": "The students of the fifth semester work on a project within the framework of their curriculum in the module 'Bachelor project UI and media design' (module CS3210). Based on a fixed task, the content theoretically imparted in the first four semesters is In addition to a final report and a classic final presentation, for a successful completion of the module, the students have to prepare their project results in the media and present them in the form of an elevator pitch. The project results are also displayed as part of the get-together in the foyer of the Audimax. "
           },
           {
             "stepIndex": 2,
             "stepImage": "https://www.uni-luebeck.de/fileadmin/_processed_/b/e/csm_EMI19_alle_9f6c1bd90e.jpg",
-            "stepTitle": "Award ceremony in the lecture hall",
-            "stepText": "The three best project work will be awarded at a festive award ceremony and the EMI Award presented by the winners of the past semester. The project results are recognized and honored by lectures from lecturers from the course. The best theses are also presented and awarded by cooperation partners of the degree program (Ergosign GmbH and Mach AG)."
+            "stepTitle": "Award Ceremony in the Lecture Hall",
+            "stepText": "As part of a festive award ceremony, the three best project work will be awarded and the EMI award presented by the winners of the past semester. The project results will be recognized and honored by lectures by lecturers from the degree program Degree program (Ergosign GmbH and Mach AG) presented and awarded. "
           },
           {
             "stepIndex": 3,
             "stepImage": "./assets/landingPage/procedureSection/step3.jpg",
-            "stepTitle": "Get-together in the foyer of the Audimax",
-            "stepText": "After the award ceremony, a get-together takes place in the foyer of the Audimax, to which the university public is invited in addition to the students, lecturers and cooperation partners of the course. The fifth semester students present their project results and carry out evaluations (user studies) of their systems with interested users. In addition, the project results of the EMI Award are presented and tested."
+            "stepTitle": "Get-together in the foyer of the Audimax ",
+            "stepText": "After the award ceremony, a get-together takes place in the foyer of the Audimax, to which the university public is invited in addition to the students, lecturers and cooperation partners of the course. The students of the fifth semester present their project results and lead with interested parties Users evaluations (user studies) of their systems. In addition, the project results of the EMI Award are presented and tested. "
           }
         ]
       },
       "gallerySection": {
-        "title": "INSIGHTS",
+        "title": "insights",
         "media": [
-          "./assets/landingPage/gallerySection/g1.jpg",
-          "./assets/landingPage/gallerySection/g2.jpg",
-          "./assets/landingPage/gallerySection/g3.jpg",
-          "./assets/landingPage/gallerySection/g4.jpg",
-          "./assets/landingPage/gallerySection/g5.jpg"
+          "/assets/landingPage/gallerySection/g1.jpg",
+          "/assets/landingPage/gallerySection/g2.jpg",
+          "/assets/landingPage/gallerySection/g3.jpg",
+          "/assets/landingPage/gallerySection/g4.jpg",
+          "/assets/landingPage/gallerySection/g5.jpg"
         ]
       },
       "forwardingSection": {
-        "titleFirstLine": "WHICH PROJECTS",
-        "titleSecondLine": "HAVE ALREADY",
-        "titleThirdLine": "BEEN IMPLEMENTED?",
-        "text": "<div>You can find the existing projects in the project gallery. Just click on the button below to explore them. </div><button id='redirectButton' onMouseOver=document.getElementById('redirectButton').style.backgroundColor='gray' onMouseOut=document.getElementById('redirectButton').style.backgroundColor='#343434' style='background: #343434; padding: 5px 15px 5px 15px; margin-top: 15px;'><a style='color:white;' href='/projectOverview'>TO THE PROJECTS</a></button>"
+        "titleFirstLine": "Which projects",
+        "titleSecondLine": "have already been",
+        "titleThirdLine": "implemented?",
+        "text": "You can find the projects you have already completed on the projects page. Just click on the button below to get there.",
+        "buttonText": "To the projects"
       }
     },
     "projectOverviewPage": {
-      "name": "PROJEKTE"
+      "name": "projects"
+    },
+    "projectDetailPage": {
+      "name": "project detail",
+      "description": "What is",
+      "topic": "topic",
+      "approach": "procedure",
+      "conclusion": "conclusion",
+      "participants": "contributors",
+      "shareAndLike": "Share and Like the Project"
     },
     "virtualRealityPage": {
-      "name": "VR"
+      "name": "vr"
     }
   }
 }

@@ -46,7 +46,10 @@
             >{{$t('pages.projectOverviewPage.name') | uppercase}}</router-link>
           </li>
           <li @click="toggleMenuBar" class="mt-6">
-            <router-link class="text-white hover:text-gray-400" :to="{ name: 'virtualReality'}">VR</router-link>
+            <router-link
+              class="text-white hover:text-gray-400"
+              :to="{ name: 'virtualReality'}"
+            >{{$t('pages.virtualRealityPage.name') | uppercase}}</router-link>
           </li>
         </ul>
         <!-- router links end-->

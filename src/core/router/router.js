@@ -2,11 +2,11 @@ import Vue from 'vue'
 import VueRouter from 'vue-router'
 import store from '../store/store'
 
-import LandingPage from '../../modules/landing-page/LandingPage.vue'
-import ProjectOverview from '../../modules/project-overview/ProjectOverview.vue'
-import ProjectDetail from '../../modules/project-detail/ProjectDetail.vue'
-import VirtualReality from '../../modules/virtual-reality/VirtualReality.vue'
-import EmiRoom from '../../modules/virtual-reality/emi-room/EmiRoom.vue' 
+import LandingPage from '../../views/landing-page/LandingPage.vue'
+import ProjectOverview from '../../views/project-overview/ProjectOverview.vue'
+import ProjectDetail from '../../views/project-detail/ProjectDetail.vue'
+import VirtualReality from '../../views/virtual-reality/VirtualReality.vue'
+import EmiRoom from '../../views/virtual-reality/emi-room/EmiRoom.vue' 
 
 Vue.use(VueRouter)
 
