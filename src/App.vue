@@ -14,13 +14,11 @@ import footer from "./layout/footer/Footer.vue";
 import backToTop from "./shared/components/BackToTop.vue"
 
 export default {
-  data: {
-
-  },
   components: {
     appNavigation: navigation,
     appContent: content,
-    appFooter: footer
+    appFooter: footer,
+    appBackToTop: backToTop
   },
   computed: {
     // Zeige die Navigation und den Footer beim 3-D Raum nicht

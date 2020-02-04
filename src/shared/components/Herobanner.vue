@@ -13,7 +13,7 @@
       :class="[`w-${textPageMargin}`, isTextCentered ? 'text-center' : '']"
     >
       <h1
-        class="herobannerTitle text-6xl"
+        class="herobannerTitle text-4xl sm:text-5xl lg:text-6xl"
         style="color: white; line-height: 1; padding-top: 150px; font-weight: 500;"
       >
         {{ titleFirstLine | uppercase}}
@@ -21,7 +21,7 @@
         {{ titleSecondLine | uppercase}}
       </h1>
       <h2
-        class="herobannerSubtitle text-4xl"
+        class="herobannerSubtitle text-2xl sm:text-3xl lg:text-4xl"
         :class="[isTextCentered ? 'text-center' : '']"
         style="color: white; font-weight: 400; margin-top: 25px;"
       >
