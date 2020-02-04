@@ -32,7 +32,7 @@ import mail from "../../../../assets/social/mail.svg";
 import vk from "../../../../assets/social/vk.png";
 import whatsapp from "../../../../assets/social/whatsapp.png";
 
-/* TODO: Einheitliche icon formen verwenden*/
+/* TODO: Use consistent icon design */
 
 export default {
   components: {

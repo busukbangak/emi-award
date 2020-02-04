@@ -1,10 +1,10 @@
 <template>
-  <div>
+  <div class="shadow-2xl">
     <transition name="back-to-top-fade">
       <div
         id="backToTop"
         class="fixed cursor-pointer bg-orange-500 hover:bg-orange-400 w-12 h-12 text-white rounded-sm text-center text-4xl"
-        style="bottom: 30px; right: 30px; box-shadow: 2px 2px 2px 1px rgba(0, 0, 0, 0.2);"
+        style="bottom: 30px; right: 30px;"
         v-show="visible"
         @click="backToTop"
       >

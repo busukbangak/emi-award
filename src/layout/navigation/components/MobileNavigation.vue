@@ -38,13 +38,13 @@
             <router-link
               class="text-white hover:text-gray-400"
               :to="{ name: 'home'}"
-            >{{$t('pages.landingPage.name') | uppercase}}</router-link>
+            >{{$t('pages.landingPage.name') | uppercase}}</router-link>
           </li>
           <li @click="toggleMenuBar" class="mt-6">
             <router-link
               class="text-white hover:text-gray-400"
               :to="{ name: 'projectOverview'}"
-            >{{$t('pages.projectOverviewPage.name') | uppercase}}</router-link>
+            >{{$t('pages.projectOverviewPage.name') | uppercase}}</router-link>
           </li>
           <li @click="toggleMenuBar" class="mt-6">
             <router-link class="text-white hover:text-gray-400" :to="{ name: 'virtualReality'}">VR</router-link>
@@ -63,7 +63,7 @@
         <div class="languageSection mx-auto">
           <div
             class="languageButton flex text-white relative cursor-pointer hover:text-gray-400"
-            style="left: 21px;"
+            style="left: 25px;"
             @click="toggleLanguageMenu"
           >
             <languageSvg :class="[isLanguageMenuOpen ? 'languageMenuIsActive' : '']" />
@@ -75,12 +75,12 @@
                 class="mt-6 hover:text-gray-400 cursor-pointer text-white"
                 @click="toggleMenuBar($event); toggleLanguageMenu($event); swapLanguage('en')"
                 :class="[$i18n.locale === 'en' ? '' : 'font-thin']"
-              >{{$t('pages.misc.language.english') | uppercase}}</li>
+              >{{$t('pages.misc.language.english') | uppercase}}</li>
               <li
                 class="mt-6 hover:text-gray-400 cursor-pointer text-white"
                 @click="toggleMenuBar($event); toggleLanguageMenu($event); swapLanguage('de')"
                 :class="[$i18n.locale === 'de' ? '' : 'font-thin']"
-              >{{$t('pages.misc.language.german') | uppercase}}</li>
+              >{{$t('pages.misc.language.german') | uppercase}}</li>
             </ul>
           </div>
         </div>
@@ -122,6 +122,11 @@ export default {
      */
     toggleMenuBar(event) {
       this.isMenuBarOpen = !this.isMenuBarOpen;
+      if (this.isMenuBarOpen) {
+        document.body.style.overflowY = "hidden";
+      } else {
+        document.body.style.overflowY = "auto";
+      }
     },
     /**
      * Toggles the language menu
