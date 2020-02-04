@@ -85,7 +85,6 @@ import { mapGetters } from "vuex";
 import likeSvg from "../../assets/social/like.svg?inline?";
 import shareSvg from "../../assets/social/share.svg?inline?";
 
-import Parallax from "vue-parallaxy";
 import heroBanner from "../../shared/components/Herobanner.vue";
 import textSection from "../../shared/components/TextSection.vue";
 import seperator from "../../shared/components/Seperator.vue";
@@ -101,7 +100,6 @@ export default {
     };
   },
   components: {
-    Parallax,
     appHeroBanner: heroBanner,
     appTextSection: textSection,
     appSeperator: seperator,

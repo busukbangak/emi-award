@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-wrap overflow-hidden">
     <div class="w-full overflow-hidden lg:w-1/2 text-4xl">
-      <h1 class="text-left mb-3 font-bold">
+      <h1 class="text-left mb-3 font-medium">
         {{ titleFirstLine | uppercase}}
         <br v-if="titleSecondLine"/>
         {{ titleSecondLine | uppercase}}

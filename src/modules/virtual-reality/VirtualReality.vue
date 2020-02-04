@@ -1,7 +1,7 @@
 <template>
   <div>
     <h1>This is the virtual reality page</h1>
-    <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+    <button class="bg-blue-500 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded">
       ENTER VR
     </button>
   </div>

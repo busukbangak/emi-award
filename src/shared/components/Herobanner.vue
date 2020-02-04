@@ -14,7 +14,7 @@
     >
       <h1
         class="herobannerTitle text-6xl"
-        style="color: white; line-height: 1; padding-top: 150px; font-weight: 600;"
+        style="color: white; line-height: 1; padding-top: 150px; font-weight: 500;"
       >
         {{ titleFirstLine | uppercase}}
         <br />
@@ -23,7 +23,7 @@
       <h2
         class="herobannerSubtitle text-4xl"
         :class="[isTextCentered ? 'text-center' : '']"
-        style="color: white; font-weight: 500; margin-top: 25px;"
+        style="color: white; font-weight: 400; margin-top: 25px;"
       >
         {{ subtitleFirstLine | uppercase}}
         <br />

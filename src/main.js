@@ -6,6 +6,7 @@ import './assets/tailwind.css'
 import i18n from './core/i18n/i18n.js'
 import './shared/filters/filters'
 import './shared/directives/directives';
+require('typeface-roboto');
 
 Vue.config.productionTip = false
 
