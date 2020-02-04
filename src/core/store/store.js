@@ -9,7 +9,7 @@ Vue.use(VueAxios, axios)
 
 export default new Vuex.Store({
   state: {
-    projects: database,
+    projects: database.projects,
     pages: database.pages,
     filterClicked: false,
     yearsClicked: false,

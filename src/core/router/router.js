@@ -11,7 +11,6 @@ import EmiRoom from '../../views/virtual-reality/emi-room/EmiRoom.vue'
 Vue.use(VueRouter)
 
 /* TODO: add language routes (../de/.. and ../en/..) */
-/* TODO: Add i18n for routenames */
 
 const routes = [{
     path: '*',
