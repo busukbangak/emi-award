@@ -64,7 +64,7 @@
           <div id="leftFooterContent" class="flex flex-wrap overflow-hidden">
             <p
               class="w-full overflow-hidden text-sm lg:w-24"
-              :class="[$i18n.locale === 'db-de' ? 'lg:mr-4' : 'lg:-mr-2']"
+              :class="[$i18n.locale === 'de' ? 'lg:mr-4' : 'lg:-mr-2']"
             >
               <a
                 href="#"
