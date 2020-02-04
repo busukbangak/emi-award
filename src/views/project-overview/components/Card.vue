@@ -1,6 +1,6 @@
 <template>
     <div class="max-w-xs rounded overflow-hidden m-5 shadow-lg hover:shadow-2xl cursor-pointer">
-        <img class="w-full" src="../../../../public/assets/virtualwear.jpg" alt="Sunset in the mountains">
+        <img class="w-full" src="../../../../public/assets/projects/virtualwear.jpg" alt="Sunset in the mountains">
         <div class="px-6 py-4">
             <div class="font-bold text-xl mb-2">The Coldest Sunset</div>
                 <div class="p-1">
