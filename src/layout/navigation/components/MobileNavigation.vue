@@ -27,7 +27,7 @@
       <div class="flex flex-col relative">
         <!-- close button -->
         <closeSvg
-          class="close cursor-pointer text-white hover:text-gray-600 relative top-16 right-0 ml-auto mt-6 mr-6"
+          class="close cursor-pointer text-white hover:text-gray-400 relative top-16 right-0 ml-auto mt-6 mr-6"
           @click="toggleMenuBar($event);toggleLanguageMenu($event)"
         />
         <!-- close button end-->
@@ -36,18 +36,18 @@
         <ul class="routerLinks flex flex-col text-center" style="margin-top: 10;">
           <li @click="toggleMenuBar" class="mt-6">
             <router-link
-              class="text-white hover:text-gray-600"
+              class="text-white hover:text-gray-400"
               :to="{ name: 'home'}"
             >{{$t('pages.landingPage.name') | uppercase}}</router-link>
           </li>
           <li @click="toggleMenuBar" class="mt-6">
             <router-link
-              class="text-white hover:text-gray-600"
+              class="text-white hover:text-gray-400"
               :to="{ name: 'projectOverview'}"
             >{{$t('pages.projectOverviewPage.name') | uppercase}}</router-link>
           </li>
           <li @click="toggleMenuBar" class="mt-6">
-            <router-link class="text-white hover:text-gray-600" :to="{ name: 'virtualReality'}">VR</router-link>
+            <router-link class="text-white hover:text-gray-400" :to="{ name: 'virtualReality'}">VR</router-link>
           </li>
         </ul>
         <!-- router links end-->
@@ -62,7 +62,7 @@
         <!-- language section -->
         <div class="languageSection mx-auto">
           <div
-            class="languageButton flex text-white relative cursor-pointer hover:text-gray-600"
+            class="languageButton flex text-white relative cursor-pointer hover:text-gray-400"
             style="left: 21px;"
             @click="toggleLanguageMenu"
           >
@@ -72,14 +72,14 @@
           <div class="languageMenu" :class="[isLanguageMenuOpen ? '' : 'invisible']">
             <ul class="flex flex-col text-center">
               <li
-                class="mt-6 hover:text-gray-600 cursor-pointer"
+                class="mt-6 hover:text-gray-400 cursor-pointer text-white"
                 @click="toggleMenuBar($event); toggleLanguageMenu($event); swapLanguage('en')"
-                :class="[$i18n.locale === 'en' ? 'text-white' : 'text-gray-500']"
+                :class="[$i18n.locale === 'en' ? '' : 'font-thin']"
               >{{$t('pages.misc.language.english') | uppercase}}</li>
               <li
-                class="mt-6 hover:text-gray-600 cursor-pointer"
+                class="mt-6 hover:text-gray-400 cursor-pointer text-white"
                 @click="toggleMenuBar($event); toggleLanguageMenu($event); swapLanguage('de')"
-                :class="[$i18n.locale === 'de' ? 'text-white' : 'text-gray-500']"
+                :class="[$i18n.locale === 'de' ? '' : 'font-thin']"
               >{{$t('pages.misc.language.german') | uppercase}}</li>
             </ul>
           </div>
@@ -154,7 +154,7 @@ export default {
 }
 
 .languageMenuIsActive {
-  color: gray;
+  color: #cbd5e0;
 }
 
 .hideSidebar {
@@ -162,7 +162,7 @@ export default {
 }
 
 .rotateCaret {
-  color: gray;
+  color: #cbd5e0;
   transform: rotate(180deg);
   transform-origin: center center;
   transition: 0.5s;

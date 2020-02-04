@@ -1,5 +1,5 @@
 <template>
-  <div style="background: rgb(235, 235, 235);">
+  <div class="bg-gray-200">
     <div class="pt-6 pb-12 w-10/12 m-auto">
       <div class="flex flex-wrap overflow-hidden pb-6">
         <div id="sponsors-section" class="pt-6 w-full overflow-hidden lg:w-1/2">
@@ -68,19 +68,19 @@
             >
               <a
                 href="#"
-                class="text-gray-1337 hover:text-gray-600"
+                class="text-gray-900 hover:text-gray-600"
               >{{$t('pages.misc.footer.imprint') | uppercase}}</a>
             </p>
             <p class="w-full overflow-hidden text-sm lg:w-24">
               <a
                 href="#"
-                class="text-gray-1337 hover:text-gray-600"
+                class="text-gray-900 hover:text-gray-600"
               >{{$t('pages.misc.footer.contact') | uppercase}}</a>
             </p>
             <p class="w-full overflow-hidden text-sm lg:w-32 lg:mr-6">
               <a
                 href="#"
-                class="text-gray-1337 hover:text-gray-600"
+                class="text-gray-900 hover:text-gray-600"
               >{{$t('pages.misc.footer.privacy') | uppercase}}</a>
             </p>
           </div>
@@ -91,14 +91,14 @@
               {{$t('pages.misc.footer.contactNumberText') | uppercase}}
               <a
                 :href="`tel:${$t('pages.misc.footer.contactNumber')}`"
-                class="text-gray-1337 hover:text-gray-600"
+                class="text-gray-900 hover:text-gray-600"
               >{{$t('pages.misc.footer.contactNumber') | uppercase}}</a>
             </p>
             <p class="w-full overflow-hidden text-sm lg:w-1/2">
               E-Mail:
               <a
                 :href="`mailto:${$t('pages.misc.footer.email')}`"
-                class="text-gray-1337 hover:text-gray-600"
+                class="text-gray-900 hover:text-gray-600"
               >{{ $t('pages.misc.footer.email') | uppercase}}</a>
             </p>
           </div>

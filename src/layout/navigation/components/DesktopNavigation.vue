@@ -5,18 +5,18 @@
       <ul class="routerLinks flex">
         <li class="mr-6">
           <router-link
-            class="text-black hover:text-gray-600"
+            class="text-black hover:text-gray-700"
             :to="{ name: 'home'}"
-          >{{$t('pages.landingPage.name') | uppercase}}</router-link>
+          >{{$t('pages.landingPage.name') | uppercase}}</router-link>
         </li>
         <li class="mr-6">
           <router-link
-            class="text-black hover:text-gray-600"
+            class="text-black hover:text-gray-700"
             :to="{ name: 'projectOverview'}"
-          >{{$t('pages.projectOverviewPage.name') | uppercase}}</router-link>
+          >{{$t('pages.projectOverviewPage.name') | uppercase}}</router-link>
         </li>
         <li class="mr-6">
-          <router-link class="text-black hover:text-gray-600" :to="{ name: 'virtualReality'}">VR</router-link>
+          <router-link class="text-black hover:text-gray-700" :to="{ name: 'virtualReality'}">VR</router-link>
         </li>
       </ul>
       <!-- router links end -->
@@ -31,7 +31,7 @@
       <!-- language section -->
       <div class="languageSection">
         <div
-          class="languageButton flex text-black cursor-pointer hover:text-gray-600"
+          class="languageButton flex text-black cursor-pointer hover:text-gray-700"
           @click="toggleLanguageMenu($event)"
         >
           <languageSvg :class="[isLanguageMenuOpen ? 'languageMenuIsActive' : '']" />
@@ -44,16 +44,14 @@
           >
             <li
               @click="toggleLanguageMenu($event); swapLanguage('en')"
-              class="hover:text-gray-600 cursor-pointer pt-3 pb-3 pl-2 pr-2"
-              :class="[$i18n.locale === 'en' ? 'text-black' : 'text-gray-500']"
-              style="background: #ebebeb;"
-            >{{$t('pages.misc.language.english') | uppercase}}</li>
+              class="hover:text-gray-700 hover:bg-gray-300 cursor-pointer pt-3 pb-3 pl-2 pr-2 bg-gray-200"
+              :class="[$i18n.locale === 'en' ? '' : ' font-thin']"
+            >{{$t('pages.misc.language.english') | uppercase}}</li>
             <li
               @click="toggleLanguageMenu($event); swapLanguage('de')"
-              class="hover:text-gray-600 cursor-pointer pt-3 pb-3 pl-2 pr-2"
-              :class="[$i18n.locale === 'de' ? 'text-black' : 'text-gray-500']"
-              style="background: #ebebeb;"
-            >{{$t('pages.misc.language.german') | uppercase}}</li>
+              class="hover:text-gray-700 hover:bg-gray-300 cursor-pointer pt-3 pb-3 pl-2 pr-2 bg-gray-200"
+              :class="[$i18n.locale === 'de' ? '' : 'font-thin']"
+            >{{$t('pages.misc.language.german') | uppercase}}</li>
           </ul>
         </div>
       </div>
@@ -97,11 +95,11 @@ export default {
 }
 
 .languageMenuIsActive {
-  color: gray;
+  color: #4a5568;
 }
 
 .rotateCaret {
-  color: gray;
+  color: #4a5568;
   transform: rotate(180deg);
   transform-origin: center center;
   transition: 0.5s;

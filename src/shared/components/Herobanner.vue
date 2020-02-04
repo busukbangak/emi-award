@@ -5,7 +5,7 @@
     :style="{ backgroundImage: `url('${image}')` }"
   >
     <div
-      class="backgroundOverlay absolute w-full h-full bg-gray-1337 top-0 left-0 z-10"
+      class="backgroundOverlay absolute w-full h-full bg-gray-900 top-0 left-0 z-10"
       :class="[`opacity-${backgroundOverlayOpacity}`]"
     ></div>
     <div
@@ -33,7 +33,7 @@
     <a :href="`#downSvg`">
       <down-svg
         id="downSvg"
-        class="absolute z-20 text-white m-auto left-0 right-0 bottom-0 hover:text-gray-500"
+        class="absolute z-20 text-white m-auto left-0 right-0 bottom-0 hover:text-orange-500"
       ></down-svg>
     </a>
   </div>

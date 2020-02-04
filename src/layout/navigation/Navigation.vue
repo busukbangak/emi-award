@@ -1,7 +1,6 @@
 <template>
   <nav
-    class="fixed w-full flex items-center justify-between flex-wrap p-3 z-50 top-0"
-    style="background: #ebebeb"
+    class="fixed w-full flex items-center justify-between flex-wrap p-3 z-50 top-0 bg-gray-200"
   >
     <app-branding></app-branding>
     <app-desktop-navigation class="hidden lg:block"></app-desktop-navigation>

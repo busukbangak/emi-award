@@ -8,7 +8,8 @@
           <div
             v-if="likes != 0"
             id="likeBadge"
-            style="width: 20px; height: 20px; background: orange; position: absolute;top: 0; right: 0;border-radius: 50%;margin-top: -5px; margin-right: -5px;"
+            class="bg-orange-500"
+            style="width: 20px; height: 20px; position: absolute;top: 0; right: 0;border-radius: 50%;margin-top: -5px; margin-right: -5px;"
           >
             <p class="text-xs text-center mt-px text-white font-medium">{{likes}}</p>
           </div>

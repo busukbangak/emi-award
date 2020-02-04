@@ -1,7 +1,7 @@
 <template>
   <div class="mt-12 mb-12 flex flex-wrap overflow-hidden">
     <div class="w-full overflow-hidden lg:w-1/2">
-      <div class="circleStep z-10">
+      <div class="circleStep z-10 bg-orange-500">
         <p class="stepNumber">{{stepIndex}}</p>
       </div>
       <img class="imageFrame" style="position: relative; object-fit: cover;" :src="stepImage" />
@@ -32,7 +32,6 @@ export default {
 @media (min-width: 0px) {
   .circleStep {
     box-shadow: 2px 2px 2px 1px rgba(0, 0, 0, 0.2);
-    background: #fc7f31;
     border-radius: 50%;
     position: absolute;
     height: 65px;

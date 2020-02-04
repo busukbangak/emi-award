@@ -1,13 +1,13 @@
 <template >
-  <div class="componentWrapper bg-gray-1337">
+  <div class="componentWrapper bg-gray-900">
     <div
-      class="flex flex-col m-auto galleryContainer bg-gray-1337 w-full"
+      class="flex flex-col m-auto galleryContainer bg-gray-900 w-full"
       :class="[`lg:w-${galleryPageMargin}`]"
     >
       <h2 class="title text-center text-4xl font-medium text-white p-6">{{title | uppercase}}</h2>
 
       <div style="margin: auto; display: flex;" class="previewContainer">
-        <div @click="previousMedia" class="arrow-left">
+        <div @click="previousMedia" class="arrow-left hover:text-orange-500">
           <leftSvg />
         </div>
 
@@ -29,7 +29,7 @@
           </div>
         </div>
 
-        <div @click="nextMedia" class="arrow-right">
+        <div @click="nextMedia" class="arrow-right hover:text-orange-500">
           <rightSvg />
         </div>
       </div>
@@ -91,16 +91,13 @@ export default {
   width: 100%;
 }
 .selectedMedia {
-  border: 2px solid #fc7f31 !important;
+  border: 2px solid #ed8936 !important;
 }
 .arrow-left {
   cursor: pointer;
   color: white;
   margin-top: 225px;
 
-  &:hover {
-    color: #fc7f31;
-  }
 }
 
 .arrow-right {
@@ -108,9 +105,6 @@ export default {
   color: white;
   margin-top: 225px;
 
-  &:hover {
-    color: #fc7f31;
-  }
 }
 
 .thumbnail {
