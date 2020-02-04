@@ -3,7 +3,7 @@
     <div class="">
       <overviewNav></overviewNav>
       <div>
-        <img class="object-cover w-screen h-56" src="../../../public/assets/teaserimage01_01.png" alt="">
+        <img class="object-cover w-screen h-56 lg:h-64" src="../../../public/assets/teaserimage01_01.png" alt="">
       </div>
       <gallery/>
     </div>
