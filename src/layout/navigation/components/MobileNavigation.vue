@@ -17,7 +17,6 @@
 
     <!-- menu sidebar -->
     <!-- TODO: Reset overlay menu state, when changing to desktop mode and back to mobile -->
-    <!-- TODO: Content should be hidden in fullscreen menu, because it shows a scrollbar, which moves the layout abit -->
     <div
       id="sidebar"
       class="transition w-screen h-screen fixed top-0 right-0 sm:w-64 lg:w-0"

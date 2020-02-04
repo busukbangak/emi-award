@@ -118,7 +118,7 @@ import twitterImg from "../../assets/social/twitter.png";
 import seperatorComponent from "../../shared/components/Seperator.vue";
 
 /* TODO: Add footer hide/show state method */
-/* TODO: Einheitliche icon formen verwenden */
+/* TODO: Use consistent icon design */
 
 export default {
   components: {
