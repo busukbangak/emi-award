@@ -6,8 +6,12 @@ import './assets/tailwind.css'
 import i18n from './core/i18n/i18n.js'
 import './shared/filters/filters'
 import './shared/directives/directives';
+import VBodyScrollLock from 'v-body-scroll-lock'
+var VueScrollTo = require('vue-scrollto');
 
 Vue.config.productionTip = false
+Vue.use(VBodyScrollLock)
+Vue.use(VueScrollTo)
 
 Vue.config.ignoredElements = [
   'a-scene',
