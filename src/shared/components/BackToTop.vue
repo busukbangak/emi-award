@@ -8,7 +8,7 @@
         v-show="visible"
         @click="backToTop"
       >
-        <p style="position: relative;bottom: 6px;">&and;</p>
+        <p style="position: relative;bottom: 6px; font-weight: 900;">&and;</p>
       </div>
     </transition>
   </div>
