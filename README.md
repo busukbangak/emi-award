@@ -5,9 +5,9 @@
 ```
 |- src
 |   |- assets    > Project assets
-|   |- core      > Resources which are always loaded
+|   |- core      > Plugins and Core Features
 |   |- layout    > General Page layout
-|   |- modules   > Pages & Features 
+|   |- views     > Pages 
 |   |- shared    > Shared Resources
 ```
 
