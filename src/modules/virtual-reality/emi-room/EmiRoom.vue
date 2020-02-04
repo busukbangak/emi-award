@@ -356,7 +356,7 @@ export default {
 <style>
 
 .a-enter-ar, .a-enter-vr {
-  bottom: 70px;
+  bottom: 70px !important;;
 }
 
 /* Quelle https://stackoverflow.com/questions/48032829/set-a-loading-animation-with-a-frame, Noam Almosnino, 2017 */
