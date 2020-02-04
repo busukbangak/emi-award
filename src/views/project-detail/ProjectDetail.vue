@@ -1,6 +1,5 @@
 <template>
   <div>
-
     <div class="flex flex-wrap overflow-hidden">
       <!-- herobanner section -->
       <app-hero-banner
@@ -12,6 +11,7 @@
         :isTextCentered="true"
         :textPageMargin="'10/12'"
         :backgroundOverlayOpacity="75"
+        :height="600"
       ></app-hero-banner>
 
       <!-- description section -->

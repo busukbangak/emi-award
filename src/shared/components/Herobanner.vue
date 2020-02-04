@@ -1,8 +1,8 @@
 <template>
   <div
     class="relative"
-    style="height: 600px; background-repeat: no-repeat; background-size: cover; background-clip: border-box; background-attachment: fixed;"
-    :style="{ backgroundImage: `url('${image}')` }"
+    style="background-repeat: no-repeat; background-size: cover; background-clip: border-box; background-attachment: fixed;"
+    :style="{ backgroundImage: `url('${image}')`, height: `${height}px` }"
   >
     <div
       class="backgroundOverlay absolute w-full h-full bg-gray-900 top-0 left-0 z-10"
@@ -13,15 +13,16 @@
       :class="[`w-${textPageMargin}`, isTextCentered ? 'text-center' : '']"
     >
       <h1
-        class="herobannerTitle text-4xl sm:text-5xl lg:text-6xl"
-        style="color: white; line-height: 1; padding-top: 150px; font-weight: 500;"
+        class="herobannerTitle text-5xl lg:text-6xl"
+        style="color: white; line-height: 1; font-weight: 500;"
+        :style="{paddingTop: `${0.25 * height}px`}"
       >
         {{ titleFirstLine | uppercase}}
         <br />
         {{ titleSecondLine | uppercase}}
       </h1>
       <h2
-        class="herobannerSubtitle text-2xl sm:text-3xl lg:text-4xl"
+        class="herobannerSubtitle text-3xl lg:text-4xl"
         :class="[isTextCentered ? 'text-center' : '']"
         style="color: white; font-weight: 400; margin-top: 25px;"
       >
@@ -55,7 +56,8 @@ export default {
     subtitleSecondLine: String,
     isTextCentered: Boolean,
     textPageMargin: String,
-    backgroundOverlayOpacity: Number
+    backgroundOverlayOpacity: Number,
+    height: Number
   }
 };
 </script>

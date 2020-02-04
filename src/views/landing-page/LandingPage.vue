@@ -11,10 +11,14 @@
       :isTextCentered="false"
       :textPageMargin="'10/12'"
       :backgroundOverlayOpacity="25"
+      :height="600"
     ></app-hero-banner>
 
     <!-- introduction section -->
-    <app-introduction-section id="lp-introduction-section" class="overflow-hidden w-10/12 m-auto mb-10"></app-introduction-section>
+    <app-introduction-section
+      id="lp-introduction-section"
+      class="overflow-hidden w-10/12 m-auto mb-10"
+    ></app-introduction-section>
 
     <!-- separator -->
     <app-seperator id="lp-landing-page-separator" class="overflow-hidden w-10/12 m-auto mb-10"></app-seperator>
