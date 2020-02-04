@@ -34,20 +34,12 @@
 
     <div class="flex items-center h-32">
       <div class="flex-1 m-3"></div>
-      <router-link :to="{ name: 'emiRoom'}"><button class="bg-gray-700 hover:bg-gray-800 text-white font-bold py-2 px-4 border-b-4 border-gray-800 hover:border-gray-900 rounded">VR-ROOM BETRETEN</button></router-link>
+      <router-link :to="{ name: 'emiRoom'}"><button class="bg-gray-700 hover:bg-gray-800 text-white font-bold py-2 px-4 border-b-4 border-gray-800 hover:border-gray-900 rounded">EMI-VR ROOM BETRETEN</button></router-link>
       <div class="flex-1 m-2"></div>
     </div>
   </div>
-  </div>
 </template>
 <script>
-import seperator from "../../shared/components/Seperator.vue";
-
-export default {
-  components: {
-    appSeperator: seperator
-  }
-};
 </script>
 
 <style>
@@ -58,5 +50,25 @@ export default {
   background-repeat: no-repeat;
   background-size: cover;
   position: relative;
+}
+.iframe {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.95);
+
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  width: 100%;
+  height: 100%;
+
+  margin: auto;
 }
 </style>

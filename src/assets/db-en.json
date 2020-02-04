@@ -34,7 +34,7 @@
           "./assets/demo_360.jpg",
           "./assets/demo_360.jpg"
         ],
-        "gltfObject": {"path": "./assets/t-shirt.gltf", "position": "0.0 1.077 0.0", "scale": "0.4 0.4 0.4"}
+        "gltfObject": {"path": "", "position": "", "scale": ""}
       }
     },
     {
@@ -66,7 +66,7 @@
           "./assets/arreallife.png"
         ],
         "skyboxes": [],
-        "gltfObject": {"path": "", "position": "", "scale": ""}
+        "gltfObject": {"path": "./assets/house.gltf", "position": "0.0 0.3 0.0", "scale": "0.08 0.08 0.08"}
       }
     },
     {

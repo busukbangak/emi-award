@@ -1,11 +1,11 @@
 <template>
-  <div>
+  <div style="margin-top: -50px;">
     <div id="splash" v-if="loadingscene">
       <div class="loading"></div>
     </div>
     <div style="position: absolute; height: 100%; width: 100%;">
     <!-- Uebersicht Szene -->
-    <a-scene loading-screen="enabled: false" background="color: #FAFAFA" cursor="rayOrigin: mouse" raycaster="objects: .clickable" loaded-scene>
+    <a-scene loading-screen="enabled: false" background="color: #FAFAFA" cursor="rayOrigin: mouse" raycaster="objects: .clickable" embedded loaded-scene deallocate>
 
       <!-- Modelle -->
       <a-assets>
@@ -125,6 +125,8 @@ export default {
     // Jahr setzen
     _this.selectedYear = _this.years[0];
 
+    console.log(AFRAME.components);
+
     /*window.THREE.Cache.add("assetId", "")
 
     var textureManager = new THREE.LoadingManager();
@@ -156,11 +158,29 @@ export default {
       _this.deleteRoom = true;
       _this.$router.push({ path: '/home' })
     }, 5000);*/
-
     AFRAME.registerComponent('loaded-scene', {
       init: function () {
         setTimeout(() => {_this.loadingscene = false;}, 500);
       }
+    });
+    
+    AFRAME.registerComponent('deallocate', {
+      remove: function () {
+        THREE.Cache.clear();
+        this.el.renderer.forceContextLoss();
+
+        delete AFRAME.components['loaded-scene'];
+        delete AFRAME.components['rotation-animation'];
+        delete AFRAME.components['scale-on-mouseenter'];
+        delete AFRAME.components['scale-on-mouseleave'];
+        delete AFRAME.components['cursor-listener-year'];
+        delete AFRAME.components['cursor-listener-project'];
+        delete AFRAME.components['cursor-listener-back'];
+        delete AFRAME.components['cursor-listener-preview'];
+        delete AFRAME.components['cursor-listener-gallery-buttons'];
+        delete AFRAME.components['cursor-listener-skybox'];
+        delete AFRAME.components['deallocate'];
+      },
     });
 
     // Tastatursteuerung
@@ -344,7 +364,7 @@ export default {
     }
   },
   beforeDestroy(){
-    this.$router.go();
+    //this.$router.go();
   },
   computed: {
     ...mapGetters(["projects", "pages"])
@@ -354,10 +374,6 @@ export default {
 </script>
 
 <style>
-
-.a-enter-ar, .a-enter-vr {
-  bottom: 70px !important;;
-}
 
 /* Quelle https://stackoverflow.com/questions/48032829/set-a-loading-animation-with-a-frame, Noam Almosnino, 2017 */
 
