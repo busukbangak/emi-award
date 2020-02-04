@@ -6,7 +6,7 @@
         class="fixed cursor-pointer bg-orange-500 hover:bg-orange-400 w-12 h-12 text-white rounded-sm text-center text-4xl"
         style="bottom: 20px; right: 20px;"
         v-show="visible"
-        @click="backToTop"
+        @click="$scrollToTop"
       >
         <p style="position: relative;bottom: 6px; font-weight: 900;">&and;</p>
       </div>
@@ -36,10 +36,6 @@ export default {
   methods: {
     catchScroll() {
       this.visible = window.pageYOffset > parseInt(this.visibleoffset);
-    },
-
-    backToTop() {
-      window.scrollTo(0, 0);
     }
   }
 };

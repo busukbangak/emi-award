@@ -35,18 +35,21 @@
         <ul class="routerLinks flex flex-col text-center" style="margin-top: 10;">
           <li @click="toggleMenuBar" class="mt-6">
             <router-link
+              @click.native="$scrollToTop"
               class="text-white hover:text-gray-400"
               :to="{ name: 'home'}"
             >{{$t('pages.landingPage.name') | uppercase}}</router-link>
           </li>
           <li @click="toggleMenuBar" class="mt-6">
             <router-link
+              @click.native="$scrollToTop"
               class="text-white hover:text-gray-400"
               :to="{ name: 'projectOverview'}"
             >{{$t('pages.projectOverviewPage.name') | uppercase}}</router-link>
           </li>
           <li @click="toggleMenuBar" class="mt-6">
             <router-link
+              @click.native="$scrollToTop"
               class="text-white hover:text-gray-400"
               :to="{ name: 'virtualReality'}"
             >{{$t('pages.virtualRealityPage.name') | uppercase}}</router-link>

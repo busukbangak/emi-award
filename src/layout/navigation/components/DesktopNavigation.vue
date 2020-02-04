@@ -5,18 +5,21 @@
       <ul class="routerLinks flex">
         <li class="mr-6">
           <router-link
+            @click.native="$scrollToTop"
             class="text-black hover:text-gray-700"
             :to="{ name: 'home'}"
           >{{$t('pages.landingPage.name') | uppercase}}</router-link>
         </li>
         <li class="mr-6">
           <router-link
+            @click.native="$scrollToTop"
             class="text-black hover:text-gray-700"
             :to="{ name: 'projectOverview'}"
           >{{$t('pages.projectOverviewPage.name') | uppercase}}</router-link>
         </li>
         <li class="mr-6">
           <router-link
+            @click.native="$scrollToTop"
             class="text-black hover:text-gray-700"
             :to="{ name: 'virtualReality'}"
           >{{$t('pages.virtualRealityPage.name') | uppercase}}</router-link>

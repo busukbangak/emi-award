@@ -11,6 +11,7 @@
       style="padding: 5px 15px 5px 15px; margin-top: 15px; "
     >
       <router-link
+        @click.native="$scrollToTop"
         class="text-white"
         :to="{ name: 'projectOverview'}"
       >{{$t('pages.landingPage.forwardingSection.buttonText') | uppercase}}</router-link>

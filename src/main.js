@@ -12,6 +12,7 @@ var VueScrollTo = require('vue-scrollto');
 Vue.config.productionTip = false
 Vue.use(VBodyScrollLock)
 Vue.use(VueScrollTo)
+Vue.prototype.$scrollToTop = () => window.scrollTo(0,0)
 
 Vue.config.ignoredElements = [
   'a-scene',
