@@ -36,7 +36,7 @@
         <!-- <go-top bg-color="#63b3ed" :boundary="500" :radius="5" :size="65"></go-top> -->
         <br>
         <div class="container mx-auto flex justify-center">
-            <div class="bg-gray-400 mt-10 ml-10 mr-10 pt-5 pl-20 pr-20 md:pl-48 md:pr-48 pb-5 text-center hover:bg-gray-600 cursor-pointer">
+            <div class="bg-gray-700 mt-10 ml-10 mr-10 pt-5 pl-20 pr-20 md:pl-48 md:pr-48 pb-5 text-center text-white hover:bg-gray-900 cursor-pointer">
                 <p class="text-lg font-bold">Mehr Laden</p>
             </div>
         </div>
