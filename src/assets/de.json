@@ -20,7 +20,7 @@
       ],
       "year": "2019",
       "emiTopic": "Das Thema der EMI",
-      "placement": 1,
+      "placement": "Platz 1",
       "likes": 45,
       "media": {
         "images": [
@@ -57,7 +57,7 @@
       ],
       "year": "2019",
       "emiTopic": "Das Thema der EMI",
-      "placement": 2,
+      "placement": "Platz 2",
       "likes": 0,
       "media": {
         "images": [
@@ -92,7 +92,7 @@
       ],
       "year": "2019",
       "emiTopic": "Das Thema der EMI",
-      "placement": 3,
+      "placement": "Platz 3",
       "likes": 14,
       "media": {
         "images": [
@@ -129,7 +129,7 @@
       ],
       "year": "2019",
       "emiTopic": "Das Thema der EMI",
-      "placement": 0,
+      "placement": "",
       "votes": 14,
       "media": {
         "images": [
@@ -162,7 +162,7 @@
       ],
       "year": "2019",
       "emiTopic": "Das Thema der EMI",
-      "placement": 0,
+      "placement": "",
       "votes": 14,
       "media": {
         "images": [
@@ -195,7 +195,7 @@
       ],
       "year": "2019",
       "emiTopic": "Das Thema der EMI",
-      "placement": 0,
+      "placement": "",
       "votes": 14,
       "media": {
         "images": [
@@ -228,7 +228,7 @@
       ],
       "year": "2019",
       "emiTopic": "Das Thema der EMI",
-      "placement": 0,
+      "placement": "",
       "votes": 14,
       "media": {
         "images": [
@@ -261,7 +261,7 @@
       ],
       "year": "2019",
       "emiTopic": "Das Thema der EMI",
-      "placement": 0,
+      "placement": "",
       "votes": 14,
       "media": {
         "images": [
@@ -294,7 +294,7 @@
       ],
       "year": "2019",
       "emiTopic": "Das Thema der EMI",
-      "placement": 0,
+      "placement": "",
       "votes": 14,
       "media": {
         "images": [

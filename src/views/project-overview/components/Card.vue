@@ -22,7 +22,7 @@
         <router-link
           @click.native="$scrollToTop"
           tag="button"
-          class="bg-blue-400 hover:bg-blue-700 rounded text-lg text-white p-2"
+          class="bg-gray-700 hover:bg-gray-900 rounded text-lg text-white p-2"
           :to="`projects/${projectID}`"
         >Weiter</router-link>
       </div>
@@ -39,7 +39,7 @@ export default {
   props: {
     projectID: Number,
     teaserImage: String,
-    placement: Number,
+    placement: String,
     year: String,
     headline: String,
     tags: Array,

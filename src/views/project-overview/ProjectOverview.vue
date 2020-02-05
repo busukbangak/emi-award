@@ -1,7 +1,7 @@
 <template>
   <div id="overview" class="static overflow-hidden">
     <div class="">
-      <overviewNav></overviewNav>
+      <!-- <overviewNav></overviewNav> -->
       <div>
         <img class="object-cover w-screen h-56 lg:h-64" src="../../../public/assets/teaserimage01_01.png" alt="">
       </div>
