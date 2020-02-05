@@ -12,7 +12,7 @@
 
     <!-- Vorschaubilder -->
     <a-image v-for="(image, index) in images" :key="image._id" :id="index" class="clickable" width="0.333" height="0.250" :position="calcPreviewPosition(index)" :src="getImage(index)" scale-on-mouseenter scale-on-mouseleave cursor-listener-preview>
-      <a-text v-if="isSkyboxImage(index)" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" geometry="primitive: plane; width: 0.333; height: 0.125" material="color: #000000" position="0 -0.05 0.01" value="360°" color="white" align="center" width="2.0"></a-text>
+      <a-text v-if="isSkyboxImage(index)" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" geometry="primitive: plane; width: 0.333; height: 0.125" material="color: #000000" position="0 -0.06 0.01" value="360°" color="white" align="center" width="2.0"></a-text>
       <a-box v-if="isSelected(index, selectedImage)" color="black" depth="0.02" height="0.02" width="0.3" position="0 -0.16 0"></a-box>
     </a-image>
   </a-entity>
@@ -90,6 +90,9 @@ export default {
     },
     getImage: function(index) {
       // Bekomme das Projektbild
+      /*if (this.isSkyboxImage(index)) {
+        return '#'+this.images[index];
+      }*/
       return this.images[index];
     },
     calcPreviewPosition: function(index) {

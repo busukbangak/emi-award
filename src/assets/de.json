@@ -31,9 +31,7 @@
           "/assets/projects/tmp4.jpeg"
         ],
         "skyboxes": [
-          "/assets/demo_360.jpg",
-          "/assets/demo_360.jpg",
-          "/assets/demo_360.jpg"
+          "./assets/AUDIMAX_360.JPG"
         ],
         "gltfObject": {"path": "", "position": "", "scale": ""}
       }
@@ -398,7 +396,7 @@
       "shareAndLike": "Teile und Like das Projekt"
     }, 
     "virtualRealityPage": {
-      "name": "vr"
+      "name": "vr room"
     }
   }
 }
