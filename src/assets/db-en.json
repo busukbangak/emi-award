@@ -26,13 +26,10 @@
       "media": {
         "images": [
           "./assets/virtualwear.jpg",
-          "./assets/demo.png",
           "./assets/demo.png"
         ],
         "skyboxes": [
-          "./assets/demo_360.jpg",
-          "./assets/demo_360.jpg",
-          "./assets/demo_360.jpg"
+          "./assets/AUDIMAX_360.JPG"
         ],
         "gltfObject": {"path": "", "position": "", "scale": ""}
       }

@@ -29,6 +29,9 @@
 
         <!-- Bilder -->
         <img id="default_skybox" src="/assets/skybox.jpg">
+
+        <!-- Skybox Preload
+        <img v-for="skybox in getSkyboxes()" :key="skybox._id" :id="skybox" :src="skybox"> -->
       </a-assets>
 
       <!-- Boden 
@@ -361,13 +364,24 @@ export default {
     showRooms: function(room) {
       // Zeige Raeume nur, wenn keine Skybox aktiviert ist
       return room && !this.skyboxView;
+    }, 
+    getSkyboxes: function() {
+      var allSkyboxes = [];
+      for (var p in this.projects) {
+        const skyboxes = this.projects[p].media["skyboxes"];
+        for (let i = 0; i < skyboxes.length; i++) {
+          const skyboxPath = skyboxes[i];
+          allSkyboxes.push(skyboxPath);
+        }
+      }
+      return allSkyboxes;
     }
   },
   beforeDestroy(){
     //this.$router.go();
   },
   computed: {
-    ...mapGetters(["projects", "pages"])
+    ...mapGetters(["projects", "pages"]),
   }
 }
 
