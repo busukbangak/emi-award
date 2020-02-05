@@ -32,7 +32,7 @@
 
     <div class="flex items-center h-32">
       <div class="flex-1 m-3"></div>
-      <router-link :to="{ name: 'emiRoom'}"><button class="bg-gray-700 hover:bg-gray-800 text-white font-bold py-2 px-4 border-b-4 border-gray-800 hover:border-gray-900 rounded">{{ $t("pages.virtualRealityPage.enterVRButton") }}</button></router-link>
+      <router-link :to="{ name: 'emiRoom'}"><button class="bg-gray-800 hover:bg-gray-700 text-white font-bold py-2 px-4 border-b-4 border-gray-600 hover:border-gray-800 rounded">{{ $t("pages.virtualRealityPage.enterVRButton") }}</button></router-link>
       <div class="flex-1 m-2"></div>
     </div>
   </div>

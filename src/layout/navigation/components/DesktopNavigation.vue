@@ -93,7 +93,7 @@ export default {
 
 <style lang="scss" scoped>
 .router-link-active {
-  border-bottom: solid black 2px;
+  border-bottom: solid #2d3748 2px;
 }
 
 .transition {

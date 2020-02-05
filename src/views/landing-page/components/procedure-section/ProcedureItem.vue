@@ -1,7 +1,7 @@
 <template>
   <div class="mt-12 mb-12 flex flex-wrap overflow-hidden">
     <div class="w-full overflow-hidden lg:w-1/2">
-      <div class="circleStep z-10 bg-orange-500 shadow-2xl">
+      <div class="circleStep z-10 bg-orange-600 shadow-2xl">
         <p class="stepNumber font-medium">{{stepIndex}}</p>
       </div>
       <img class="imageFrame" style="position: relative; object-fit: cover;" :src="stepImage" />

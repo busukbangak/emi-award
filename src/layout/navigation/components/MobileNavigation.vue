@@ -19,8 +19,8 @@
     <!-- TODO: Reset overlay menu state, when changing to desktop mode and back to mobile -->
     <div
       id="sidebar"
-      class="transition w-screen h-screen fixed top-0 right-0 sm:w-64 lg:w-0"
-      style="box-shadow: 1px 1px 2px 2px rgba(0, 0, 0, 0.2); background: #343434;"
+      class="bg-gray-800 transition w-screen h-screen fixed top-0 right-0 sm:w-64 lg:w-0"
+      style="box-shadow: 1px 1px 2px 2px rgba(0, 0, 0, 0.2);"
       :class="[isMenuBarOpen ? '' : 'hideSidebar']"
     >
       <div class="flex flex-col relative">

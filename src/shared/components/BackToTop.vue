@@ -3,7 +3,7 @@
     <transition name="back-to-top-fade">
       <div
         id="backToTop"
-        class="fixed cursor-pointer bg-orange-500 hover:bg-orange-400 w-12 h-12 text-white rounded-sm text-center text-4xl"
+        class="fixed cursor-pointer bg-orange-600 hover:bg-orange-500 w-12 h-12 text-white rounded-sm text-center text-4xl"
         style="bottom: 20px; right: 20px;"
         v-show="visible"
         @click="$scrollToTop"

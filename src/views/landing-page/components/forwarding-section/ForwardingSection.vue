@@ -7,7 +7,7 @@
     <div>{{$t('pages.landingPage.forwardingSection.text')}}</div>
 
     <button
-      class="bg-gray-900 hover:bg-gray-700"
+      class="bg-gray-800 hover:bg-gray-700"
       style="padding: 5px 15px 5px 15px; margin-top: 15px; "
     >
       <router-link

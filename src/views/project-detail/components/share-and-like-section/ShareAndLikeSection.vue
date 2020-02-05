@@ -2,13 +2,13 @@
   <div>
     <app-text-section :titleFirstLine="$t('pages.projectDetailPage.shareAndLike')">
       <div class="flex lg:justify-end" style="margin-right: 5px;">
-        <share-svg @click="openShareDialog" class="w-10 h-10 fill-current text-gray-900 hover:text-gray-800 cursor-pointer"></share-svg>
+        <share-svg @click="openShareDialog" class="w-10 h-10 fill-current text-gray-800 hover:text-gray-700 cursor-pointer"></share-svg>
         <div class="relative">
-          <like-svg @click="likes++" class="w-10 h-10 fill-current text-gray-900 hover:text-gray-800 cursor-pointer"></like-svg>
+          <like-svg @click="likes++" class="w-10 h-10 fill-current text-gray-800 hover:text-gray-700 cursor-pointer"></like-svg>
           <div
             v-if="likes != 0"
             id="likeBadge"
-            class="bg-orange-500"
+            class="bg-orange-600"
             style="width: 20px; height: 20px; position: absolute;top: 0; right: 0;border-radius: 50%;margin-top: -5px; margin-right: -5px;"
           >
             <p class="text-xs text-center mt-px text-white font-medium">{{likes}}</p>

@@ -22,7 +22,7 @@
         <router-link
           @click.native="$scrollToTop"
           tag="button"
-          class="bg-gray-700 hover:bg-gray-900 rounded text-lg text-white p-2"
+          class="bg-gray-800 hover:bg-gray-700 rounded text-lg text-white p-2"
           :to="`projects/${projectID}`"
         >Weiter</router-link>
       </div>

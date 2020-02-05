@@ -91,7 +91,7 @@ export default {
   width: 100%;
 }
 .selectedMedia {
-  border: 2px solid #ed8936 !important;
+  border: 2px solid #dd6b20 !important;
 }
 .arrow-left {
   cursor: pointer;
