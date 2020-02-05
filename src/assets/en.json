@@ -4,7 +4,7 @@
       "id": 0,
       "title": "Virtual Wear",
       "subtitle": "Wear what you want",
-      "Description": "Enable AR logos to display any logos, drawings, etc. on the shirt. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod temporarily invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua .",
+      "description": "Enable AR logos to display any logos, drawings, etc. on the shirt. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod temporarily invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua .",
       "topic": "'Who wouldn't want the latest brand shirts or the latest Supreme logos in their closets?' A question that Raimund Canzler, Finn Karsten and Anna-Tabea Manske asked themselves and created a t-shirt with a special logo: Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat , sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. ",
       "approach": "In order to keep up with the trend of fashion and future, the group developed a shirt with a special marker that makes it possible to display any logos, drawings, animations, etc. using AR technology. In the future, all people should AR -Use glasses, like smartphones are part of everyday life, to make it possible to see the graphics of other users and their T-shirts and to replace the annoying printing and the costs with the technology. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod temporally invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. ",
       "Conclusion": "With their idea and the technical implementation, the group took 1st place and thus received the challenge cup for the best project 2019. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod temporally invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. ",
@@ -431,7 +431,15 @@
       "shareAndLike": "Share and Like the Project"
     },
     "virtualRealityPage": {
-      "name": "vr room"
+      "name": "vr room",
+      "titleFirstLine": "EMI VR ROOM",
+      "subtitleFirstLine": "View 3-D models and 360° images of EMI projects",
+      "controlSection": "CONTROL",
+      "computerTitle": "Computer",
+      "smartphoneTitle": "Smartphone",
+      "computerControl": "<li>Use the <b>mouse</b> to change the field of view and interact with objects</li><li>Use the <b>keys Q</b> and <b>E</b> to adjust rotation speeds</li>",
+      "smartphoneControl": "<li><b>Move</b> the device to change the field of view</li><li><b>Focus</b> objects for a short time <b>(1 second)</b> to interact with them</li>",
+      "enterVRButton":"ENTER EMI-VR ROOM"
     }
   }
 }
