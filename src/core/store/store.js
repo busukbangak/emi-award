@@ -14,7 +14,10 @@ export default new Vuex.Store({
     filterClicked: false,
     yearsClicked: false,
     keywordsClicked: false,
-    placementClicked: false
+    placementClicked: false,
+    projects: database.projects,
+    pages: database.pages
+
   },
   mutations: {
     toggleFilter(state) {
@@ -39,10 +42,10 @@ export default new Vuex.Store({
     projects(state) {
       return state.projects;
     },
-    pages(state) {
+    pages (state) {
       return state.pages;
     },
-    getFilter(state) {
+    getFilter (state) {
       return state.filterClicked;
     },
     getYearToggle(state) {

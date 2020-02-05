@@ -6,15 +6,30 @@
         </div>
         <hr>
         <div class="container mx-auto">
-            <input class="w-1/2 border border-gray-400 m-4 mr-0 p-2 text-xl " type="search" id="suche" placeholder="Suche...">
-            <button class="bg-gray-400 p-2 mr-10 lg:mr-48 xl:mr-64 hover:bg-gray-600 mt-2 md:mt-0 text-black font-bold text-xl border border-gray-400">Suchen</button>
-            <button v-scroll-to="'#filter'" @click="toggleFilter" class="bg-gray-400 p-2 mr-10 hover:bg-gray-600 ml-4 md:ml-10 xl:ml-24 mt-2 md:mt-0 text-black font-bold text-xl rounded">Filter öffnen</button>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="inline-flex items-center w-full"> 
+                <input class="w-full md:w-2/3 lg:w-2/3 border border-gray-400 m-4 mr-0 p-2 text-xl " type="search" id="suche" placeholder="Suche...">
+                <button @click="test" class="bg-gray-400 p-2 mr-10 lg:mr-48 xl:mr-64 hover:bg-gray-600 mt-0 md:mt-0 text-black font-bold text-xl">
+                <svg class="fill-current h-8 w-8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M12.9 14.32a8 8 0 1 1 1.41-1.41l5.35 5.33-1.42 1.42-5.33-5.34zM8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12z"/></svg>
+                </button>
+                </div>
+                <button v-scroll-to="'#filter'" @click="toggleFilter" class="w-4/5 md:w-auto flex justify-between items-center bg-gray-400 p-2 mr-5 md:mr-5 hover:bg-gray-600 ml-0 md:ml-10 xl:ml-24 md:mt-0 text-black font-bold text-xl rounded">
+                    Filter<svg class="fill-current h-5 w-5 ml-8 justify-end" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M12 12l8-8V0H0v4l8 8v8l4-4v-4z"/></svg>
+                </button>
+            </div>
             <br>
-            <p class="p-2 text-lg">57 Projekte</p>
+            <p class="p-2 text-lg">{{this.getProjects.length}} Projekte</p>
         </div>
         <hr>
         <div id="projects" class="flex flex-wrap justify-between container mx-auto">
-            <card v-for="card in cards" :key="card.id"/>
+            <card v-for="item in this.getProjects" :key="item.id"
+            :teaserImage="item.media.images[0]"
+            :placement="item.placement"
+            :year="item.year"
+            :headline="item.title"
+            :tags="item.categories"
+            :description="item.description"
+            />
         </div>
         <go-top bg-color="#63b3ed" :boundary="500" :radius="5" :size="65"></go-top>
         <br>
@@ -41,25 +56,24 @@ export default {
     },
     data() {
         return {
-            cards: [
-                {},
-                {},
-                {},
-                {},
-                {},
-                {},
-            ]
+            cards: []
         }
     },
     store,
     methods: {
         toggleFilter() {
             this.$store.commit('toggleFilter');
+        },
+        test() {
+            console.log(this.cards)
         }
     },
     computed: {
         getFilter() {
-         return this.$store.getters.getFilter 
+            return this.$store.getters.getFilter 
+        },
+        getProjects() {
+            return this.$store.getters.projects
         }
   },
 }
