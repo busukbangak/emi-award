@@ -1,7 +1,7 @@
 <template>
     <div class="max-w-xs rounded overflow-hidden m-5 shadow-lg hover:shadow-2xl cursor-pointer">
         <div class="block relative">
-        <img id="teaserImage" class="w-full" :src="require(`@/assets/${teaserImage}`)" alt="teaser image">
+        <img id="teaserImage" class="w-full" :src="`${teaserImage}`" alt="teaser image">
         <span class="absolute bottom-0 right-0 pl-2 pr-2 text-white opacity-75 bg-gray-900">{{ year }}</span>
         <span class="absolute top-0 right-0 pl-2 pr-2 text-white opacity-75 bg-gray-900">{{ placement }}</span>
         </div>
@@ -29,7 +29,7 @@ export default {
     store,
     props: {
         teaserImage: String,
-        placement: String,
+        placement: Number,
         year: String,
         headline: String,
         tags: Array,
