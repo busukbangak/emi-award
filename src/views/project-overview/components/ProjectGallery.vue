@@ -23,6 +23,7 @@
         <hr>
         <div id="projects" class="flex flex-wrap justify-between container mx-auto">
             <card v-for="item in this.getProjects" :key="item.id"
+            :projectID="item.id"
             :teaserImage="item.media.images[0]"
             :placement="item.placement"
             :year="item.year"
