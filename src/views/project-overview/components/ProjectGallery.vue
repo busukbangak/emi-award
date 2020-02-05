@@ -1,10 +1,11 @@
 <template>
     <div id="gallery" class="w-full h-full overflow-y-hidden bg-gray-100">
+        <div class="container w-11/12 md:w-10/12 m-auto">
         <pFilter id="filter" v-show="this.getFilter == true"></pFilter>
         <div class="flex flex-wrap items-center p-4">
             <p class="text-4xl mr-10">Projekt-Galerie</p>
         </div>
-        <hr>
+        <seperator/>
         <div class="container mx-auto">
             <div class="flex flex-col md:flex-row items-center">
                 <div class="inline-flex items-center w-full"> 
@@ -20,7 +21,7 @@
             <br>
             <p class="p-2 text-lg">{{this.getProjects.length}} Projekte</p>
         </div>
-        <hr>
+        <seperator/>
         <div id="projects" class="flex flex-wrap justify-center md:justify-between container mx-auto">
             <card v-for="item in this.getProjects" :key="item.id"
             :projectID="item.id"
@@ -39,6 +40,7 @@
                 <p class="text-lg font-bold">Mehr Laden</p>
             </div>
         </div>
+        </div>
     </div> 
 </template>
 
@@ -47,13 +49,15 @@ import card from './Card.vue'
 import filter from './Filter.vue'
 import store from '../../../core/store/store.js'
 import GoTop from '@inotom/vue-go-top';
+import seperator from "../../../shared/components/Seperator.vue";
 import { mapState } from 'vuex'
 
 export default {
     components: {
         card: card,
         pFilter: filter,
-        GoTop
+        GoTop,
+        seperator
     },
     data() {
         return {
