@@ -8,54 +8,52 @@ Vue.use(Vuex)
 Vue.use(VueAxios, axios)
 
 export default new Vuex.Store({
-  state: {
-    projects: database.projects,
-    pages: database.pages,
-    filterClicked: false,
-    yearsClicked: false,
-    keywordsClicked: false,
-    placementClicked: false,
-    projects: database.projects,
-    pages: database.pages
+    state: {
+        projects: database.projects,
+        pages: database.pages,
+        filterClicked: false,
+        yearsClicked: false,
+        keywordsClicked: false,
+        placementClicked: false,
 
-  },
-  mutations: {
-    toggleFilter(state) {
-      state.filterClicked = !state.filterClicked;
     },
-    toggleYears(state) {
-      state.yearsClicked = !state.yearsClicked;
+    mutations: {
+        toggleFilter(state) {
+            state.filterClicked = !state.filterClicked;
+        },
+        toggleYears(state) {
+            state.yearsClicked = !state.yearsClicked;
+        },
+        toggleKeywords(state) {
+            state.keywordsClicked = !state.keywordsClicked;
+        },
+        togglePlacements(state) {
+            state.placementClicked = !state.placementClicked;
+        }
     },
-    toggleKeywords(state) {
-      state.keywordsClicked = !state.keywordsClicked;
+    actions: {
+        initDatabase() {
+            // TODO: here should be the axios code loaded 
+        }
     },
-    togglePlacements(state) {
-      state.placementClicked = !state.placementClicked;
+    getters: {
+        projects(state) {
+            return state.projects;
+        },
+        pages(state) {
+            return state.pages;
+        },
+        getFilter(state) {
+            return state.filterClicked;
+        },
+        getYearToggle(state) {
+            return state.yearsClicked;
+        },
+        getKeywordToggle(state) {
+            return state.keywordsClicked;
+        },
+        getPlacementToggle(state) {
+            return state.placementClicked;
+        }
     }
-  },
-  actions: {
-    initDatabase() {
-      // TODO: here should be the axios code loaded 
-    }
-  },
-  getters: {
-    projects(state) {
-      return state.projects;
-    },
-    pages (state) {
-      return state.pages;
-    },
-    getFilter (state) {
-      return state.filterClicked;
-    },
-    getYearToggle(state) {
-      return state.yearsClicked;
-    },
-    getKeywordToggle(state) {
-      return state.keywordsClicked;
-    },
-    getPlacementToggle(state) {
-      return state.placementClicked;
-    }
-  }
 })

@@ -1,21 +1,21 @@
 <template>
     <div id="gallery" class="w-full h-full overflow-y-hidden">
-        <div class="container w-11/12 md:w-10/12 m-auto">
-        <pFilter id="filter" v-show="this.getFilter == true"></pFilter>
+        <div class="container w-11/12 md:w-10/12 mx-auto">
+        <pFilter id="filter"></pFilter>
         <div class="flex flex-wrap items-center p-4">
             <p class="text-4xl mr-10">Projekt-Galerie</p>
         </div>
         <seperator/>
         <div class="container mx-auto">
-            <div class="flex flex-col md:flex-row items-center">
-                <div class="inline-flex items-center w-full"> 
-                <input class="w-full md:w-2/3 lg:w-2/3 border border-gray-400 m-4 mr-0 p-2 text-xl " type="search" id="suche" placeholder="Suche...">
-                <button @click="test" class="bg-gray-800 p-2 mr-10 lg:mr-48 xl:mr-64 hover:bg-gray-700 mt-0 md:mt-0 text-white font-bold text-xl">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="inline-flex items-center w-full mt-3 mb-3 md:w-1/2"> 
+                <input class="w-full border border-gray-400 p-2 text-xl " type="search" id="suche" placeholder="Suche...">
+                <button @click="test" class="bg-gray-800 p-2 hover:bg-gray-700 mt-0 md:mt-0 text-white font-bold text-xl">
                 <svg class="fill-current h-8 w-8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M12.9 14.32a8 8 0 1 1 1.41-1.41l5.35 5.33-1.42 1.42-5.33-5.34zM8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12z"/></svg>
                 </button>
                 </div>
-                <button v-scroll-to="'#filter'" @click="toggleFilter" class="w-4/5 md:w-auto flex justify-between items-center bg-gray-800 p-2 mr-5 md:mr-5 hover:bg-gray-700 ml-0 md:ml-10 xl:ml-24 md:mt-0 text-white font-bold text-xl rounded">
-                    Filter<svg class="fill-current h-5 w-5 ml-8 justify-end" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M12 12l8-8V0H0v4l8 8v8l4-4v-4z"/></svg>
+                <button @click="toggleFilter" class="bg-gray-800 text-white flex font-bold text-xl w-full justify-between p-2 rounded-sm items-center hover:bg-gray-700 md:w-40">
+                    <p>Filter</p><svg class="fill-current h-5 w-5 ml-8 justify-end" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M12 12l8-8V0H0v4l8 8v8l4-4v-4z"/></svg>
                 </button>
             </div>
             <br>
