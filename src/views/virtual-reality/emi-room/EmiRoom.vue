@@ -60,7 +60,7 @@
 
       <!-- Kamera -->
       <a-camera id="camera" look-controls fov="60" position="0 1.6 0" reverse-mouse-drag="true">
-        <a-cursor v-if="showCursor()" fuse="true" fuse-timeout="1000" position="0 0 -0.1" raycaster="objects: .clickable" geometry="primitive: ring; radiusInner: 0.0015; radiusOuter: 0.0025" material="color: #fafafa; shader: flat; opacity: 0.5" scale="1 1 1" animation="startEvents: fusing; property: scale; from: 1 1 1; to: 0.5 0.5 0.5; dur: 900" animation__out="startEvents: mouseleave; property: scale; to: 1 1 1; dur: 200">
+        <a-cursor v-if="showCursor()" fuse="true" fuse-timeout="1000" raycaster="objects: .clickable" geometry="primitive: ring; radiusInner:0.015; radiusOuter:0.025" material="color: #fafafa; shader: flat; opacity: 0.5" scale="1 1 1" animation="startEvents: fusing; property: scale; from: 1 1 1; to: 0.5 0.5 0.5; dur: 900" animation__out="startEvents: mouseleave; property: scale; to: 1 1 1; dur: 200">
         </a-cursor>
       </a-camera>
     </a-scene>
@@ -351,7 +351,7 @@ export default {
       // Richte den Raum der Kamera aus
       if (document.getElementById('camera') != null) {
         if (document.getElementById("rooms") != null) {
-          if(this.isSmartphone) return;
+          if(this.isSmartphone()) return;
           document.getElementById("rooms").setAttribute('rotation', '0 ' + String(document.getElementById('camera').getAttribute('rotation').y) + ' 0');
         }
       }

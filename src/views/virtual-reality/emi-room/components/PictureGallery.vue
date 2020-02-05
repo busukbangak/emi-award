@@ -34,7 +34,7 @@ export default {
     images: Array,
 
     // Platzierung des Projektes
-    placement: Number,
+    placement: String,
 
     // Bus fuer Kommunikation
     bus: Object
