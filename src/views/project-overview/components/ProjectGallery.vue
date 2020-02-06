@@ -9,8 +9,8 @@
         <div class="container mx-auto">
             <div class="flex flex-col md:flex-row items-center justify-between">
                 <div class="inline-flex items-center w-full mt-3 mb-3 md:w-1/2"> 
-                <input class="w-full border border-gray-400 p-2 text-xl " type="search" id="suche" placeholder="Suche...">
-                <button @click="test" class="bg-gray-800 p-2 hover:bg-gray-700 mt-0 md:mt-0 text-white font-bold text-xl">
+                <input class="w-full border border-gray-400 p-2 text-xl rounded-sm" type="search" id="suche" placeholder="Suche...">
+                <button @click="test" class="bg-gray-800 p-2 hover:bg-gray-700 mt-0 md:mt-0 text-white font-bold text-xl rounded-sm">
                 <svg class="fill-current h-8 w-8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M12.9 14.32a8 8 0 1 1 1.41-1.41l5.35 5.33-1.42 1.42-5.33-5.34zM8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12z"/></svg>
                 </button>
                 </div>
