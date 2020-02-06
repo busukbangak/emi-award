@@ -1,5 +1,10 @@
 <template>
-  <div class="max-w-xs rounded-sm overflow-hidden m-5 shadow-lg hover:shadow-2xl cursor-pointer relative">
+  <router-link
+    tag="div"
+    @click.native="$scrollToTop"
+    :to="`projects/${projectID}`"
+    class="max-w-xs rounded-sm overflow-hidden m-5 shadow-lg hover:shadow-2xl cursor-pointer relative"
+  >
     <div class="block relative">
       <img id="teaserImage" class="w-full h-56" :src="`${teaserImage}`" alt="teaser image" />
       <span class="absolute bottom-0 right-0 pl-2 pr-2 text-white opacity-75 bg-gray-900">{{ year }}</span>
@@ -18,13 +23,10 @@
       </div>
       <p id="description" class="text-gray-700 text-base mb-12">{{ description }}</p>
     </div>
-    <router-link
-          @click.native="$scrollToTop"
-          tag="button"
-          class="bg-gray-800 hover:bg-gray-700 rounded text-lg text-white p-2 absolute right-0 bottom-0 m-3"
-          :to="`projects/${projectID}`"
-        >Weiter</router-link>
-  </div>
+    <button
+      class="bg-gray-800 hover:bg-gray-700 rounded text-lg text-white p-2 absolute right-0 bottom-0 m-3"
+    >Weiter</button>
+  </router-link>
 </template>
 
 <script>
