@@ -17,7 +17,7 @@
         :subtitleFirstLine="$t('pages.virtualRealityPage.subtitleFirstLine')"
         :isTextCentered="false"
         :textPageMargin="'10/12'"
-        :backgroundOverlayOpacity="0"
+        :backgroundOverlayOpacity="50"
         :height="'300'"
         :titleTextSize="'text-5xl'"
         :subtitleTextSize="'text-2xl'"
@@ -68,7 +68,7 @@
       <div class="flex-1 m-3"></div>
       <router-link :to="{ name: 'emiRoom'}">
         <button
-          class="bg-gray-800 hover:bg-gray-700 text-white font-bold py-2 px-4 border-b-4 border-gray-600 hover:border-gray-800 rounded"
+          class="bg-gray-800 hover:bg-gray-700 text-white font-bold py-2 px-4 border-b-4 border-gray-900 hover:border-gray-800 rounded"
         >{{ $t("pages.virtualRealityPage.enterVRButton") }}</button>
       </router-link>
       <div class="flex-1 m-2"></div>
@@ -94,24 +94,4 @@ export default {
   background-size: cover;
   position: relative;
 } */
-.iframe {
-  position: absolute;
-  background-color: rgba(0, 0, 0, 0.95);
-
-  z-index: 99999;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-
-  width: 100%;
-  height: 100%;
-
-  margin: auto;
-}
 </style>
