@@ -12,8 +12,8 @@
         :textPageMargin="'10/12'"
         :backgroundOverlayOpacity="75"
         :height="600"
-        :titleTextSize="'text-4.5xl sm:text-6xl'"
-        :subtitleTextSize="'text-lg sm:text-2xl'"
+        :titleTextSize="'text-5xl sm:text-6xl'"
+        :subtitleTextSize="'text-2xl sm:text-3xl'"
         :isScrollSymbol="true"
         :isParallax="true"
       ></app-herobanner>
