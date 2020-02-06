@@ -23,11 +23,9 @@
             "likes": 45,
             "media": {
                 "images": [
-                    "/assets/projects/virtualwear.jpg",
-                    "/assets/projects/tmp1.png",
-                    "/assets/projects/tmp2.jpg",
-                    "/assets/projects/tmp3.jpg",
-                    "/assets/projects/tmp4.jpeg"
+                    "/assets/projects/virtualwear/VirtualWear_0.jpg",
+                    "/assets/projects/virtualwear/VirtualWear_1.jpg",
+                    "/assets/projects/virtualwear/VirtualWear_2.jpg"
                 ],
                 "skyboxes": [
                     "./assets/AUDIMAX_360.JPG"
@@ -60,11 +58,10 @@
             "likes": 0,
             "media": {
                 "images": [
-                    "/assets/projects/arreallife.png",
-                    "/assets/projects/tmp1.png",
-                    "/assets/projects/tmp2.jpg",
-                    "/assets/projects/tmp3.jpg",
-                    "/assets/projects/tmp4.jpeg"
+                    "/assets/projects/augmentedhome/AugmentedHome_00.png",
+                    "/assets/projects/augmentedhome/AugmentedHome_01.jpg",
+                    "/assets/projects/augmentedhome/AugmentedHome_02.jpg",
+                    "/assets/projects/augmentedhome/AugmentedHome_03.jpg"
                 ],
                 "skyboxes": [],
                 "gltfObject": { "path": "./assets/house.gltf", "position": "0.0 0.3 0.0", "scale": "0.08 0.08 0.08" }
@@ -95,11 +92,10 @@
             "likes": 14,
             "media": {
                 "images": [
-                    "/assets/projects/thereality.png",
-                    "/assets/projects/tmp1.png",
-                    "/assets/projects/tmp2.jpg",
-                    "/assets/projects/tmp3.jpg",
-                    "/assets/projects/tmp4.jpeg"
+                    "/assets/projects/thereality/TheReality_00.png",
+                    "/assets/projects/thereality/TheReality_01.jpg",
+                    "/assets/projects/thereality/TheReality_02.jpg",
+                    "/assets/projects/thereality/TheReality_03.jpg"
                 ],
                 "skyboxes": [],
                 "gltfObject": { "path": "", "position": "", "scale": "" }
