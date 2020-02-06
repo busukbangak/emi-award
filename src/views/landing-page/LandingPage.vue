@@ -4,7 +4,7 @@
     <app-herobanner
       id="lp-herobanner-section"
       class="w-full overflow-hidden mb-10"
-      :image="$t('pages.landingPage.herobannerSection.image')"
+      :image="pages.landingPage.herobannerSection.image"
       :titleFirstLine="$t('pages.landingPage.herobannerSection.titleFirstLine')"
       :titleSecondLine="$t('pages.landingPage.herobannerSection.titleSecondLine')"
       :subtitleFirstLine="$t('pages.landingPage.herobannerSection.subtitleFirstLine')"
@@ -45,6 +45,7 @@
 </template>
 
 <script>
+import { mapGetters } from "vuex";
 import herobanner from "../../shared/components/Herobanner.vue";
 import introductionSection from "./components/introduction-section/IntroductionSection";
 import seperator from "../../shared/components/Seperator.vue";
@@ -62,6 +63,9 @@ export default {
     appProcedureSection: procedureSection,
     appGallery: gallery,
     appForwardingSection: forwardingSection
+  },
+  computed: {
+    ...mapGetters(["pages"])
   }
 };
 </script>

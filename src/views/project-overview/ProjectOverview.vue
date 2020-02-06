@@ -2,10 +2,10 @@
   <div id="overview" class="static overflow-hidden">
     <div class>
       <!-- <overviewNav></overviewNav> -->
-      <!-- <div>
-        <img class="object-cover w-screen h-56 lg:h-64" src="../../../public/assets/teaserimage01_01.png" alt="">
-      </div>-->
-      <app-herobanner
+      <div>
+        <img class="object-cover w-screen h-56 lg:h-64" src="/assets/projectOverviewPage/teaserimage01_01.png" alt="">
+      </div>
+      <!-- <app-herobanner
         id="pd-herobanner-section"
         class="w-full overflow-hidden mb-10"
         :image="'/assets/projectOverviewPage/teaserimage01_01.png'"
@@ -19,7 +19,7 @@
         :subtitleTextSize="'text-lg sm:text-2xl'"
         :isScrollSymbol="false"
         :isParallax="true"
-      ></app-herobanner>
+      ></app-herobanner> -->
       <gallery />
     </div>
   </div>
