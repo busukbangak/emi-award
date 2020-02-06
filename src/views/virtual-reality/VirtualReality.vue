@@ -1,6 +1,6 @@
 <template>
   <div>
-    <!-- <div class="hero-image flex">
+    <div class="hero-image flex">
       <div class="text-white m-auto" style="width: 80%;">
         <h1
           class="text-5xl"
@@ -8,8 +8,8 @@
         >{{ $t("pages.virtualRealityPage.titleFirstLine") }}</h1>
         <h1 class="text-2xl">{{ $t("pages.virtualRealityPage.subtitleFirstLine") }}</h1>
       </div>
-    </div> -->
-    <app-herobanner
+    </div>
+    <!--<app-herobanner
         id="pd-herobanner-section"
         class="w-full overflow-hidden mb-10"
         :image="'/assets/emiRoom/emiRoom.png'"
@@ -23,7 +23,7 @@
         :subtitleTextSize="'text-2xl'"
         :isScrollSymbol="false"
         :isParallax="true"
-      ></app-herobanner>
+      ></app-herobanner>-->
 
     <p
       class="text-3xl font-bold text-center mt-10"
@@ -85,13 +85,12 @@ export default {
 </script>
 
 <style>
-/* .hero-image {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-    url("~@/assets/emiRoom/emiRoom.png");
+.hero-image {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("/assets/emiRoom/emiRoom.png");
   height: 350px;
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
   position: relative;
-} */
+}
 </style>
