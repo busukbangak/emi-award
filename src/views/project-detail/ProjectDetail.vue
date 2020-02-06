@@ -2,17 +2,21 @@
   <div>
     <div class="flex flex-wrap overflow-hidden">
       <!-- herobanner section -->
-      <app-hero-banner
+      <app-herobanner
         id="pd-herobanner-section"
         class="w-full overflow-hidden mb-10"
         :image="$t(`projects[${projectID}].media.images[0]`)"
         :titleFirstLine="$t(`projects[${projectID}].title`)"
         :subtitleFirstLine="$t(`projects[${projectID}].subtitle`)"
-        :isTextCentered="true"
+        :isTextCentered="false"
         :textPageMargin="'10/12'"
         :backgroundOverlayOpacity="75"
         :height="600"
-      ></app-hero-banner>
+        :titleTextSize="'text-4.5xl sm:text-6xl'"
+        :subtitleTextSize="'text-lg sm:text-2xl'"
+        :isScrollSymbol="true"
+        :isParallax="true"
+      ></app-herobanner>
 
       <!-- description section -->
       <app-text-section
@@ -85,14 +89,13 @@ import { mapGetters } from "vuex";
 import likeSvg from "../../assets/social/like.svg?inline?";
 import shareSvg from "../../assets/social/share.svg?inline?";
 
-import heroBanner from "../../shared/components/Herobanner.vue";
+import herobanner from "../../shared/components/Herobanner.vue";
 import textSection from "../../shared/components/TextSection.vue";
 import seperator from "../../shared/components/Seperator.vue";
 import gallery from "../../shared/components/Gallery.vue";
 import participantsSection from "./components/participants-section/ParticipantsSection";
 import shareAndLikeSection from "./components/share-and-like-section/ShareAndLikeSection";
 
-/* TODO (EMI): update db !!!! */
 export default {
   data() {
     return {
@@ -100,7 +103,7 @@ export default {
     };
   },
   components: {
-    appHeroBanner: heroBanner,
+    appHerobanner: herobanner,
     appTextSection: textSection,
     appSeperator: seperator,
     appGallery: gallery,

@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-wrap overflow-hidden">
     <!-- herobanner section -->
-    <app-hero-banner
+    <app-herobanner
       id="lp-herobanner-section"
       class="w-full overflow-hidden mb-10"
       :image="$t('pages.landingPage.herobannerSection.image')"
@@ -12,7 +12,11 @@
       :textPageMargin="'10/12'"
       :backgroundOverlayOpacity="25"
       :height="600"
-    ></app-hero-banner>
+      :titleTextSize="'text-6xl'"
+      :subtitleTextSize="'text-2xl'"
+      :isScrollSymbol="true"
+      :isParallax="true"
+    ></app-herobanner>
 
     <!-- introduction section -->
     <app-introduction-section
@@ -41,7 +45,7 @@
 </template>
 
 <script>
-import heroBanner from "../../shared/components/Herobanner.vue";
+import herobanner from "../../shared/components/Herobanner.vue";
 import introductionSection from "./components/introduction-section/IntroductionSection";
 import seperator from "../../shared/components/Seperator.vue";
 import procedureSection from "./components/procedure-section/ProcedureSection.vue";
@@ -52,7 +56,7 @@ import forwardingSection from "./components/forwarding-section/ForwardingSection
 
 export default {
   components: {
-    appHeroBanner: heroBanner,
+    appHerobanner: herobanner,
     appIntroductionSection: introductionSection,
     appSeperator: seperator,
     appProcedureSection: procedureSection,

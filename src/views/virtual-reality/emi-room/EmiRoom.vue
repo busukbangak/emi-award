@@ -56,7 +56,7 @@
       <a-entity light="type: ambient; color: #BBB"></a-entity>
 
       <!-- Skybox -->
-      <a-sky :src="skyboxImage"radius="10"></a-sky>
+      <a-sky :src="skyboxImage" radius="10"></a-sky>
 
       <!-- Kamera -->
       <a-camera id="camera" look-controls fov="60" position="0 1.6 0" reverse-mouse-drag="true">

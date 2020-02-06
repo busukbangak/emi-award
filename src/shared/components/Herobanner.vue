@@ -1,7 +1,8 @@
 <template>
   <div
     class="relative"
-    style="background-repeat: no-repeat; background-size: cover; background-clip: border-box; background-attachment: fixed;"
+    :class="[isParallax ? 'bg-fixed' : '']"
+    style="background-repeat: no-repeat; background-size: cover; background-clip: border-box;"
     :style="{ backgroundImage: `url('${image}')`, height: `${height}px` }"
   >
     <div
@@ -13,25 +14,26 @@
       :class="[`w-${textPageMargin}`, isTextCentered ? 'text-center' : '']"
     >
       <h1
-        class="herobannerTitle text-5xl lg:text-6xl"
+        class="herobannerTitle"
+        :class="titleTextSize"
         style="color: white; line-height: 1; font-weight: 500;"
         :style="{paddingTop: `${0.25 * height}px`}"
       >
         {{ titleFirstLine | uppercase}}
-        <br />
+        <br v-if="titleSecondLine"/>
         {{ titleSecondLine | uppercase}}
       </h1>
       <h2
-        class="herobannerSubtitle text-3xl lg:text-4xl"
-        :class="[isTextCentered ? 'text-center' : '']"
+        class="herobannerSubtitle"
+        :class="[isTextCentered ? 'text-center' : '', subtitleTextSize]"
         style="color: white; font-weight: 400; margin-top: 25px;"
       >
         {{ subtitleFirstLine | uppercase}}
-        <br />
+        <br v-if="titleSecondLine"/>
         {{ subtitleSecondLine | uppercase}}
       </h2>
     </div>
-    <a :href="`#downSvg`">
+    <a v-if="isScrollSymbol" :href="`#downSvg`">
       <down-svg
         id="downSvg"
         class="absolute z-20 text-white m-auto left-0 right-0 bottom-0 hover:text-orange-500"
@@ -57,7 +59,11 @@ export default {
     isTextCentered: Boolean,
     textPageMargin: String,
     backgroundOverlayOpacity: Number,
-    height: Number
+    height: Number,
+    titleTextSize: String,
+    subtitleTextSize: String,
+    isScrollSymbol: Boolean,
+    isParallax: Boolean
   }
 };
 </script>
