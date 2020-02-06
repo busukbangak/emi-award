@@ -17,7 +17,7 @@
             />
             <button
               @click="test"
-              class="bg-gray-800 p-2 hover:bg-gray-700 mt-0 md:mt-0 text-white font-bold text-xl rounded-sm"
+              class="bg-gray-800 p-2 hover:bg-gray-700 mt-0 md:mt-0 text-white font-bold text-xl"
             >
               <svg
                 class="fill-current h-8 w-8"
@@ -61,7 +61,6 @@
           :description="item.description"
         />
       </div>
-      <!-- <go-top bg-color="#63b3ed" :boundary="500" :radius="5" :size="65"></go-top> -->
       <br />
       <div class="container mx-auto flex justify-center">
         <div
@@ -78,7 +77,6 @@
 import card from "./Card.vue";
 import filter from "./Filter.vue";
 import store from "../../../core/store/store.js";
-import GoTop from "@inotom/vue-go-top";
 import seperator from "../../../shared/components/Seperator.vue";
 import { mapState } from "vuex";
 
@@ -86,7 +84,6 @@ export default {
   components: {
     card: card,
     pFilter: filter,
-    GoTop,
     seperator
   },
   data() {
