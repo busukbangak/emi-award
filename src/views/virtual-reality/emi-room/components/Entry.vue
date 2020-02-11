@@ -1,11 +1,11 @@
 <template>
   <a-entity look-at="#zero">
-    <!-- ProjektBild -->
-    <a-image width="0.798" height="0.6" position="0.0 0.0 -0.02" :src="getImage()"></a-image>
+    <!-- Projektbild -->
+    <AutoImage :maxWidth="0.8" :maxHeight="0.6" position="0.0 0.0 -0.02" :src="getImage()" />
 
     <!-- Rahmen -->
     <Frame :placement="project.placement" />
-
+    
     <!-- Projekttitel -->
     <a-plane color="black" width="0.798" height="0.09" position="0.0 -0.255 -0.015">
       <a-text :value="project.title" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="center" width="1.25" position="0.0 0.01 0.01"></a-text>
@@ -30,6 +30,7 @@
 
 <script>
 import Frame from "./Frame"
+import AutoImage from "./AutoImage"
 
 export default {
 
@@ -39,7 +40,8 @@ name: 'Entry',
     project: Object
   },
   components: {
-    Frame
+    Frame,
+    AutoImage
   },
   methods: {
     getImage: function() {

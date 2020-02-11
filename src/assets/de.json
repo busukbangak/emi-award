@@ -25,7 +25,8 @@
                 "images": [
                     "/assets/projects/virtualwear/VirtualWear_0.jpg",
                     "/assets/projects/virtualwear/VirtualWear_1.jpg",
-                    "/assets/projects/virtualwear/VirtualWear_2.jpg"
+                    "/assets/projects/virtualwear/VirtualWear_2.jpg",
+                    "/assets/projects/virtualwear/VerticalImage.jpg"
                 ],
                 "skyboxes": [
                     "./assets/AUDIMAX_360.JPG"

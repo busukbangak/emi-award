@@ -1,35 +1,66 @@
 <template>
-  <a-image :width="width" :height="height" :src="src"></a-image>
+  <a-entity>
+    <a-image v-if="show" :width="width.toString()" :height="height.toString()" :src="calcSizes(src)"></a-image>
+    <slot></slot>
+  </a-entity>
 </template>
 
 <script>
 
 export default {
   name: 'AutoImage',
+  data: function () {
+    return {
+      // Breite
+      width: Number,
+
+      // Hoehe
+      height: Number,
+
+      // Bild geladen
+      show: false
+    }
+  },
   props: {
-    width: Number,
-    height: Number,
+    // Maximale Breite
+    maxWidth: Number,
+
+    // Maximale Höhe
+    maxHeight: Number,
+
+    // Bildquelle
     src: String
   },
   created: function () {
-    if(this.width !== undefined) {
-      this.width = this.width;
-      this.calcImageSize(this.src);
-    }else if (this.height !== undefined) {
-      this.height = this.height;
-      
-    }
+    this.calcSizes();
   },
   methods: {
-    calcImageSize: function(imagePath) {
+    calcSizes: function(src) {
+      // Referenz speichern
+      const _this = this; 
+
       var img = new Image();
       img.onload = function() {
         const imageWidth = this.width;
         const imageHeight = this.height;
-        const factor = this.width/this.height;
-        return factor;
+
+        if (imageWidth > imageHeight) {
+          _this.width = _this.maxWidth;
+
+          const factorHeight = imageHeight/imageWidth;
+          _this.height = _this.width*factorHeight;
+        }else {
+          _this.height = _this.maxHeight;
+
+          const factorWidth = imageWidth/imageHeight;
+          _this.width = _this.height*factorWidth;
+        }
+
+        _this.show = true;
       }
-      img.src = imagePath;
+      img.src = this.src;
+
+      return src;
     }
   }
 }

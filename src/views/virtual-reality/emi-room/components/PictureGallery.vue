@@ -1,25 +1,36 @@
 <template>
   <a-entity>
     <!-- ProjektBild -->
-    <a-image width="1.331" height="1.0" :src="getImage(selectedImage)" position="0 -0.005 -0.05"></a-image>
+    <AutoImage :maxWidth="1.331" :maxHeight="1.0" :src="getImage(selectedImage)" position="0 -0.005 -0.05" />
 
     <!-- Rahmen -->
-    <Frame :placement="placement" scale="1.7 1.7 1.7" /> 
+    <Frame :placement="placement" scale="1.7 1.7 1.7" position="0.0 0.0 0.015" /> 
 
+    <!-- 360 Grad Bild Hinweis -->
+    <a-gltf-model v-if="isSkyboxImage(selectedImage)" :id="selectedImage" class="clickable" src="#button_360" scale="0.7 0.7 0.7" position="0 0 0.0225" scale-on-mouseenter="to: 0.9 0.9 0.9;" scale-on-mouseleave="to: 0.7 0.7 0.7;" cursor-listener-preview>
+       <a-text font="/assets/fonts/Asap-Regular-msdf.json" negate="false" position="0.01 0.04 0.01" value="360°" color="white" align="center" width="3.8"></a-text>
+    </a-gltf-model>
+  
     <!-- Buttons -->
     <a-cylinder class="clickable" id="gallery-right-control" position="0.9 0 0" rotation="0 90 90" color="#616161" segments-radial="3" height="0.1" radius="0.15" scale-on-mouseenter scale-on-mouseleave cursor-listener-gallery-buttons></a-cylinder>
     <a-cylinder class="clickable" id="gallery-left-control" position="-0.861 0 0" rotation="0 -90 90" color="#616161" segments-radial="3" height="0.1" radius="0.15" scale-on-mouseenter scale-on-mouseleave cursor-listener-gallery-buttons></a-cylinder>
 
     <!-- Vorschaubilder -->
-    <a-image v-for="(image, index) in images" :key="image._id" :id="index" class="clickable" width="0.333" height="0.250" :position="calcPreviewPosition(index)" :src="getImage(index)" scale-on-mouseenter scale-on-mouseleave cursor-listener-preview>
-      <a-text v-if="isSkyboxImage(index)" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" geometry="primitive: plane; width: 0.333; height: 0.125" material="color: #000000" position="0 -0.06 0.01" value="360°" color="white" align="center" width="2.0"></a-text>
-      <a-box v-if="isSelected(index, selectedImage)" color="black" depth="0.02" height="0.02" width="0.3" position="0 -0.16 0"></a-box>
-    </a-image>
+    <a-plane v-for="(image, index) in images" :key="image._id" :id="index" material="opacity: 0.0; transparent: true" width="0.333" height="0.250" :position="calcPreviewPosition(index)" class="clickable" scale-on-mouseenter scale-on-mouseleave cursor-listener-preview>
+      <AutoImage :maxWidth="0.333" :maxHeight="0.250" :src="getImage(index)" position="0 0 0.01">
+        <a-box v-if="isSelected(index, selectedImage)" color="black" depth="0.02" height="0.02" width="0.3" position="0 -0.16 0"></a-box>
+        <a-gltf-model v-if="isSkyboxImage(index)" src="#button_360" scale="0.4 0.4 0.4" position="0 0 0.0225">
+          <a-text font="/assets/fonts/Asap-Regular-msdf.json" negate="false" position="0.01 0.04 0.01" value="360°" color="white" align="center" width="3.8"></a-text>
+        </a-gltf-model>
+      </AutoImage>
+    </a-plane>
+
   </a-entity>
 </template>
 
 <script>
 import Frame from "./Frame"
+import AutoImage from "./AutoImage"
 
 export default {
   name: 'PictureGallery',
@@ -59,7 +70,8 @@ export default {
     _this.bus.$off('gallery-control');
   },
   components: {
-    Frame
+    Frame,
+    AutoImage
   },
   methods: {
     selectPreview: function(index) {
@@ -79,7 +91,7 @@ export default {
       }
 
       // Ueberpruefe Grenzen
-      var limit = (this.images.length-1)-(this.countSkyboxImages());
+      var limit = (this.images.length-1);
 
       // Setze neu, wenn Grenze überschritten wird
       if (this.selectedImage > limit) {
@@ -120,16 +132,6 @@ export default {
     isSkyboxImage: function(index) {
       // Ueberpruefe, ob Bild eine Skybox ist 
       return (this.images[index].includes("360"));
-    },
-    countSkyboxImages: function() {
-      // Zaehle Skybox Bilder
-      var count = 0
-      for (let index = 0; index < this.images.length; index++) {
-        if (this.isSkyboxImage(index)) {
-          count++;
-        }
-      }
-      return count;
     },
     isSelected: function(index, selectedImage) {
       // Markiere ausgewaehltes Bild

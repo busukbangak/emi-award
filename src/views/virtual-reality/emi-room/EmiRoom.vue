@@ -26,6 +26,7 @@
         <!-- Buttons -->
         <a-asset-item id="button_project" src="/assets/models/buttons/button_project.gltf"></a-asset-item>
         <a-asset-item id="button_year" src="/assets/models/buttons/button_year.gltf"></a-asset-item>
+        <a-asset-item id="button_360" src="/assets/models/buttons/button_360.gltf"></a-asset-item>
 
         <!-- Bilder -->
         <img id="default_skybox" src="/assets/skybox.jpg">
