@@ -12,9 +12,9 @@
     </a-plane>
 
     <!-- Projektkategorie -->
-    <a-plane color="black" width="0.2" height="0.09" position="0.28 0.255 -0.015">
-      <a-text :value="project.categories[0]" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="center" width="1.25" position="0.0 0.01 0.01"></a-text>
-    </a-plane>
+    <a-text :value="project.categories[0]" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="right" width="1.25" position="0.35 0.26 -0.015">
+      <a-plane color="black" :width="(calcBackgroundWidth((project.categories[0]).length)).toString()" height="0.1" :position="calcBackgroundPosition((project.categories[0]).length)"></a-plane>
+    </a-text>
     
     <!-- Hinweis auf 3-D Modell -->
     <a-cylinder v-if="hasObject()" color="#000000" height="0.05" radius="0.08" position="0.3 0.44 -0.025" rotation="90 0 0" segments-radial="6">
@@ -51,6 +51,25 @@ name: 'Entry',
     hasObject: function() {
       // Ueberpruefung auf 3-D Modell
       return !(this.project.media.gltfObject["path"] === "");
+    },
+    calcBackgroundWidth: function(length) {
+      // Berechne die Breite des Hintergrundes fuer die Kategorie 
+      // Eine kleine Basis fuer kurze Kategorien
+      const basisWidth = 0.06;
+
+      // Je nach Laenge wird ein Faktor multipliziert 
+      return basisWidth+0.03*length;
+    },
+    calcBackgroundPosition: function(length) {
+      // Berechne die Position des Hintergrundes fuer die Kategorie 
+      // Basis um fuer einen kleinen Abstand zum Rahmen
+      const basisX = 0.03;
+
+      // Breite des Hintergrundes
+      const width = this.calcBackgroundWidth(length);
+
+      // Gebe Position aus
+      return (basisX+(-width/2)).toString() + ' 0 0';
     }
   }
 }
