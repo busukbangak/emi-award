@@ -2,8 +2,8 @@
   <div
     class="relative"
     :class="[isParallax ? 'bg-fixed' : '']"
-    style="background-repeat: no-repeat; background-size: cover; background-clip: border-box;"
-    :style="{ backgroundImage: `url('${image}')`, height: `${height}px` }"
+    style="background-repeat: no-repeat; background-size: cover; background-clip: border-box; background-position: center;"
+    :style="{ backgroundImage: `url('${image}')`, height: `${height}px`}"
   >
     <div
       class="backgroundOverlay absolute w-full h-full bg-gray-900 top-0 left-0 z-10"
@@ -63,7 +63,8 @@ export default {
     titleTextSize: String,
     subtitleTextSize: String,
     isScrollSymbol: Boolean,
-    isParallax: Boolean
+    isParallax: Boolean,
+    isBackgroundCentered: Boolean
   }
 };
 </script>
