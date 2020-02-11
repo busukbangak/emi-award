@@ -25,17 +25,17 @@
     <!-- Hinweise -->
     <a-entity look-at="#zero" :position="calcCirclePosition(4, (Math.PI/6), 1.25)">
       <a-gltf-model src="#arrow" scale="2.0 2.0 2.0"></a-gltf-model>
-      <a-text value="Galerie" align="center" width="3.0" position="0.0 0.0 0.05"></a-text>
+      <a-text :value="$t('pages.emiRoom.leftArrow')" align="center" width="3.0" position="0.0 0.0 0.05"></a-text>
     </a-entity> 
 
     <a-entity look-at="#zero" :position="calcCirclePosition(4, -(Math.PI/6), 1.25)">
       <a-gltf-model src="#arrow" scale="2.0 2.0 2.0" rotation="0 180 0"></a-gltf-model>
-      <a-text value="Informationen" align="center" width="3.0" position="0.0 0.0 0.05"></a-text>
+      <a-text :value="$t('pages.emiRoom.rightArrow')" align="center" width="3.0" position="0.0 0.0 0.05"></a-text>
     </a-entity> 
 
     <!-- Zurueckbutton -->
     <a-gltf-model class="clickable" look-at="#zero" src="#button_project" scale="1.25 1.25 1.25" :position="calcCirclePosition(1.1, 0, 0.2)" scale-on-mouseenter="to: 1.5 1.5 1.5" scale-on-mouseleave="to: 1.25 1.25 1.25" cursor-listener-back>
-      <a-text font="/assets/fonts/Asap-Regular-msdf.json" negate="false" position="0 0.01 0.025" value="Zurück zur Übersicht" color="white" align="center" width="1.5"></a-text>
+      <a-text font="/assets/fonts/Asap-Regular-msdf.json" negate="false" position="0 0.01 0.025" :value="$t('pages.emiRoom.backToOverviewButton')" color="white" align="center" width="1.5"></a-text>
     </a-gltf-model>
   </a-entity>    
 </template>

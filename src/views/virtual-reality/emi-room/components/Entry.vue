@@ -23,7 +23,7 @@
 
     <!-- Projektbutton -->
     <a-gltf-model src="#button_project" class="clickable" :id="project.id" position="0 -0.5 0" scale-on-mouseenter scale-on-mouseleave cursor-listener-project>
-      <a-text font="/assets/fonts/Asap-Regular-msdf.json" negate="false" position="0 0.03 0.05" value="Zum Projekt" color="white" align="center" width="1.5"></a-text>
+      <a-text font="/assets/fonts/Asap-Regular-msdf.json" negate="false" position="0 0.03 0.05" :value="$t('pages.emiRoom.projectButton')" color="white" align="center" width="1.5"></a-text>
     </a-gltf-model>
   </a-entity>
 </template>

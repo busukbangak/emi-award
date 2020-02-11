@@ -271,7 +271,7 @@ export default {
         el.addEventListener('click', function (evt) {
           _this.uebersicht = false;
           _this.detail = true;
-          _this.selectedProject = _this.projects[el.id];
+          _this.selectedProject = _this.$t(_this.projects[el.id]);
         });
       }
     });

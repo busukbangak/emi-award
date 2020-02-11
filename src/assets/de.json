@@ -399,6 +399,17 @@
             "computerControl": "<li>Benutze die <b>Maus</b>, um das Blickfeld zu verändern, und mit Objekten zu interagieren</li><li>Verwende die <b>Tasten Q</b> und <b>E</b> zum Anpassen von Rotationsgeschwindigkeiten</li>",
             "smartphoneControl": "<li><b>Bewege</b> das Gerät, damit sich das Blickfeld verändert</li><li><b>Fokussiere</b> Objekte für eine kurze Zeit <b>(1 Sekunde)</b>, um mit diesen zu interagieren</li>",
             "enterVRButton": "EMI-VR ROOM BETRETEN"
+        },
+        "emiRoom": {
+            "projectButton": "Zum Projekt",
+            "backToOverviewButton": "Zurück zur Übersicht",
+            "backToProjectButton": "Zurück zum Projekt",
+            "leftArrow": "Galerie",
+            "rightArrow": "Informationen",
+            "descriptionTag": "Beschreibung",
+            "categoriesTag": "Kategorien",
+            "topicTag": "Thema",
+            "yearTag": "Jahr"
         }
     }
 }
