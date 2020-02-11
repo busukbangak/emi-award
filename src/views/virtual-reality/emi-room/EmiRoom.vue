@@ -29,7 +29,7 @@
         <a-asset-item id="button_360" src="/assets/models/buttons/button_360.gltf"></a-asset-item>
 
         <!-- Bilder -->
-        <img id="default_skybox" src="/assets/skybox.jpg">
+        <img id="default_skybox" src="/assets/emiRoom/skybox.jpg">
 
         <!-- Skybox Preload
         <img v-for="skybox in getSkyboxes()" :key="skybox._id" :id="skybox" :src="skybox"> -->
