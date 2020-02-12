@@ -5,7 +5,7 @@
     </div>
     <div style="position: absolute; height: 100%; width: 100%;">
     <!-- Uebersicht Szene -->
-    <a-scene loading-screen="enabled: false" background="color: #FAFAFA" cursor="rayOrigin: mouse" raycaster="objects: .clickable" embedded loaded-scene deallocate>
+    <a-scene v-if="isRendering" loading-screen="enabled: false" background="color: #FAFAFA" cursor="rayOrigin: mouse" raycaster="objects: .clickable" embedded loaded-scene deallocate>
 
       <!-- Modelle -->
       <a-assets>
@@ -114,6 +114,9 @@ export default {
       // Schritte zur Steuerung der Animationsgeschwindigkeit
       speedSteps: 0.0,
 
+      // Szene wird dargestellt
+      isRendering: true,
+
       // Bus fuer Kommunikation
       bus: new Vue()
     }
@@ -179,6 +182,7 @@ export default {
         delete AFRAME.components['scale-on-mouseenter'];
         delete AFRAME.components['scale-on-mouseleave'];
         delete AFRAME.components['cursor-listener-year'];
+        delete AFRAME.components['cursor-listener-exit'];
         delete AFRAME.components['follow-camera'];
         delete AFRAME.components['cursor-listener-project'];
         delete AFRAME.components['cursor-listener-back'];
@@ -297,6 +301,17 @@ export default {
       }
     });
 
+    // Fokus Aktion fuer Exit-Button
+    AFRAME.registerComponent('cursor-listener-exit', {
+      init: function () {
+        var el = this.el;
+        el.addEventListener('click', function (evt) {
+          _this.setExit();
+          setTimeout(() => {_this.$router.push('vr')}, 500);
+        });
+      }
+    });
+
     // Fokus Aktion fuer Jahres-Button
     AFRAME.registerComponent('cursor-listener-year', {
       init: function () {
@@ -383,17 +398,6 @@ export default {
     });
   },
   methods: {
-    // Bekomme das Projekt
-    getProject: function(title) {
-      for (var p in this.projects) {
-        const project = this.projects[p];
-        if (project.title == title) {
-          return project;
-        }
-      }
-
-      return undefined;
-    },
     calcCirclePosition: function(radius, angle, yPos) {
       // Funktion zur Berechnung der Position im Kreis mit Winkel und Radius
 
@@ -447,10 +451,14 @@ export default {
     },
     showCursor: function() {
       return this.isSmartphone() || this.isVR();
+    },
+    setExit: function() { 
+      this.isRendering = false;
+      this.loadingscene = true;
     }
   },
   beforeDestroy(){
-    //this.$router.go();
+    this.setExit();
   },
   computed: {
     ...mapGetters(["projects", "pages"]),

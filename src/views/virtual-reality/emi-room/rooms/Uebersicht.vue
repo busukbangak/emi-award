@@ -5,6 +5,11 @@
       <Entry v-for="project in projects" :project="project" :key="project._id"/>
     </a-entity>
 
+    <!-- VR Beenden Button -->
+    <a-gltf-model class="clickable" src="#button_project" look-at="#zero" scale="1.4 1.4 1.4" :position="calcCirclePosition(3, 1.2*(Math.PI/8), 2.8)" scale-on-mouseenter="to: 1.68 1.68 1.68" scale-on-mouseleave="to: 1.4 1.4 1.4" cursor-listener-exit>
+      <a-text font="/assets/fonts/Asap-Regular-msdf.json" negate="false" position="0 0.01 0.025" :value="$t('pages.emiRoom.exitVRRoomButton')" color="white" align="center" width="1.5"></a-text>
+    </a-gltf-model>
+
     <!-- Buttons zum Auswaehlen des Jahres -->
     <ButtonYear v-for="(year, index) in years" :key="year._id" :year="year" :selectedYear="selectedYear" :position="calcCirclePosition(3, index*(-Math.PI/8), 2.8)"/>
   </a-entity>

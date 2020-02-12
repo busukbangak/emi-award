@@ -440,6 +440,7 @@
             "projectButton": "To Project",
             "backToOverviewButton": "Back to Overview",
             "backToProjectButton": "Back to Project",
+            "exitVRRoomButton": "Exit EMI Room",
             "leftArrow": "Gallery",
             "rightArrow": "Information",
             "descriptionTag": "Description",
