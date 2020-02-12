@@ -24,11 +24,17 @@ export default {
     years: Array,
 
     // Ausgewaeltes Projektjahr
-    selectedYear: Number
+    selectedYear: Number,
+
+    // Datenleitung 
+    bus: Object
   },
   components: {
     Entry,
     ButtonYear
+  },
+  created: function () {
+    this.bus.$emit('setRotation', 'detail');
   },
   methods: {
     calcCirclePosition: function(radius, angle, yPos) {

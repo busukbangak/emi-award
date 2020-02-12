@@ -41,11 +41,12 @@
 
       <a-entity id="rooms">
         <!-- Uebersicht -->
-        <Uebersicht :projects="projects" :years="years" :selectedYear="selectedYear" v-if="showRooms(uebersicht)"/>
+        <Uebersicht :projects="projects" :years="years" :selectedYear="selectedYear" :bus="bus" v-if="showRooms(uebersicht)"/>
 
         <!-- Detail -->
         <Detail :project="selectedProject" :bus="bus" v-if="showRooms(detail)"/>
 
+        <!-- 360 Grad Bilde -->
         <Skybox :bus="bus" v-if="skyboxView"/>
       </a-entity>
 
@@ -178,6 +179,7 @@ export default {
         delete AFRAME.components['scale-on-mouseenter'];
         delete AFRAME.components['scale-on-mouseleave'];
         delete AFRAME.components['cursor-listener-year'];
+        delete AFRAME.components['follow-camera'];
         delete AFRAME.components['cursor-listener-project'];
         delete AFRAME.components['cursor-listener-back'];
         delete AFRAME.components['cursor-listener-preview'];
@@ -253,6 +255,48 @@ export default {
       }
     });
 
+    // Element folgt dem Winkel der Kamera
+    AFRAME.registerComponent('follow-camera', {
+      schema: {
+        cameraOffset: {type: 'number', default: 0.0},
+        currentAngle: {type: 'number', default: 0.0}
+      },
+      init: function () {
+        if (document.getElementById('camera') != null) {
+          this.data.cameraOffset = (document.getElementById('camera').getAttribute('rotation').y);
+          this.data.currentAngle = 0.0;
+          // Falls sich der Raum nicht dreht, setzte Winkel auf Kamera Winkel
+          if (!(_this.rotateRoom())) {this.data.currentAngle = this.data.cameraOffset;} 
+        }
+      },
+      tick: function (time, timeDelta) {
+        if (document.getElementById('camera') != null) {
+          var el = this.el;
+
+          // Bekomme den Y-Winkel der Kamera
+          var cameraRotationY = (document.getElementById('camera').getAttribute('rotation').y);
+          if (_this.rotateRoom()) {
+            cameraRotationY -= this.data.cameraOffset;
+          } 
+
+          // Staerke zur Interpolation
+          const factor = 0.0333;
+
+          // Lineare Interpolation
+          const newAngle = this.data.currentAngle+(cameraRotationY-this.data.currentAngle)*factor;
+          this.data.currentAngle = newAngle;
+          
+          // Forme neue Winkel zum Radianten um
+          const newAngleRad = newAngle*(Math.PI/180);
+
+          // Berechne neue Position und setze diese
+          var newPosition = el.getAttribute('position');
+          newPosition = _this.calcCirclePosition(2, newAngleRad, 0.5);
+          el.setAttribute('position', newPosition);
+        }
+      }
+    });
+
     // Fokus Aktion fuer Jahres-Button
     AFRAME.registerComponent('cursor-listener-year', {
       init: function () {
@@ -299,6 +343,7 @@ export default {
       init: function () {
         var el = this.el;
 
+        // Beim Klick eines Vorschaubildes wird ein Event abgefeuert
         el.addEventListener('click', function (evt) {
           _this.bus.$emit('selectPreview', el.id);
         });
@@ -310,6 +355,7 @@ export default {
       init: function () {
         var el = this.el;
 
+        // Beim Klick des rechten Pfeils wird ein Event mit einer positiven Nummer geschossen, bei links eine negative
         el.addEventListener('click', function (evt) {
           if (el.id === 'gallery-right-control') {
             _this.bus.$emit('gallery-control', 1);
@@ -348,11 +394,24 @@ export default {
 
       return undefined;
     },
-    setRotation: function() {
+    calcCirclePosition: function(radius, angle, yPos) {
+      // Funktion zur Berechnung der Position im Kreis mit Winkel und Radius
+
+      // Basis, damit der erste Button im Sichtbereich des Benutzers ist
+      const basis = (Math.PI);
+
+      // Berechne die x und z Position
+      const xPos = radius*Math.sin(angle+basis);
+      const zPos = radius*Math.cos(angle+basis);
+      
+      // Gebe die Position als String zurück
+      return String(xPos) + ' ' + String(yPos) + ' ' + String(zPos);
+    },
+    setRotation: function(id) {
       // Richte den Raum der Kamera aus
       if (document.getElementById('camera') != null) {
         if (document.getElementById("rooms") != null) {
-          if(this.isSmartphone()) return;
+          if(!(this.rotateRoom())) return;
           document.getElementById("rooms").setAttribute('rotation', '0 ' + String(document.getElementById('camera').getAttribute('rotation').y) + ' 0');
         }
       }
@@ -382,6 +441,9 @@ export default {
     },
     isVR: function() {
       return AFRAME.utils.device.checkHeadsetConnected();
+    },
+    rotateRoom: function () {
+      return !(this.showCursor());
     },
     showCursor: function() {
       return this.isSmartphone() || this.isVR();

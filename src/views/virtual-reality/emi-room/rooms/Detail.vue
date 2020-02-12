@@ -97,13 +97,6 @@ export default {
       }else {
         return this.project.media.gltfObject["scale"];
       }
-    },
-    calcRotation: function (posX, posZ, targetX, targetZ) {
-      const diffX = posX-targetX;
-      const diffZ = posZ-targetZ;
-
-      const angle = (Math.atan(diffZ / diffX))*(180/Math.PI);
-      return String(xPos) + ' 0 0';
     }
   }
 }
