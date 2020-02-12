@@ -35,11 +35,10 @@
         <img v-for="skybox in getSkyboxes()" :key="skybox._id" :id="skybox" :src="skybox"> -->
       </a-assets>
 
-      <!-- Boden 
-      <a-cylinder id="ground" color="#5D707F" height="0.1" radius="4" position="0 0 0" segments-radial="8" v-if="showRooms(true)"></a-cylinder>-->
-      <a-gltf-model src="#ground" scale="1.5 1.5 1.5" position="0.0 -0.25 0.0" v-if="showRooms(true)"></a-gltf-model>
-
       <a-entity id="rooms">
+        <!-- Boden -->
+        <a-gltf-model src="#ground" scale="1.5 1.5 1.5" position="0.0 -0.25 0.0" v-if="showRooms(true)"></a-gltf-model>
+
         <!-- Uebersicht -->
         <Uebersicht :projects="projects" :years="years" :selectedYear="selectedYear" :bus="bus" v-if="showRooms(uebersicht)"/>
 
@@ -184,6 +183,7 @@ export default {
         delete AFRAME.components['cursor-listener-year'];
         delete AFRAME.components['cursor-listener-exit'];
         delete AFRAME.components['follow-camera'];
+        delete AFRAME.components['rotate-camera'];
         delete AFRAME.components['cursor-listener-project'];
         delete AFRAME.components['cursor-listener-back'];
         delete AFRAME.components['cursor-listener-preview'];
@@ -256,6 +256,31 @@ export default {
         this.el.addEventListener('mouseleave', function () {
           el.setAttribute('animation', {property: 'scale', to: data.to, dur: '200'});
         });
+      }
+    });
+
+    // Rotiere den Raum zu einem Winkel in einer Animation
+    AFRAME.registerComponent('rotate-camera', {
+      schema: {
+        toY: {type: 'number', default: 0.0}
+      },
+      init: function () {
+        var el = this.el;
+        var data = this.data;
+
+        if (document.getElementById('camera') != null && document.getElementById('rooms') != null) {
+          el.addEventListener('click', function (evt) {
+            var camera = document.getElementById('camera');
+            var cameraRotation = camera.getAttribute('rotation');
+
+            var rooms = document.getElementById('rooms');
+            var roomsRotation = rooms.getAttribute('rotation');
+
+            roomsRotation.y = (cameraRotation.y-data.toY);
+            rooms.setAttribute('animation', {property: 'rotation', to: roomsRotation, dur: '400'});
+            rooms.addEventListener('animationcomplete', function () { rooms.removeAttribute("animation"); }, {once : true});
+          }); 
+        }
       }
     });
 

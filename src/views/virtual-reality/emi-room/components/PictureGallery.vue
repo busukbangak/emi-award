@@ -18,7 +18,7 @@
     <!-- Vorschaubilder -->
     <a-plane v-for="(image, index) in images" :key="image._id" :id="index" material="opacity: 0.0; transparent: true" width="0.333" height="0.250" :position="calcPreviewPosition(index)" class="clickable" scale-on-mouseenter scale-on-mouseleave cursor-listener-preview>
       <AutoImage :maxWidth="0.333" :maxHeight="0.250" :src="getImage(index)" position="0 0 0.01">
-        <a-box v-if="isSelected(index, selectedImage)" color="black" depth="0.02" height="0.02" width="0.3" position="0 -0.16 0"></a-box>
+        <a-box v-if="isSelected(index, selectedImage)" color="#bdbdbd" depth="0.02" height="0.02" width="0.3" position="0 -0.16 0"></a-box>
         <a-gltf-model v-if="isSkyboxImage(index)" src="#button_360" scale="0.4 0.4 0.4" position="0 0 0.0225">
           <a-text font="/assets/fonts/Asap-Regular-msdf.json" negate="false" position="0.01 0.04 0.01" value="360°" color="white" align="center" width="3.8"></a-text>
         </a-gltf-model>

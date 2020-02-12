@@ -24,12 +24,14 @@
 
     <!-- Hinweise -->
     <a-entity look-at="#zero" :position="calcCirclePosition(4, (Math.PI/6), 1.25)">
-      <a-gltf-model src="#arrow" scale="2.0 2.0 2.0"></a-gltf-model>
-      <a-text :value="$t('pages.emiRoom.leftArrow')" align="center" width="3.0" position="0.0 0.0 0.05"></a-text>
+      <a-gltf-model src="#arrow" scale="2.0 2.0 2.0" :class="[isMouse() ? 'clickable' : '']" scale-on-mouseenter="to: 2.4 2.4 2.4" scale-on-mouseleave="to: 2.0 2.0 2.0" rotate-camera="toY: 75;">
+        <a-text :value="$t('pages.emiRoom.leftArrow')" align="center" width="1.6" position="0.0 0.0 0.05"></a-text>
+      </a-gltf-model>
     </a-entity> 
     <a-entity look-at="#zero" :position="calcCirclePosition(4, -(Math.PI/6), 1.25)">
-      <a-gltf-model src="#arrow" scale="2.0 2.0 2.0" rotation="0 180 0"></a-gltf-model>
-      <a-text :value="$t('pages.emiRoom.rightArrow')" align="center" width="3.0" position="0.0 0.0 0.05"></a-text>
+      <a-gltf-model src="#arrow" scale="2.0 2.0 2.0" rotation="0 180 0" :class="[isMouse() ? 'clickable' : '']" scale-on-mouseenter="to: 2.4 2.4 2.4" scale-on-mouseleave="to: 2.0 2.0 2.0" rotate-camera="toY: -75;">
+        <a-text :value="$t('pages.emiRoom.rightArrow')" align="center" width="1.6" position="0.0 0.0 -0.05" rotation="0 180 0"></a-text>
+      </a-gltf-model>
     </a-entity> 
 
     <!-- Zurueckbutton -->
@@ -96,7 +98,16 @@ export default {
       }else {
         return this.project.media.gltfObject["scale"];
       }
-    }
+    },
+    isMouse:function() {
+      return (!(this.isSmartphone()) && !(this.isVR()));
+    },
+    isSmartphone: function() {
+      return AFRAME.utils.device.isMobile();
+    },
+    isVR: function() {
+      return AFRAME.utils.device.checkHeadsetConnected();
+    },
   }
 }
 </script>
