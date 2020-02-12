@@ -40,7 +40,7 @@
         <a-gltf-model src="#ground" scale="1.5 1.5 1.5" position="0.0 -0.25 0.0" v-if="showRooms(true)"></a-gltf-model>
 
         <!-- Uebersicht -->
-        <Uebersicht :projects="projects" :years="years" :selectedYear="selectedYear" :bus="bus" v-if="showRooms(uebersicht)"/>
+        <Uebersicht :projects="$t(`projects`)" :years="years" :selectedYear="selectedYear" :bus="bus" v-if="showRooms(uebersicht)"/>
 
         <!-- Detail -->
         <Detail :project="selectedProject" :bus="bus" v-if="showRooms(detail)"/>
@@ -132,7 +132,7 @@ export default {
     // Jahr setzen
     _this.selectedYear = _this.years[0];
 
-    console.log(AFRAME.components);
+    console.log(this.projects);
 
     /*window.THREE.Cache.add("assetId", "")
 
@@ -270,14 +270,21 @@ export default {
 
         if (document.getElementById('camera') != null && document.getElementById('rooms') != null) {
           el.addEventListener('click', function (evt) {
+            // Kamera
             var camera = document.getElementById('camera');
             var cameraRotation = camera.getAttribute('rotation');
 
+            // Raum
             var rooms = document.getElementById('rooms');
             var roomsRotation = rooms.getAttribute('rotation');
 
+            // Rotiere zur Kamera
             roomsRotation.y = (cameraRotation.y-data.toY);
+
+            // Starte Animation
             rooms.setAttribute('animation', {property: 'rotation', to: roomsRotation, dur: '400'});
+
+            // Entferne Animation, wenn fertig
             rooms.addEventListener('animationcomplete', function () { rooms.removeAttribute("animation"); }, {once : true});
           }); 
         }
@@ -355,7 +362,7 @@ export default {
         el.addEventListener('click', function (evt) {
           _this.uebersicht = false;
           _this.detail = true;
-          _this.selectedProject = _this.$t(_this.projects[el.id]);
+          _this.selectedProject = _this.$t(`projects[${parseInt(el.id)}]`);
         });
       }
     });
@@ -486,7 +493,7 @@ export default {
     this.setExit();
   },
   computed: {
-    ...mapGetters(["projects", "pages"]),
+    ...mapGetters(["projects", "pages"])
   }
 }
 

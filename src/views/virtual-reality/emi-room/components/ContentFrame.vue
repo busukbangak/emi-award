@@ -8,7 +8,7 @@
       <a-text position="0 0 0.02" :value="$t('pages.emiRoom.descriptionTag')" color="black" align="center" width="2"></a-text>
     </a-gltf-model>
 
-    <a-text :value="$t('projects[0].description')" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="left" baseline="top" width="1.6" wrap-count="60" position="-0.78 0.45 0.05"></a-text>
+    <a-text :value="description" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="left" baseline="top" width="1.6" wrap-count="60" position="-0.78 0.45 0.05"></a-text>
 
     <!-- Kategorien -->
     <a-gltf-model src="#tags" scale="0.7 0.7 0.7"  position="-0.55 0.12 0.02">
