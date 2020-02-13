@@ -16,7 +16,7 @@
       <a-cylinder color="#bdbdbd" height="0.1" radius="0.8" position="0 0.1 0" segments-radial="8"></a-cylinder> 
 
       <!-- Model -->
-      <a-gltf-model :src="getObject()" :position="getObjectPosition()" :scale="getObjectScale()" rotation-animation="speed: 0.02; maxSpeed: 0.05; speedSteps: 0.01;"></a-gltf-model>
+      <a-gltf-model id="object" :src="getObject()" :position="getObjectPosition()" :scale="getObjectScale()" rotation-animation="speed: 0.02; maxSpeed: 0.05; speedSteps: 0.01;"></a-gltf-model>
     </a-entity> 
 
     <!-- Infotafel -->
@@ -59,6 +59,9 @@ export default {
     // Projekt
     project: Object,
 
+    //
+    isEMIObject: true,
+
     // Datenleitung 
     bus: Object
   },
@@ -86,7 +89,19 @@ export default {
     getObject: function() {
       // Gebe Modell zurueck
       if (this.project.media.gltfObject["path"] === "") {
-        return '#emi_pokal';
+        var trophyPath = "#emi_pokal_";
+        const placement = this.project.placement;
+        if (placement.includes("1")) {
+          trophyPath += "1";
+        }else if (placement.includes("2")) {
+          trophyPath += "2";
+        }else if (placement.includes("3")) {
+          trophyPath += "3";
+        }else {
+          trophyPath += "0";
+        }
+
+        return trophyPath;
       }else {
         return this.project.media.gltfObject["path"];
       }

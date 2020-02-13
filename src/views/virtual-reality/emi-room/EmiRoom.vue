@@ -17,7 +17,10 @@
         <a-asset-item id="frame_content" src="/assets/models/frames/frame_content.gltf"></a-asset-item>
 
         <!-- Modelle -->
-        <a-asset-item id="emi_pokal" src="/assets/models/emi_pokal.gltf"></a-asset-item>
+        <a-asset-item id="emi_pokal_0" src="/assets/models/emi_pokal_0.gltf"></a-asset-item>
+        <a-asset-item id="emi_pokal_1" src="/assets/models/emi_pokal_1.gltf"></a-asset-item>
+        <a-asset-item id="emi_pokal_2" src="/assets/models/emi_pokal_2.gltf"></a-asset-item>
+        <a-asset-item id="emi_pokal_3" src="/assets/models/emi_pokal_3.gltf"></a-asset-item>
         <a-asset-item id="tags" src="/assets/models/tags.gltf"></a-asset-item>
         <a-asset-item id="member" src="/assets/models/member.gltf"></a-asset-item>
         <a-asset-item id="arrow" src="/assets/models/arrow.gltf"></a-asset-item>
@@ -259,6 +262,30 @@ export default {
         });
       }
     });
+
+    /*AFRAME.registerComponent('emi-trophy', {
+      init: function(){
+          var el = this.el; 
+          var self = this;     
+          el.addEventListener("model-loaded", e =>{
+            let trophy3D = el.getObject3D('mesh');
+            if (!trophy3D){return;}    
+            console.log('tree3D', trophy3D);
+            trophy3D.traverse(function(node){
+              if (node.isMesh){   
+                console.log(node);
+                if(node.name == "Trunk_A"){
+                  self.treeMat = node.material;
+                }
+                node.material.map = null;
+
+                var color = new THREE.Color( 0xff0000 );
+                self.treeMat.color = color;  
+              }
+            });
+          });
+        }
+    });*/
 
     // Rotiere den Raum zu einem Winkel in einer Animation
     AFRAME.registerComponent('rotate-camera', {
