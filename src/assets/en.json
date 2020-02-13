@@ -434,6 +434,11 @@
             "smartphoneTitle": "Smartphone",
             "computerControl": "<li>Use the <b>mouse</b> to change the field of view and interact with objects</li><li>Use the <b>keys Q</b> and <b>E</b> to adjust rotation speeds</li>",
             "smartphoneControl": "<li><b>Move</b> the device to change the field of view</li><li><b>Focus</b> objects for a short time <b>(1 second)</b> to interact with them</li>",
+            "symbolSection": "SYMBOL",
+            "symbolPlacement": "Placement",
+            "symbolControl": "Rotation Control",
+            "symbolModel": "3-D Object",
+            "symbol360": "360° Picture",
             "enterVRButton": "ENTER EMI-VR ROOM"
         },
         "emiRoom": {
