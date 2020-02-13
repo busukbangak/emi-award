@@ -1,7 +1,7 @@
 <template>
   <a-entity>
     <!-- Projekte -->
-    <a-entity id="gallery" layout="type: circle; radius: 2; plane: xz;" position="0 1.6 0" rotation="0 90 0" rotation-animation="initSpeed: 0.002">
+    <a-entity id="gallery" layout="type: circle; radius: 2; plane: xz;" position="0 1.6 0" rotation="0 90 0" rotation-animation="maxSpeed: 0.01; speedSteps: 0.002;">
       <Entry v-for="project in projects" :project="project" :key="project._id"/>
     </a-entity>
 
@@ -12,6 +12,14 @@
 
     <!-- Buttons zum Auswaehlen des Jahres -->
     <ButtonYear v-for="(year, index) in years" :key="year._id" :year="year" :selectedYear="selectedYear" :position="calcCirclePosition(3, index*(-Math.PI/8), 2.8)"/>
+
+    <!-- Rotation Buttons -->
+    <a-entity look-at="#zero" :position="calcCirclePosition(2, (Math.PI/20), 0.7)">
+      <a-gltf-model class="clickable" src="#button_rotation" scale="0.8 0.8 0.8" scale-on-mouseenter="to: 1.0 1.0 1.0" scale-on-mouseleave="to: 0.8 0.8 0.8" cursor-listener-rotation="direction: -1;"></a-gltf-model>
+    </a-entity>
+    <a-entity look-at="#zero" :position="calcCirclePosition(2, -(Math.PI/20), 0.7)">
+      <a-gltf-model class="clickable" src="#button_rotation" rotation="0 0 180" scale="0.8 0.8 0.8" scale-on-mouseenter="to: 1.0 1.0 1.0" scale-on-mouseleave="to: 0.8 0.8 0.8" cursor-listener-rotation="direction: 1;"></a-gltf-model>
+    </a-entity>
   </a-entity>
 </template>
 

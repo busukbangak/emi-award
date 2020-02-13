@@ -16,7 +16,7 @@
       <a-cylinder color="#bdbdbd" height="0.1" radius="0.8" position="0 0.1 0" segments-radial="8"></a-cylinder> 
 
       <!-- Model -->
-      <a-gltf-model :src="getObject()" :position="getObjectPosition()" :scale="getObjectScale()" rotation-animation="initSpeed: 0.02"></a-gltf-model>
+      <a-gltf-model :src="getObject()" :position="getObjectPosition()" :scale="getObjectScale()" rotation-animation="speed: 0.02; maxSpeed: 0.05; speedSteps: 0.01;"></a-gltf-model>
     </a-entity> 
 
     <!-- Infotafel -->
@@ -38,6 +38,14 @@
     <a-gltf-model class="clickable" src="#button_project" look-at="#zero" scale="2.6 2.6 2.6" position="0 3.75 -6.0" scale-on-mouseenter="to: 3.2 3.2 3.2" scale-on-mouseleave="to: 2.6 2.6 2.6" cursor-listener-back>
       <a-text font="/assets/fonts/Asap-Regular-msdf.json" negate="false" position="0 0.01 0.025" :value="$t('pages.emiRoom.backToOverviewButton')" color="white" align="center" width="1.5"></a-text>
     </a-gltf-model>
+
+    <!-- Rotation Buttons -->
+    <a-entity :position="calcCirclePosition(1.4, (Math.PI/12), 0.3)" rotation="-20 -20 0">
+      <a-gltf-model class="clickable" src="#button_rotation" scale="0.8 0.8 0.8" scale-on-mouseenter="to: 1.0 1.0 1.0" scale-on-mouseleave="to: 0.8 0.8 0.8" cursor-listener-rotation="direction: 1;"></a-gltf-model>
+    </a-entity>
+    <a-entity :position="calcCirclePosition(1.4, -(Math.PI/12), 0.3)" rotation="-20 20 0">
+      <a-gltf-model class="clickable" src="#button_rotation" scale="0.8 0.8 0.8" scale-on-mouseenter="to: 1.0 1.0 1.0" rotation="0 0 180" scale-on-mouseleave="to: 0.8 0.8 0.8" cursor-listener-rotation="direction: -1;"></a-gltf-model>
+    </a-entity>
   </a-entity>    
 </template>
 

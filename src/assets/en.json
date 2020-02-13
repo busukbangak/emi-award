@@ -432,7 +432,7 @@
             "controlSection": "CONTROL",
             "computerTitle": "Computer",
             "smartphoneTitle": "Smartphone",
-            "computerControl": "<li>Use the <b>mouse</b> to change the field of view and interact with objects</li><li>Use the <b>keys Q</b> and <b>E</b> to adjust rotation speeds</li>",
+            "computerControl": "<li>Use the <b>mouse</b> to change the field of view and interact with objects</li><li>Use the <b>keys W, A, S</b> and <b>D</b> for movement in space</li>",
             "smartphoneControl": "<li><b>Move</b> the device to change the field of view</li><li><b>Focus</b> objects for a short time <b>(1 second)</b> to interact with them</li>",
             "symbolSection": "SYMBOL",
             "symbolPlacement": "Placement",

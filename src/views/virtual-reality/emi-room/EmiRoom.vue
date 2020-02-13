@@ -27,6 +27,7 @@
         <a-asset-item id="button_project" src="/assets/models/buttons/button_project.gltf"></a-asset-item>
         <a-asset-item id="button_year" src="/assets/models/buttons/button_year.gltf"></a-asset-item>
         <a-asset-item id="button_360" src="/assets/models/buttons/button_360.gltf"></a-asset-item>
+        <a-asset-item id="button_rotation" src="/assets/models/buttons/button_rotation.gltf"></a-asset-item>
 
         <!-- Bilder -->
         <img id="default_skybox" src="/assets/emiRoom/skybox.jpg">
@@ -107,11 +108,8 @@ export default {
       // Skybox
       skyboxImage: "#default_skybox",
 
-      // Animationsgeschwindigkeit
-      rotationSpeed: 0.0,
-
-      // Schritte zur Steuerung der Animationsgeschwindigkeit
-      speedSteps: 0.0,
+      // Rotationsgeschwindigkeit (-1 = setze niedriger, 0 = neutral, 1 = setze hoeher)
+      rotationDirection: 0,
 
       // Szene wird dargestellt
       isRendering: true,
@@ -176,11 +174,13 @@ export default {
         THREE.Cache.clear();
         this.el.renderer.forceContextLoss();
 
+        // Raeume auf
         delete AFRAME.components['loaded-scene'];
         delete AFRAME.components['rotation-animation'];
         delete AFRAME.components['scale-on-mouseenter'];
         delete AFRAME.components['scale-on-mouseleave'];
         delete AFRAME.components['cursor-listener-year'];
+        delete AFRAME.components['cursor-listener-rotation'];
         delete AFRAME.components['cursor-listener-exit'];
         delete AFRAME.components['follow-camera'];
         delete AFRAME.components['rotate-camera'];
@@ -193,40 +193,41 @@ export default {
       },
     });
 
-    // Tastatursteuerung
-    window.addEventListener("keydown", function(e){
-      if(e.keyCode === 81) {
-        // Taste Q
-        _this.rotationSpeed += _this.speedSteps;
-      }else if (e.keyCode === 69) {
-        // Taste E
-         _this.rotationSpeed -= _this.speedSteps;
-      }
-    });
-
     // Rotieranimation
     AFRAME.registerComponent('rotation-animation', {
       schema: {
-        initSpeed: {type: 'number', default: 0.002}
-      },
-      init: function () {
-        _this.rotationSpeed = this.data.initSpeed;
-        _this.speedSteps = this.data.initSpeed/2;
+        speed: {type: 'number', default: 0.0},
+        maxSpeed: {type: 'number', default: 1.0},
+        speedSteps: {type: 'number', default: 0.2}
       },
       tick: function (time, timeDelta) {
         var el = this.el;
+        var data = this.data;
+
         var rotationTmp = this.rotationTmp = this.rotationTmp || {x: 0, y: 0, z: 0};
 
+        // Veraendere die Rotationsgeschwindigkeit bei einer Flag
+        if (_this.rotationDirection > 0) {
+          data.speed -= data.speedSteps;
+
+          // Setzte neutral
+          _this.rotationDirection = 0;
+        }else if (_this.rotationDirection < 0) {
+          data.speed += data.speedSteps;
+
+          // Setzte neutral
+          _this.rotationDirection = 0;
+        }
+
         // Setzte Geschwindigkeit auf maximale gesetzte Geschwindigkeit, falls diese ueberschritten wird
-        const maxSpeed = (this.data.initSpeed)*2;
-        if (_this.rotationSpeed > maxSpeed) {
-          _this.rotationSpeed = maxSpeed;
-        }else if (_this.rotationSpeed < -(maxSpeed)) {
-          _this.rotationSpeed = -(maxSpeed);
+        if (data.speed > data.maxSpeed) {
+          data.speed = data.maxSpeed;
+        }else if (data.speed < -(data.maxSpeed)) {
+          data.speed = -(data.maxSpeed);
         }
         
         var rotation = el.getAttribute('rotation');
-        rotationTmp.y = rotation.y + _this.rotationSpeed*timeDelta;
+        rotationTmp.y = rotation.y + data.speed*timeDelta;
         el.setAttribute('rotation', rotationTmp);
       }
     });
@@ -330,6 +331,20 @@ export default {
           newPosition = _this.calcCirclePosition(2, newAngleRad, 0.5);
           el.setAttribute('position', newPosition);
         }
+      }
+    });
+
+    // Fokus Aktion fuer Rotationsgeschwindigkeit-Button
+    AFRAME.registerComponent('cursor-listener-rotation', {
+      schema: {
+        direction: {type: 'number', default: 0.0}
+      },
+      init: function () {
+        var el = this.el;
+        var data = this.data;
+        el.addEventListener('click', function (evt) {
+          _this.rotationDirection = data.direction;
+        });
       }
     });
 
