@@ -65,7 +65,7 @@
 
       <!-- Kamera -->
       <a-camera id="camera" look-controls fov="60" position="0 1.6 0" reverse-mouse-drag="true">
-        <a-cursor v-if="showCursor()" fuse="true" fuse-timeout="1000" raycaster="objects: .clickable" geometry="primitive: ring; radiusInner:0.015; radiusOuter:0.025" material="color: #fafafa; shader: flat; opacity: 0.5" scale="1 1 1" animation="startEvents: fusing; property: scale; from: 1 1 1; to: 0.5 0.5 0.5; dur: 900" animation__out="startEvents: mouseleave; property: scale; to: 1 1 1; dur: 200">
+        <a-cursor v-if="showCursor()" fuse="true" fuse-timeout="1000" raycaster="objects: .clickable" geometry="primitive: ring; radiusInner:0.015; radiusOuter:0.025" material="color: #fafafa; shader: flat; opacity: 0.5" scale="1 1 1" animation="startEvents: fusing; property: scale; from: 1 1 1; to: 0.5 0.5 0.5; dur: 900" animation__out="startEvents: mouseleave; property: scale; to: 1 1 1; dur: 200" cursor-focus>
         </a-cursor>
       </a-camera>
     </a-scene>
@@ -180,6 +180,7 @@ export default {
         // Raeume auf
         delete AFRAME.components['loaded-scene'];
         delete AFRAME.components['rotation-animation'];
+        delete AFRAME.components['cursor-focus'];
         delete AFRAME.components['scale-on-mouseenter'];
         delete AFRAME.components['scale-on-mouseleave'];
         delete AFRAME.components['cursor-listener-year'];
@@ -235,6 +236,21 @@ export default {
       }
     });
 
+    // Fokus Farbwechsel
+    AFRAME.registerComponent('cursor-focus', {
+      init: function () {
+        var el = this.el;
+
+        this.el.addEventListener('fusing', function () {
+          el.setAttribute('material', 'color: blue;');
+        });
+
+        this.el.addEventListener('mouseleave', function () {
+          el.setAttribute('material', 'color: #fafafa;');
+        });
+      }
+    });
+
     // Button Fokus Animation
     AFRAME.registerComponent('scale-on-mouseenter', {
       schema: {
@@ -243,6 +259,7 @@ export default {
       init: function () {
         var data = this.data;
         var el = this.el;
+
         this.el.addEventListener('mouseenter', function () {
           el.setAttribute('animation', {property: 'scale', to: data.to, dur: '200'});
         });
