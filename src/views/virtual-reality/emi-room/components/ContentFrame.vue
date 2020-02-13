@@ -48,7 +48,7 @@ export default {
     description: String,
 
     // Jahr
-    year: String,
+    year: Number,
 
     // Mitglieder
     members: Array,

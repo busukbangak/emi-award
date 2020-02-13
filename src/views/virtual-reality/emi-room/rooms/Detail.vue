@@ -89,18 +89,8 @@ export default {
     getObject: function() {
       // Gebe Modell zurueck
       if (this.project.media.gltfObject["path"] === "") {
-        var trophyPath = "#emi_pokal_";
-        const placement = this.project.placement;
-        if (placement.includes("1")) {
-          trophyPath += "1";
-        }else if (placement.includes("2")) {
-          trophyPath += "2";
-        }else if (placement.includes("3")) {
-          trophyPath += "3";
-        }else {
-          trophyPath += "0";
-        }
-
+        // Bekomme den Pokal in der richtigen Farbe
+        var trophyPath = "#emi_pokal_" + String(this.project.placement);
         return trophyPath;
       }else {
         return this.project.media.gltfObject["path"];

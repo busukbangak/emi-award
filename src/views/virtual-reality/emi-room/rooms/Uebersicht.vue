@@ -2,7 +2,7 @@
   <a-entity>
     <!-- Projekte -->
     <a-entity id="gallery" layout="type: circle; radius: 2; plane: xz;" position="0 1.6 0" rotation="0 90 0" rotation-animation="maxSpeed: 0.01; speedSteps: 0.002;">
-      <Entry v-for="project in projects" :project="project" :key="project._id"/>
+      <Entry v-for="project in projects" :project="$t(`projects[${project.id}]`)" :key="project.id"/>
     </a-entity>
 
     <!-- VR Beenden Button -->

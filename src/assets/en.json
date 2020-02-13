@@ -17,7 +17,7 @@
                 "Online",
                 "T-Shirt"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "The topic of the EMI",
             "placement": 1,
             "likes": 45,
@@ -57,7 +57,7 @@
                 "Online",
                 "Game"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "The topic of the EMI",
             "placement": 2,
             "likes": 0,
@@ -96,7 +96,7 @@
                 "AR",
                 "Game"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "The topic of the EMI",
             "placement": 3,
             "likes": 14,
@@ -136,7 +136,7 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "The topic of the EMI",
             "placement": 0,
             "votes": 14,
@@ -173,7 +173,7 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "The topic of the EMI",
             "placement": 0,
             "votes": 14,
@@ -210,7 +210,7 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "The topic of the EMI",
             "placement": 0,
             "votes": 14,
@@ -247,7 +247,7 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "The topic of the EMI",
             "placement": 0,
             "votes ": 14,
@@ -284,7 +284,7 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "The topic of the EMI",
             "placement": 0,
             "votes": 14,
@@ -321,7 +321,7 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "The topic of the EMI",
             "placement": 0,
             "votes": 14,
@@ -335,6 +335,39 @@
                     "position": "",
                     "scale": ""
                 }
+            }
+        },
+        {
+            "id": 9,
+            "title": "8. ABC",
+            "subtitle": "ABC",
+            "description": "ABC",
+            "topic": "ABC",
+            "approach": "ABC",
+            "conclusion": "ABC",
+            "participants": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E"
+            ],
+            "categories": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "year": 2018,
+            "emiTopic": "Das Thema der EMI",
+            "placement": 0,
+            "votes": 14,
+            "media": {
+                "images": [
+                    "./assets/demo.png"
+                ],
+                "skyboxes": [],
+                "gltfObject": { "path": "", "position": "", "scale": "" }
             }
         }
     ],

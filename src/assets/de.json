@@ -17,9 +17,9 @@
                 "BBBBBB",
                 "CCCCCCCCCCCCC"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "Das Thema der EMI",
-            "placement": "Platz 1",
+            "placement": 1,
             "likes": 45,
             "media": {
                 "images": [
@@ -53,9 +53,9 @@
                 "Online",
                 "Game"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "Das Thema der EMI",
-            "placement": "Platz 2",
+            "placement": 2,
             "likes": 0,
             "media": {
                 "images": [
@@ -87,9 +87,9 @@
                 "AR",
                 "Game"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "Das Thema der EMI",
-            "placement": "Platz 3",
+            "placement": 3,
             "likes": 14,
             "media": {
                 "images": [
@@ -123,9 +123,9 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "Das Thema der EMI",
-            "placement": "",
+            "placement": 0,
             "votes": 14,
             "media": {
                 "images": [
@@ -156,9 +156,9 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "Das Thema der EMI",
-            "placement": "",
+            "placement": 0,
             "votes": 14,
             "media": {
                 "images": [
@@ -189,9 +189,9 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "Das Thema der EMI",
-            "placement": "",
+            "placement": 0,
             "votes": 14,
             "media": {
                 "images": [
@@ -222,9 +222,9 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "Das Thema der EMI",
-            "placement": "",
+            "placement": 0,
             "votes": 14,
             "media": {
                 "images": [
@@ -255,9 +255,9 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "Das Thema der EMI",
-            "placement": "",
+            "placement": 0,
             "votes": 14,
             "media": {
                 "images": [
@@ -288,9 +288,42 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "Das Thema der EMI",
-            "placement": "",
+            "placement": 0,
+            "votes": 14,
+            "media": {
+                "images": [
+                    "./assets/demo.png"
+                ],
+                "skyboxes": [],
+                "gltfObject": { "path": "", "position": "", "scale": "" }
+            }
+        },
+        {
+            "id": 9,
+            "title": "8. ABC",
+            "subtitle": "ABC",
+            "description": "ABC",
+            "topic": "ABC",
+            "approach": "ABC",
+            "conclusion": "ABC",
+            "participants": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E"
+            ],
+            "categories": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "year": 2018,
+            "emiTopic": "Das Thema der EMI",
+            "placement": 0,
             "votes": 14,
             "media": {
                 "images": [

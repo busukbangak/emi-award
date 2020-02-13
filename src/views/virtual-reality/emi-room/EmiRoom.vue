@@ -44,7 +44,7 @@
         <a-gltf-model src="#ground" scale="1.5 1.5 1.5" position="0.0 -0.25 0.0" v-if="showRooms(true)"></a-gltf-model>
 
         <!-- Uebersicht -->
-        <Uebersicht :projects="$t(`projects`)" :years="years" :selectedYear="selectedYear" :bus="bus" v-if="showRooms(uebersicht)"/>
+        <Uebersicht :projects="filteredProjects" :years="years" :selectedYear="selectedYear" :bus="bus" v-if="showRooms(uebersicht)"/>
 
         <!-- Detail -->
         <Detail :project="selectedProject" :bus="bus" v-if="showRooms(detail)"/>
@@ -65,7 +65,7 @@
 
       <!-- Kamera -->
       <a-camera id="camera" look-controls fov="60" position="0 1.6 0" reverse-mouse-drag="true">
-        <a-cursor v-if="showCursor()" fuse="true" fuse-timeout="1000" raycaster="objects: .clickable" geometry="primitive: ring; radiusInner:0.015; radiusOuter:0.025" material="color: #fafafa; shader: flat; opacity: 0.5" scale="1 1 1" animation="startEvents: fusing; property: scale; from: 1 1 1; to: 0.5 0.5 0.5; dur: 900" animation__out="startEvents: mouseleave; property: scale; to: 1 1 1; dur: 200" cursor-focus>
+        <a-cursor v-if="showCursor()" fuse="true" fuse-timeout="1000" raycaster="objects: .clickable" geometry="primitive: ring; radiusInner:0.015; radiusOuter:0.025" material="color: #fafafa; shader: flat; opacity: 0.5" scale="1 1 1" cursor-focus>
         </a-cursor>
       </a-camera>
     </a-scene>
@@ -103,7 +103,7 @@ export default {
       selectedProject: {},
 
       // Verschiedene Projektjahre 
-      years: [2020, 2019, 2018, 2017, 2016],
+      years: [],
 
       // Ausgewaeltes Projektjahr
       selectedYear: Number,
@@ -130,10 +130,14 @@ export default {
     // Referenz speichern
     const _this = this; 
 
-    // Jahr setzen
-    _this.selectedYear = _this.years[0];
+    // Sortiere alle Projektjahre
+    for (let index = 0; index < _this.projects.length; index++) {
+      const projectYear = _this.projects[index].year;
+      if (!_this.years.includes(projectYear)) _this.years.push(projectYear);
+    }
 
-    console.log(this.projects);
+    // Jahr setzen
+    if (_this.years.length > 0) _this.selectedYear = _this.years[0];
 
     /*window.THREE.Cache.add("assetId", "")
 
@@ -243,10 +247,12 @@ export default {
 
         this.el.addEventListener('fusing', function () {
           el.setAttribute('material', 'color: blue;');
+          el.setAttribute('animation', {property: 'scale', from: '1 1 1', to: '0.5 0.5 0.5', dur: '900'});
         });
 
         this.el.addEventListener('mouseleave', function () {
           el.setAttribute('material', 'color: #fafafa;');
+           el.setAttribute('animation', {property: 'scale', to: '1 1 1', dur: '200'});
         });
       }
     });
@@ -552,7 +558,16 @@ export default {
     this.setExit();
   },
   computed: {
-    ...mapGetters(["projects", "pages"])
+    ...mapGetters(["projects", "pages"]),
+    // Nach Jahr filtern
+    filteredProjects: function() {
+      // Referenz speichern
+      const _this = this; 
+
+      return this.projects.filter(function(i) {
+        return i.year == _this.selectedYear;
+      });
+    }
   }
 }
 
