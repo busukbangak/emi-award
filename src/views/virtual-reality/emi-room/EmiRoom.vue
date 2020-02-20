@@ -25,6 +25,8 @@
         <a-asset-item id="member" src="/assets/models/member.gltf"></a-asset-item>
         <a-asset-item id="arrow" src="/assets/models/arrow.gltf"></a-asset-item>
         <a-asset-item id="ground" src="/assets/models/ground.gltf"></a-asset-item>
+        <a-asset-item id="title_banner" src="/assets/models/title_banner.gltf"></a-asset-item>
+        <a-asset-item id="heart" src="/assets/models/heart.gltf"></a-asset-item>
 
         <!-- Buttons -->
         <a-asset-item id="button_project" src="/assets/models/buttons/button_project.gltf"></a-asset-item>
@@ -65,7 +67,7 @@
 
       <!-- Kamera -->
       <a-camera id="camera" look-controls fov="60" position="0 1.6 0" reverse-mouse-drag="true">
-        <a-cursor v-if="showCursor()" fuse="true" fuse-timeout="1000" raycaster="objects: .clickable" geometry="primitive: ring; radiusInner:0.015; radiusOuter:0.025" material="color: #fafafa; shader: flat; opacity: 0.5" scale="1 1 1" cursor-focus>
+        <a-cursor v-if="!showCursor()" fuse="true" fuse-timeout="1000" raycaster="objects: .clickable" geometry="primitive: ring; radiusInner:0.015; radiusOuter:0.025" material="color: #fafafa; shader: flat; opacity: 0.5" scale="1 1 1" cursor-focus>
         </a-cursor>
       </a-camera>
     </a-scene>
@@ -77,6 +79,7 @@
 require('aframe');
 require('aframe-layout-component');
 require('aframe-look-at-component');
+require('aframe-particle-system-component');
 
 import Vue from 'vue';
 import Uebersicht from "./rooms/Uebersicht"
@@ -166,10 +169,7 @@ export default {
     // Event zum Rotieren des Raumes
     _this.bus.$on('setRotation', (id) => _this.setRotation(id));
 
-    /*setTimeout(() => {
-      _this.deleteRoom = true;
-      _this.$router.push({ path: '/home' })
-    }, 5000);*/
+    // Falls Szene geladen entferne Loading-Fenster
     AFRAME.registerComponent('loaded-scene', {
       init: function () {
         setTimeout(() => {_this.loadingscene = false;}, 500);
@@ -178,10 +178,11 @@ export default {
     
     AFRAME.registerComponent('deallocate', {
       remove: function () {
+        // Raeume auf
         THREE.Cache.clear();
         this.el.renderer.forceContextLoss();
 
-        // Raeume auf
+        // Entferne alle Komponenten
         delete AFRAME.components['loaded-scene'];
         delete AFRAME.components['rotation-animation'];
         delete AFRAME.components['cursor-focus'];
@@ -197,6 +198,7 @@ export default {
         delete AFRAME.components['cursor-listener-preview'];
         delete AFRAME.components['cursor-listener-gallery-buttons'];
         delete AFRAME.components['cursor-listener-skybox'];
+        delete AFRAME.components['pulsation-animation'];
         delete AFRAME.components['deallocate'];
       },
     });
@@ -204,11 +206,15 @@ export default {
     // Rotieranimation
     AFRAME.registerComponent('rotation-animation', {
       schema: {
+        // Geschwindigkeit
         speed: {type: 'number', default: 0.0},
+        // Maximale Geschwindigkeit
         maxSpeed: {type: 'number', default: 1.0},
+        // Stufen zum Veraendern der Geschwindigkeit
         speedSteps: {type: 'number', default: 0.2}
       },
       tick: function (time, timeDelta) {
+        // Referenzen speichern
         var el = this.el;
         var data = this.data;
 
@@ -243,13 +249,16 @@ export default {
     // Fokus Farbwechsel
     AFRAME.registerComponent('cursor-focus', {
       init: function () {
+        // Referenzen speichern
         var el = this.el;
-
+        
+        // Skaliere Cursor und Veraendere Farbe beim Fokusieren
         this.el.addEventListener('fusing', function () {
-          el.setAttribute('material', 'color: blue;');
+          el.setAttribute('material', 'color: #ED8936;');
           el.setAttribute('animation', {property: 'scale', from: '1 1 1', to: '0.5 0.5 0.5', dur: '900'});
         });
 
+        // Skaliere Cursor und Veraendere Farbe beim De-Fokusieren
         this.el.addEventListener('mouseleave', function () {
           el.setAttribute('material', 'color: #fafafa;');
            el.setAttribute('animation', {property: 'scale', to: '1 1 1', dur: '200'});
@@ -260,12 +269,15 @@ export default {
     // Button Fokus Animation
     AFRAME.registerComponent('scale-on-mouseenter', {
       schema: {
+        // Zielvektor
         to: {default: '1.2 1.2 1.2', type: 'vec3'}
       },
       init: function () {
+        // Referenzen speichern
         var data = this.data;
         var el = this.el;
 
+        // Skaliere Objekt beim Fokusieren
         this.el.addEventListener('mouseenter', function () {
           el.setAttribute('animation', {property: 'scale', to: data.to, dur: '200'});
         });
@@ -275,11 +287,15 @@ export default {
     // Button De-Fokus Animation
     AFRAME.registerComponent('scale-on-mouseleave', {
       schema: {
+        // Zielvektor
         to: {default: '1.0 1.0 1.0', type: 'vec3'}
       },
       init: function () {
+        // Referenzen speichern
         var data = this.data;
         var el = this.el;
+
+        // Skaliere Objekt beim De-Fokusieren
         this.el.addEventListener('mouseleave', function () {
           el.setAttribute('animation', {property: 'scale', to: data.to, dur: '200'});
         });
@@ -313,9 +329,11 @@ export default {
     // Rotiere den Raum zu einem Winkel in einer Animation
     AFRAME.registerComponent('rotate-camera', {
       schema: {
+        // Zielwinkel
         toY: {type: 'number', default: 0.0}
       },
       init: function () {
+        // Referenzen speichern
         var el = this.el;
         var data = this.data;
 
@@ -345,8 +363,16 @@ export default {
     // Element folgt dem Winkel der Kamera
     AFRAME.registerComponent('follow-camera', {
       schema: {
+        // Unterschied zur Raum-Rotation
         cameraOffset: {type: 'number', default: 0.0},
-        currentAngle: {type: 'number', default: 0.0}
+        // Letzte Kamera Y Rotation 
+        lastCameraY: {type: 'number', default: 0.0},
+        // Derzeitige Y Rotation zum Objekt
+        currentAngle: {type: 'number', default: 0.0},
+        // Radius zum Objekt
+        objectRadius: {type: 'number', default: 0.0},
+        // Bereich wo nicht rotiert wird
+        angleOffset: {type: 'number', default: 0.0}
       },
       init: function () {
         if (document.getElementById('camera') != null) {
@@ -358,27 +384,37 @@ export default {
       },
       tick: function (time, timeDelta) {
         if (document.getElementById('camera') != null) {
+          // Referenzen speichern
           var el = this.el;
+          var data = this.data;
 
           // Bekomme den Y-Winkel der Kamera
           var cameraRotationY = (document.getElementById('camera').getAttribute('rotation').y);
           if (_this.rotateRoom()) {
-            cameraRotationY -= this.data.cameraOffset;
+            cameraRotationY -= data.cameraOffset;
           } 
 
-          // Staerke zur Interpolation
+          // Ueberpruefe Bereich indem nicht rotiert werden soll
+          if ((cameraRotationY < data.currentAngle+data.angleOffset) && (cameraRotationY > data.currentAngle-data.angleOffset)) {
+            // Falls im Bereich rotiere zum letzten Punkt ausserhalb
+            cameraRotationY = data.lastCameraY;
+          }else {
+            data.lastCameraY = cameraRotationY;
+          }
+
+          // Staerke der Interpolation
           const factor = 0.0333;
 
           // Lineare Interpolation
-          const newAngle = this.data.currentAngle+(cameraRotationY-this.data.currentAngle)*factor;
-          this.data.currentAngle = newAngle;
+          const newAngle = data.currentAngle+(cameraRotationY-data.currentAngle)*factor;
+          data.currentAngle = newAngle;
           
           // Forme neue Winkel zum Radianten um
           const newAngleRad = newAngle*(Math.PI/180);
 
           // Berechne neue Position und setze diese
-          var newPosition = el.getAttribute('position');
-          newPosition = _this.calcCirclePosition(2, newAngleRad, 0.5);
+          var oldPosition = el.getAttribute('position');
+          var newPosition = _this.calcCirclePosition(data.objectRadius, newAngleRad, oldPosition.y);
           el.setAttribute('position', newPosition);
         }
       }
@@ -387,11 +423,14 @@ export default {
     // Fokus Aktion fuer Rotationsgeschwindigkeit-Button
     AFRAME.registerComponent('cursor-listener-rotation', {
       schema: {
+        // Flag zur Richtung
         direction: {type: 'number', default: 0.0}
       },
       init: function () {
+        // Referenzen speichern
         var el = this.el;
         var data = this.data;
+        
         el.addEventListener('click', function (evt) {
           _this.rotationDirection = data.direction;
         });
@@ -401,7 +440,9 @@ export default {
     // Fokus Aktion fuer Exit-Button
     AFRAME.registerComponent('cursor-listener-exit', {
       init: function () {
+        // Referenzen speichern
         var el = this.el;
+
         el.addEventListener('click', function (evt) {
           _this.setExit();
           setTimeout(() => {_this.$router.push('vr')}, 500);
@@ -412,7 +453,9 @@ export default {
     // Fokus Aktion fuer Jahres-Button
     AFRAME.registerComponent('cursor-listener-year', {
       init: function () {
+        // Referenzen speichern
         var el = this.el;
+
         el.addEventListener('click', function (evt) {
           _this.selectedYear = parseInt(el.id);
         });
@@ -422,6 +465,7 @@ export default {
     // Fokus Aktion fuer Projekt-Button
     AFRAME.registerComponent('cursor-listener-project', {
       init: function () {
+        // Referenzen speichern
         var el = this.el;
 
         el.addEventListener('click', function (evt) {
@@ -435,6 +479,7 @@ export default {
     // Fokus Aktion fuer Zurueckbutton
     AFRAME.registerComponent('cursor-listener-back', {
       init: function () {
+        // Referenzen speichern
         var el = this.el;
 
         el.addEventListener('click', function (evt) {
@@ -453,6 +498,7 @@ export default {
     // Aktion fuer Vorschaubilder
     AFRAME.registerComponent('cursor-listener-preview', {
       init: function () {
+        // Referenzen speichern
         var el = this.el;
 
         // Beim Klick eines Vorschaubildes wird ein Event abgefeuert
@@ -465,6 +511,7 @@ export default {
     // Aktion fuer rechten Galerie-Pfeil
     AFRAME.registerComponent('cursor-listener-gallery-buttons', {
       init: function () {
+        // Referenzen speichern
         var el = this.el;
 
         // Beim Klick des rechten Pfeils wird ein Event mit einer positiven Nummer geschossen, bei links eine negative
@@ -485,12 +532,26 @@ export default {
     // Aktion fuer Exit-Skybox-Button
     AFRAME.registerComponent('cursor-listener-skybox', {
       init: function () {
+        // Referenzen speichern
         var el = this.el;
 
         el.addEventListener('click', function (evt) {
           _this.skyboxView = false;
           _this.skyboxImage = "#default_skybox";
         });
+      }
+    });
+
+    // Pulsier-Animation
+    AFRAME.registerComponent('pulsation-animation', {
+      schema: {
+        to: {default: '1.0 1.0 1.0', type: 'vec3'}
+      },
+      init: function () {
+        // Referenzen speichern
+        var el = this.el;
+        // Setzte Animation mit dem Attribut dir auf alternate fuer einen YOYO-Effekt
+        el.setAttribute('animation', {property: 'scale', dir: 'alternate', loop: 'true', to: this.data.to, dur: '500'});
       }
     });
   },

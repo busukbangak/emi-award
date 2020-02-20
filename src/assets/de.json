@@ -29,7 +29,7 @@
                     "/assets/projects/virtualwear/VerticalImage.jpg"
                 ],
                 "skyboxes": [
-                    "./assets//projects/virtualwear/AUDIMAX_360.JPG"
+                    "./assets/projects/virtualwear/EMI_2020.JPG"
                 ],
                 "gltfObject": { "path": "", "position": "", "scale": "" }
             }
@@ -443,12 +443,13 @@
             "backToOverviewButton": "Zurück zur Übersicht",
             "backToProjectButton": "Zurück zum Projekt",
             "exitVRRoomButton": "EMI Room verlassen",
-            "leftArrow": "Galerie",
-            "rightArrow": "Informationen",
-            "descriptionTag": "Beschreibung",
-            "categoriesTag": "Kategorien",
-            "topicTag": "Thema",
-            "yearTag": "Jahr"
+            "leftArrow": "GALERIE",
+            "rightArrow": "INFORMATIONEN",
+            "descriptionTag": "BESCHREIBUNG",
+            "categoriesTag": "KATEGORIEN",
+            "topicTag": "THEMA",
+            "yearTag": "JAHR",
+            "createdBy": "ERSTELLT VON"
         }
     }
 }

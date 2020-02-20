@@ -14,12 +14,15 @@
     <ButtonYear v-for="(year, index) in years" :key="year._id" :year="year" :selectedYear="selectedYear" :position="calcCirclePosition(3, index*(-Math.PI/8), 2.8)"/>
 
     <!-- Rotation Buttons -->
-    <a-entity look-at="#zero" :position="calcCirclePosition(2, (Math.PI/20), 0.7)">
-      <a-gltf-model class="clickable" src="#button_rotation" scale="0.8 0.8 0.8" scale-on-mouseenter="to: 1.0 1.0 1.0" scale-on-mouseleave="to: 0.8 0.8 0.8" cursor-listener-rotation="direction: -1;"></a-gltf-model>
-    </a-entity>
-    <a-entity look-at="#zero" :position="calcCirclePosition(2, -(Math.PI/20), 0.7)">
-      <a-gltf-model class="clickable" src="#button_rotation" rotation="0 0 180" scale="0.8 0.8 0.8" scale-on-mouseenter="to: 1.0 1.0 1.0" scale-on-mouseleave="to: 0.8 0.8 0.8" cursor-listener-rotation="direction: 1;"></a-gltf-model>
-    </a-entity>
+    <a-entity position="0 0.8 -2" look-at="#zero" follow-camera="objectRadius: 2; angleOffset: 18;">
+      <a-entity position="-0.3 0 0" rotation="0 15 4">
+        <a-gltf-model class="clickable" src="#button_rotation" scale="0.8 0.8 0.8" scale-on-mouseenter="to: 1.0 1.0 1.0" scale-on-mouseleave="to: 0.8 0.8 0.8" cursor-listener-rotation="direction: -1;"></a-gltf-model>
+      </a-entity>
+      <a-entity position="0.3 0 0" rotation="0 -15 -4">
+        <a-gltf-model class="clickable" src="#button_rotation" rotation="0 0 180" scale="0.8 0.8 0.8" scale-on-mouseenter="to: 1.0 1.0 1.0" scale-on-mouseleave="to: 0.8 0.8 0.8" cursor-listener-rotation="direction: 1;"></a-gltf-model>
+      </a-entity>
+    </a-entity> 
+
   </a-entity>
 </template>
 

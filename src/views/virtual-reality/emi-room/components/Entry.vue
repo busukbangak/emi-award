@@ -17,7 +17,7 @@
     </a-text>
     
     <!-- Hinweis auf 3-D Modell -->
-    <a-cylinder v-if="hasObject()" color="#000000" height="0.05" radius="0.08" position="0.3 0.44 -0.025" rotation="90 0 0" segments-radial="6">
+    <a-cylinder v-if="hasObject()" color="#1A202C" height="0.05" radius="0.08" position="0.3 0.44 -0.025" rotation="90 0 0" segments-radial="6">
       <a-text value="3D" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="center" width="1.8" rotation="-90 0 0" position="0.0 0.03 -0.01"></a-text>
     </a-cylinder>
 
