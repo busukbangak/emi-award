@@ -384,7 +384,7 @@
                         "stepIndex": 1,
                         "stepImage": "https://www.uni-luebeck.de/fileadmin/_processed_/1/e/csm_EMI2018_uniu_b0431a811b.png",
                         "stepTitle": "Presentation and examination of the bachelor projects",
-                        "stepText": "The students of the fifth semester work on a project within the framework of their curriculum in the module 'Bachelor project UI and media design' (module CS3210). Based on a fixed task, the content theoretically imparted in the first four semesters is In addition to a final report and a classic final presentation, for a successful completion of the module, the students have to prepare their project results in the media and present them in the form of an elevator pitch. The project results are also displayed as part of the get-together in the foyer of the Audimax. "
+                        "stepText": "The students of the fifth semester work on a project within the framework of their curriculum in the module 'Bachelor project UI and media design' (module CS3210). Based on a fixed task, the content theoretically imparted in the first four semesters is In addition to a final report and a classic final presentation, for a successful completion of the module, the students have to prepare their project results in the media and present them in the form of an elevator pitch. "
                     },
                     {
                         "stepIndex": 2,
@@ -396,7 +396,7 @@
                         "stepIndex": 3,
                         "stepImage": "./assets/landingPage/procedureSection/step3.jpg",
                         "stepTitle": "Get-together in the foyer of the Audimax ",
-                        "stepText": "After the award ceremony, a get-together takes place in the foyer of the Audimax, to which the university public is invited in addition to the students, lecturers and cooperation partners of the course. The students of the fifth semester present their project results and lead with interested parties Users evaluations (user studies) of their systems. In addition, the project results of the EMI Award are presented and tested. "
+                        "stepText": "After the award ceremony, a get-together takes place in the foyer of the Audimax, to which the university public is invited in addition to the students, lecturers and cooperation partners of the course. The students of the fifth semester present their project results and lead with interested parties Users evaluations (user studies) of their systems."
                     }
                 ]
             },

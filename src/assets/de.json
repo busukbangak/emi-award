@@ -349,7 +349,7 @@
                         "stepIndex": 1,
                         "stepImage": "https://www.uni-luebeck.de/fileadmin/_processed_/1/e/csm_EMI2018_uniu_b0431a811b.png",
                         "stepTitle": "Vorstellung und Prüfung der Bachelorprojekte",
-                        "stepText": "Die Studierenden des fünften Semesters bearbeiten im Rahmen ihres Studienplans eine Projektarbeit im Modul „Bachelor-Projekt UI- und Mediendesign“ (Modul CS3210). Anhand einer fest vorgegebenen Aufgabenstellung werden die in den ersten vier Semestern theoretisch vermittelten Inhalte im Rahmen einer praxisnahmen Aufgabenstellung angewendet. Neben einem Abschlussbericht und einer klassischen Abschlusspräsentation müssen die Studierenden für einen erfolgreichen Abschluss des Moduls ihre Projektergebnisse medial aufbereiten und in Form eines Elevator Pitch präsentieren. Die Projektergebnisse werden darüber hinaus im Rahmen des Get-together im Foyer des Audimax ausgestellt."
+                        "stepText": "Die Studierenden des fünften Semesters bearbeiten im Rahmen ihres Studienplans eine Projektarbeit im Modul „Bachelor-Projekt UI- und Mediendesign“ (Modul CS3210). Anhand einer fest vorgegebenen Aufgabenstellung werden die in den ersten vier Semestern theoretisch vermittelten Inhalte im Rahmen einer praxisnahmen Aufgabenstellung angewendet. "
                     },
                     {
                         "stepIndex": 2,
@@ -361,7 +361,7 @@
                         "stepIndex": 3,
                         "stepImage": "./assets/landingPage/procedureSection/step3.jpg",
                         "stepTitle": "Get-together im Foyer des Audimax",
-                        "stepText": "Nach Abschluss der Preisverleihung findet ein Get-together im Foyer des Audimax statt, zu welchem neben den Studierenden, Dozierenden und Kooperationspartnern des Studiengangs die Hochschul-öffentlichkeit eingeladen ist. Die Studierenden des fünften Semesters präsentieren Ihre Projektergebnisse und führen mit interessierten Nutzern Evaluationen (Nutzerstudien) Ihrer Systeme durch. Darüber hinaus werden die Projektergebnisse des EMI-Awards präsentiert und getestet."
+                        "stepText": "Nach Abschluss der Preisverleihung findet ein Get-together im Foyer des Audimax statt, zu welchem neben den Studierenden, Dozierenden und Kooperationspartnern des Studiengangs die Hochschul-öffentlichkeit eingeladen ist. Die Studierenden des fünften Semesters präsentieren Ihre Projektergebnisse und führen mit interessierten Nutzern Evaluationen (Nutzerstudien) Ihrer Systeme durch."
                     }
                 ]
             },
