@@ -22,7 +22,7 @@
               <img
                 @click="swapMedia($event)"
                 :src="medium"
-                style="max-height: 200px;"
+                style="max-height: 100px;"
                 :class="[isCurrentMedia(medium) ? 'selectedMedia' : '']"
               />
             </div>
