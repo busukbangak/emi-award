@@ -1,7 +1,7 @@
 <template>
   <div class="m-6 flex flex-wrap">
     <div class="mb-6 w-1/2 sm:w-1/3">
-      <img class="w-12 h-12 m-auto cursor-pointer" :src="facebookImg" />
+      <img @click="shareOnFacebook" class="w-12 h-12 m-auto cursor-pointer" :src="facebookImg" />
     </div>
     <div class="mb-6 w-1/2 sm:w-1/3">
       <img class="w-12 h-12 m-auto cursor-pointer" :src="instagramImg" />
@@ -18,7 +18,6 @@
     <div class="mb-6 w-1/2 sm:w-1/3">
       <img class="w-12 h-12 m-auto cursor-pointer" :src="whatsappImg" />
     </div>
-    
   </div>
 </template>
 
@@ -47,6 +46,15 @@ export default {
       mailImg: mail,
       whatsappImg: whatsapp
     };
+  },
+  methods: {
+    shareOnFacebook() {
+      window.open(
+        `https://www.facebook.com/sharer/sharer.php?u=${window.location.href}`,
+        "pop",
+        "width=600, height=400, scrollbars=no"
+      );
+    }
   }
 };
 </script>
