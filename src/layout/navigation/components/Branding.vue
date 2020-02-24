@@ -3,7 +3,7 @@
     <router-link
       @click.native="$scrollToTop"
       tag="span"
-      class="font-semibold text-xl tracking-tight cursor-pointer"
+      class="font-semibold text-2xl tracking-tight cursor-pointer"
       :to="{ name: 'home'}"
     >EMI AWARD</router-link>
   </div>

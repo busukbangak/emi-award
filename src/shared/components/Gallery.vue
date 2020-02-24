@@ -4,7 +4,7 @@
       class="flex flex-col m-auto galleryContainer bg-gray-900 w-full"
       :class="[`lg:w-${galleryPageMargin}`]"
     >
-      <h2 class="title text-center text-4xl font-medium text-white p-6">{{title | uppercase}}</h2>
+      <h2 class="title text-center text-4.5xl font-medium text-white p-6">{{title | uppercase}}</h2>
 
       <div style="margin: auto; display: flex;" class="previewContainer">
         <div @click="previousMedia" class="arrow-left hover:text-orange-500">

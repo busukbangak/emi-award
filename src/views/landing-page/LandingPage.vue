@@ -13,7 +13,7 @@
       :backgroundOverlayOpacity="25"
       :height="600"
       :titleTextSize="'text-6xl'"
-      :subtitleTextSize="'text-2xl'"
+      :subtitleTextSize="'text-3xl'"
       :isScrollSymbol="true"
       :isParallax="true"
     ></app-herobanner>

@@ -2,7 +2,6 @@
   <app-text-section
     :titleFirstLine="$t('pages.landingPage.forwardingSection.titleFirstLine')"
     :titleSecondLine="$t('pages.landingPage.forwardingSection.titleSecondLine')"
-    :titleThirdLine="$t('pages.landingPage.forwardingSection.titleThirdLine')"
   >
     <div>{{$t('pages.landingPage.forwardingSection.text')}}</div>
 

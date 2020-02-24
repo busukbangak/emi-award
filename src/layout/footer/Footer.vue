@@ -3,7 +3,7 @@
     <div class="pt-6 pb-12 w-10/12 m-auto">
       <div class="flex flex-wrap overflow-hidden pb-6">
         <div id="sponsors-section" class="pt-6 w-full overflow-hidden lg:w-1/2">
-          <h3 class="text-lg">{{$t('pages.misc.footer.sponsorsTitle') | uppercase}}</h3>
+          <h3 class="text-xl">{{$t('pages.misc.footer.sponsorsTitle') | uppercase}}</h3>
           <div
             id="sponsors"
             class="flex flex-wrap overflow-hidden w-9/12"
@@ -28,7 +28,7 @@
         </div>
 
         <div id="social-section" class="pt-6 w-full overflow-hidden lg:w-1/2">
-          <h3 class="text-lg">{{$t('pages.misc.footer.socialTitle') | uppercase}}</h3>
+          <h3 class="text-xl">{{$t('pages.misc.footer.socialTitle') | uppercase}}</h3>
           <div
             id="social"
             class="flex flex-wrap overflow-hidden"
@@ -63,7 +63,7 @@
         <div id="leftFooterContentSection" class="pt-6 w-full overflow-hidden lg:w-1/2">
           <div id="leftFooterContent" class="flex flex-wrap overflow-hidden">
             <p
-              class="w-full overflow-hidden text-sm lg:w-24"
+              class="w-full overflow-hidden text-base lg:w-24"
               :class="[$i18n.locale === 'de' ? 'lg:mr-4' : 'lg:-mr-2']"
             >
               <a
@@ -71,13 +71,13 @@
                 class="text-gray-900 hover:text-gray-600"
               >{{$t('pages.misc.footer.imprint') | uppercase}}</a>
             </p>
-            <p class="w-full overflow-hidden text-sm lg:w-24">
+            <p class="w-full overflow-hidden text-base lg:w-24">
               <a
                 href="#"
                 class="text-gray-900 hover:text-gray-600"
               >{{$t('pages.misc.footer.contact') | uppercase}}</a>
             </p>
-            <p class="w-full overflow-hidden text-sm lg:w-32 lg:mr-6">
+            <p class="w-full overflow-hidden text-base lg:w-32 lg:mr-6">
               <a
                 href="#"
                 class="text-gray-900 hover:text-gray-600"
@@ -87,14 +87,14 @@
         </div>
         <div id="rightFooterContentSection" class="pt-6 w-full overflow-hidden lg:w-1/2">
           <div id="rightFooterContent" class="flex flex-wrap overflow-hidden">
-            <p class="w-full overflow-hidden text-sm lg:w-1/2">
+            <p class="w-full overflow-hidden text-base lg:w-1/2">
               {{$t('pages.misc.footer.contactNumberText') | uppercase}}
               <a
                 :href="`tel:${$t('pages.misc.footer.contactNumber')}`"
                 class="text-gray-900 hover:text-gray-600"
               >{{$t('pages.misc.footer.contactNumber') | uppercase}}</a>
             </p>
-            <p class="w-full overflow-hidden text-sm lg:w-1/2">
+            <p class="w-full overflow-hidden text-base lg:w-1/2">
               E-Mail:
               <a
                 :href="`mailto:${$t('pages.misc.footer.email')}`"

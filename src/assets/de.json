@@ -72,6 +72,7 @@
             "title": "THEREALITY",
             "subtitle": "Die VR-Simulation für Entdecker",
             "description": "Die Gruppe möchte die Nutzer in eine neue Realität eintauchen lassen. ",
+            "topic": "Inspiriert von der Fernsehsendung 'Willi will's wissen' zeigen sie in einer 6-minütigen Kurzreportage, wie AR im Bereich Architektur eingesetzt werden kann, wie Architekten und Käufer von den Möglichkeiten profitieren können und welche Probleme und Herausforderungen es dabei gibt. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum.",
             "approach": "In einem Startraum werden die Nutzer von diesem kleinen Minion begrüßt und in das System eingeführt. Danach können man sich entscheiden, ob man in der 'Factory' einen kaputten Bagger mit einfachen Hilfswerkzeugen wieder funktionstüchtig machen will  oder in der 'Cave' einen spannenden und abwechslungsreichen Parkour mit verschiedenen Hindernissen durchlaufen will. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum.",
             "conclusion": "Mit diesem Projekt will die Gruppe VR näher an die Benutzer bringen und zeigen, dass dieses Technologie in Zukunft durchaus Potential hat. Ihre Simulation bringt ihnen den zweiten 2. Platz. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum.",
             "participants": [
@@ -369,9 +370,8 @@
                 ]
             },
             "forwardingSection": {
-                "titleFirstLine": "Welche Projekte",
-                "titleSecondLine": "wurden bereits",
-                "titleThirdLine": "realisiert?",
+                "titleFirstLine": "Wo finde ich",
+                "titleSecondLine": "die Projekte?",
                 "text": "Die bereits realisierten Projekte findest du unter der Projekte Seite. Klicke einfach auf den unteren Button, um dorthin zu gelangen.",
                 "buttonText": "Zu den Projekten"
             }
@@ -386,7 +386,7 @@
             "approach": "Vorgehen",
             "conclusion": "Fazit",
             "participants": "Mitwirkende",
-            "shareAndLike": "Teile und Like das Projekt"
+            "shareAndLike": "Teilen und Liken"
         },
         "virtualRealityPage": {
             "name": "vr room",

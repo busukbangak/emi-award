@@ -405,9 +405,8 @@
                 ]
             },
             "forwardingSection": {
-                "titleFirstLine": "Which projects",
-                "titleSecondLine": "have already been",
-                "titleThirdLine": "implemented?",
+                "titleFirstLine": "Where are",
+                "titleSecondLine": "the projects?",
                 "text": "You can find the projects you have already completed on the projects page. Just click on the button below to get there.",
                 "buttonText": "To the projects"
             }
@@ -422,7 +421,7 @@
             "approach": "procedure",
             "conclusion": "conclusion",
             "participants": "contributors",
-            "shareAndLike": "Share and Like the Project"
+            "shareAndLike": "Share and Like"
         },
         "virtualRealityPage": {
             "name": "vr room",
