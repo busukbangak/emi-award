@@ -88,7 +88,6 @@ export default {
     },
     startSwipe($event) {
       this.xTouchStartPos = $event.changedTouches[0].pageX;
-      console.log(this.xTouchStartPos)
     },
     endSwipe($event) {
       if(this.xTouchStartPos > $event.changedTouches[0].pageX) {
