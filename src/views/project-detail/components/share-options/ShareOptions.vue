@@ -1,21 +1,17 @@
 <template>
   <div class="m-6 flex flex-wrap">
-    <div class="mb-6 w-1/2 sm:w-1/3">
+    <div class="mb-6 w-1/2 sm:w-1/4">
       <img @click="share('facebook')" class="w-12 h-12 m-auto cursor-pointer" :src="facebookImg" />
     </div>
-    <div class="mb-6 w-1/2 sm:w-1/3">
-      <img class="w-12 h-12 m-auto cursor-pointer" :src="instagramImg" />
-    </div>
-    <div class="mb-6 w-1/2 sm:w-1/3">
+    <div class="mb-6 w-1/2 sm:w-1/4">
       <img @click="share('twitter')" class="w-12 h-12 m-auto cursor-pointer" :src="twitterImg" />
     </div>
-    <div class="mb-6 w-1/2 sm:w-1/3">
-      <img class="w-12 h-12 m-auto cursor-pointer" :src="vkImg" />
+    <div class="mb-6 w-1/2 sm:w-1/4">
+      <a :href="mailHref" target="_blank">
+        <img class="w-12 h-12 m-auto cursor-pointer" :src="mailImg" />
+      </a>
     </div>
-    <div class="mb-6 w-1/2 sm:w-1/3">
-      <img class="w-12 h-12 m-auto cursor-pointer" :src="mailImg" />
-    </div>
-    <div class="mb-6 w-1/2 sm:w-1/3">
+    <div class="mb-6 w-1/2 sm:w-1/4">
       <img class="w-12 h-12 m-auto cursor-pointer" :src="whatsappImg" />
     </div>
   </div>
@@ -44,15 +40,17 @@ export default {
       twitterImg: twitter,
       vkImg: vk,
       mailImg: mail,
-      whatsappImg: whatsapp
+      whatsappImg: whatsapp,
+      mailHref: `mailto:?subject=A project from the EMI-Award&body=I wanted you to see this ${location.href}.`
     };
   },
   methods: {
     share(provider) {
       switch (provider) {
         case "facebook":
+          // Wont work in developement, because of localhost urls
           window.open(
-            `https://www.facebook.com/sharer/sharer.php?u=${window.location.href}`,
+            `https://www.facebook.com/sharer/sharer.php?u=${location.href}`,
             "pop",
             "width=600, height=400, scrollbars=no"
           );

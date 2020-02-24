@@ -104,6 +104,7 @@
               E-Mail:
               <a
                 :href="`mailto:${$t('pages.misc.footer.email')}`"
+                target="_blank"
                 class="text-gray-900 hover:text-gray-600"
               >{{ $t('pages.misc.footer.email') | uppercase}}</a>
             </p>
