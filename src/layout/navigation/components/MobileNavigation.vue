@@ -79,12 +79,10 @@
               <li
                 class="mt-6 hover:text-gray-400 cursor-pointer text-white text-lg"
                 @click="toggleMenuBar($event); toggleLanguageMenu($event); swapLanguage('en')"
-                :class="[$i18n.locale === 'en' ? '' : 'font-thin']"
               >{{$t('pages.misc.language.english') | uppercase}}</li>
               <li
                 class="mt-6 hover:text-gray-400 cursor-pointer text-white text-lg"
                 @click="toggleMenuBar($event); toggleLanguageMenu($event); swapLanguage('de')"
-                :class="[$i18n.locale === 'de' ? '' : 'font-thin']"
               >{{$t('pages.misc.language.german') | uppercase}}</li>
             </ul>
           </div>

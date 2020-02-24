@@ -51,12 +51,10 @@
             <li
               @click="toggleLanguageMenu($event); swapLanguage('en')"
               class="hover:text-gray-700 hover:bg-gray-300 cursor-pointer pt-3 pb-3 pl-2 pr-2 bg-gray-200 text-lg"
-              :class="[$i18n.locale === 'en' ? '' : ' font-thin']"
             >{{$t('pages.misc.language.english') | uppercase}}</li>
             <li
               @click="toggleLanguageMenu($event); swapLanguage('de')"
               class="hover:text-gray-700 hover:bg-gray-300 cursor-pointer pt-3 pb-3 pl-2 pr-2 bg-gray-200 text-lg"
-              :class="[$i18n.locale === 'de' ? '' : 'font-thin']"
             >{{$t('pages.misc.language.german') | uppercase}}</li>
           </ul>
         </div>
