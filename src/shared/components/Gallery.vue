@@ -17,7 +17,7 @@
             style="width: 100%; height: 500px; margin: auto;"
             class="previewMedia object-cover lg:object-contain"
           />
-          <div class="thumbnailBar flex overflow-hidden mt-6 mb-10">
+          <div class="thumbnailBar flex overflow-hidden mt-6 mb-10 justify-center">
             <div v-for="(medium, index) in media" :key="index" class="thumbnail overflow-hidden">
               <img
                 @click="swapMedia($event)"
