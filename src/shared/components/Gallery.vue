@@ -20,7 +20,6 @@
           <div class="thumbnailBar flex overflow-hidden mt-6 mb-10">
             <div v-for="(medium, index) in media" :key="index" class="thumbnail overflow-hidden">
               <img
-                v-if="index != 0"
                 @click="swapMedia($event)"
                 :src="medium"
                 style="max-height: 200px;"
@@ -54,7 +53,7 @@ export default {
   },
   data() {
     return {
-      currentMediaIndex: 1
+      currentMediaIndex: 0
     };
   },
   methods: {
@@ -65,11 +64,11 @@ export default {
       if (this.media[this.currentMediaIndex + 1]) {
         this.currentMediaIndex++;
       } else {
-        this.currentMediaIndex = 1;
+        this.currentMediaIndex = 0;
       }
     },
     previousMedia() {
-      if (this.currentMediaIndex != 1) {
+      if (this.media[this.currentMediaIndex - 1 ]) {
         this.currentMediaIndex--;
       } else {
         this.currentMediaIndex = this.media.length - 1;

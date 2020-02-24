@@ -53,7 +53,7 @@
           v-for="item in this.getProjects"
           :key="item.id"
           :projectID="item.id"
-          :teaserImage="item.media.images[0]"
+          :teaserImage="item.media.teaser"
           :placement="item.placement"
           :year="item.year"
           :headline="item.title"

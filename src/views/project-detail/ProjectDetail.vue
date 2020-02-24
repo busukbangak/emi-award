@@ -5,7 +5,7 @@
       <app-herobanner
         id="pd-herobanner-section"
         class="w-full overflow-hidden mb-10"
-        :image="projects[projectID].media.images[0]"
+        :image="projects[projectID].media.teaser"
         :titleFirstLine="$t(`projects[${projectID}].title`)"
         :subtitleFirstLine="$t(`projects[${projectID}].subtitle`)"
         :isTextCentered="false"

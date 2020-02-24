@@ -22,8 +22,8 @@
             "placement": "Platz 1",
             "likes": 45,
             "media": {
+                "teaser": "/assets/projects/virtualwear/VirtualWear_0.jpg",
                 "images": [
-                    "/assets/projects/virtualwear/VirtualWear_0.jpg",
                     "/assets/projects/virtualwear/VirtualWear_1.jpg",
                     "/assets/projects/virtualwear/VirtualWear_2.jpg"
                 ],
@@ -57,8 +57,8 @@
             "placement": "Platz 2",
             "likes": 0,
             "media": {
+                "teaser": "/assets/projects/augmentedhome/AugmentedHome_00.png",
                 "images": [
-                    "/assets/projects/augmentedhome/AugmentedHome_00.png",
                     "/assets/projects/augmentedhome/AugmentedHome_01.jpg",
                     "/assets/projects/augmentedhome/AugmentedHome_02.jpg",
                     "/assets/projects/augmentedhome/AugmentedHome_03.jpg"
@@ -92,8 +92,8 @@
             "placement": "Platz 3",
             "likes": 14,
             "media": {
+                "teaser": "/assets/projects/thereality/TheReality_00.png",
                 "images": [
-                    "/assets/projects/thereality/TheReality_00.png",
                     "/assets/projects/thereality/TheReality_01.jpg",
                     "/assets/projects/thereality/TheReality_02.jpg",
                     "/assets/projects/thereality/TheReality_03.jpg"
@@ -128,6 +128,7 @@
             "placement": "",
             "votes": 14,
             "media": {
+                "teaser": "./assets/demo.png",
                 "images": [
                     "./assets/demo.png"
                 ],
@@ -161,6 +162,7 @@
             "placement": "",
             "votes": 14,
             "media": {
+                "teaser": "./assets/demo.png",
                 "images": [
                     "./assets/demo.png"
                 ],
@@ -194,6 +196,7 @@
             "placement": "",
             "votes": 14,
             "media": {
+                "teaser": "./assets/demo.png",
                 "images": [
                     "./assets/demo.png"
                 ],
@@ -227,6 +230,7 @@
             "placement": "",
             "votes": 14,
             "media": {
+                "teaser": "./assets/demo.png",
                 "images": [
                     "./assets/demo.png"
                 ],
@@ -260,6 +264,7 @@
             "placement": "",
             "votes": 14,
             "media": {
+                "teaser": "./assets/demo.png",
                 "images": [
                     "./assets/demo.png"
                 ],
@@ -293,6 +298,7 @@
             "placement": "",
             "votes": 14,
             "media": {
+                "teaser": "./assets/demo.png",
                 "images": [
                     "./assets/demo.png"
                 ],
