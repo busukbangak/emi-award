@@ -11,7 +11,10 @@
           <leftSvg />
         </div>
 
-        <div class="mediaSection w-full" style="margin:auto;">
+        <div 
+        @touchstart="startSwipe"
+        @touchend="endSwipe"
+        class="mediaSection w-full" style="margin:auto;">
           <img
             :src="media[currentMediaIndex]"
             style="width: 100%; height: 500px; margin: auto;"
@@ -53,7 +56,8 @@ export default {
   },
   data() {
     return {
-      currentMediaIndex: 0
+      currentMediaIndex: 0,
+      xTouchStartPos: 0,
     };
   },
   methods: {
@@ -81,6 +85,17 @@ export default {
         return mediaPath.includes(mediaName);
       });
       this.currentMediaIndex = clickedMediaIndex;
+    },
+    startSwipe($event) {
+      this.xTouchStartPos = $event.changedTouches[0].pageX;
+      console.log(this.xTouchStartPos)
+    },
+    endSwipe($event) {
+      if(this.xTouchStartPos > $event.changedTouches[0].pageX) {
+        this.nextMedia();
+      } else {
+        this.previousMedia();
+      }
     }
   }
 };
