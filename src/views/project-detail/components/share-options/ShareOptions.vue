@@ -12,7 +12,9 @@
       </a>
     </div>
     <div class="mb-6 w-1/2 sm:w-1/4">
-      <img class="w-12 h-12 m-auto cursor-pointer" :src="whatsappImg" />
+      <a :href="whatsappHref" data-action="share/whatsapp/share">
+        <img class="w-12 h-12 m-auto cursor-pointer" :src="whatsappImg" />
+      </a>
     </div>
   </div>
 </template>
@@ -41,7 +43,8 @@ export default {
       vkImg: vk,
       mailImg: mail,
       whatsappImg: whatsapp,
-      mailHref: `mailto:?subject=A project from the EMI-Award&body=I wanted you to see this ${location.href}.`
+      mailHref: `mailto:?subject=A project from the EMI-Award&body=I wanted you to see this ${location.href}.`,
+      whatsappHref: `whatsapp://send?text=${location.href}`
     };
   },
   methods: {
