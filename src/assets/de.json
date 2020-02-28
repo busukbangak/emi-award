@@ -1,4 +1,38 @@
 {
+    "filter": {
+            "categories":[
+                "A",
+                "AR",
+                "B",
+                "C",
+                "Computer",
+                "D",
+                "Game",
+                "Kleidung",
+                "Online",
+                "Online-Konsum",
+                "QR-Code"
+            ],
+            "years": [
+                2015,
+                2016,
+                2017,
+                2018,
+                2019
+            ],
+            "topics": [
+                "Digitales Alter – Wie werden wir in Zukunft leben?",
+                "Wie sieht’s morgen aus? Informatik trifft Psychologie",
+                "Digitale Mündigkeit versus Verantwortung der Entwickler",
+                "Create and Care - Vom Krankenzimmer zum Heilungsprozess",
+                "Cross Reality: Beyond the Surface"
+            ],
+            "placements": [
+                1,
+                2,
+                3
+            ]
+    },
     "projects": [{
             "id": 0,
             "title": "Virtual Wear",
@@ -13,9 +47,9 @@
                 "Anna-Tabea Manske"
             ],
             "categories": [
-                "A DEU",
-                "BBBBBB",
-                "CCCCCCCCCCCCC"
+                "AR",
+                "Kleidung",
+                "QR-Code"
             ],
             "year": 2019,
             "emiTopic": "Das Thema der EMI",

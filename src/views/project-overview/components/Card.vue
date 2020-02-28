@@ -8,8 +8,8 @@
     <div class="block relative">
       <img id="teaserImage" class="w-full h-56" :src="`${teaserImage}`" alt="teaser image" />
       <!-- <span class="absolute bottom-0 right-0 pl-2 pr-2 text-white opacity-75 bg-gray-900">{{ year }}</span> -->
-      <span class="absolute top-0 right-0 pl-2 pr-2 bg-yellow-600 rounded-bl-full">
-        <p class="font-semibold ml-2">{{ placement }}</p>
+      <span v-if="placement >= 1" class="absolute top-0 right-0 pl-2 pr-2 bg-yellow-600 rounded-bl-full">
+        <p class="font-semibold ml-2">Platz {{ placement }}</p>
       </span>
     </div>
     <div class="px-6 py-4">
@@ -41,8 +41,8 @@ export default {
   props: {
     projectID: Number,
     teaserImage: String,
-    placement: String,
-    year: String,
+    placement: Number,
+    year: Number,
     headline: String,
     tags: Array,
     description: String

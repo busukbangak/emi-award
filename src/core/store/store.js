@@ -11,6 +11,7 @@ export default new Vuex.Store({
     state: {
         projects: database.projects,
         pages: database.pages,
+        filter: database.filter,
         filterClicked: false,
         yearsClicked: false,
         keywordsClicked: false,
@@ -42,6 +43,9 @@ export default new Vuex.Store({
         },
         pages(state) {
             return state.pages;
+        },
+        filter(state) {
+            return state.filter;
         },
         getFilter(state) {
             return state.filterClicked;

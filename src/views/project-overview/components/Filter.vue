@@ -26,6 +26,7 @@
       <hr />
       <div class="flex flex-col md:flex-row mt-5 mb-5 justify-between mx-auto w-11/12">
         <button
+          @click="checkCategories"
           class="text-xl font-bold border border-white hover:bg-red-500 hover:border-red-500 hover:text-black p-2 pl-6 pr-6 mb-3 md:mb-0"
         >Zurücksetzen</button>
         <button
@@ -39,7 +40,7 @@
         @click="toggleYears"
         class="flex flex-wrap justify-between cursor-pointer hover:bg-gray-700"
       >
-        <h1 class="text-2xl font-bold mt-3 mb-3 ml-5">Jahr/Thema</h1>
+        <h1 class="text-2xl font-bold mt-3 mb-3 ml-5">Jahr</h1>
         <button class="flex items-center rounded text-white mr-5">
           <svg
             class="fill-current h-10 w-10"
@@ -53,7 +54,10 @@
           v-show="this.getYearToggle == true"
           class="flex flex-col justify-center w-full mb-2 ml-40"
         >
-          <div class="mb-2">
+          <div 
+            class="mb-2" 
+            v-for="item in this.getFilterData.years"
+            :key="item">
             <label class="custom-label flex">
               <div
                 class="bg-white shadow w-6 h-6 p-1 flex justify-center items-center mr-2 cursor-pointer cursor-pointer"
@@ -82,135 +86,7 @@
                   </g>
                 </svg>
               </div>
-              <span class="select-none">2015</span>
-            </label>
-          </div>
-          <div class="mb-2">
-            <label class="custom-label flex">
-              <div
-                class="bg-white shadow w-6 h-6 p-1 flex justify-center items-center mr-2 cursor-pointer"
-              >
-                <input type="checkbox" class="hidden" checked />
-                <svg
-                  class="hidden w-4 h-4 text-green-600 pointer-events-none"
-                  viewBox="0 0 172 172"
-                >
-                  <g
-                    fill="none"
-                    stroke-width="none"
-                    stroke-miterlimit="10"
-                    font-family="none"
-                    font-weight="none"
-                    font-size="none"
-                    text-anchor="none"
-                    style="mix-blend-mode:normal"
-                  >
-                    <path d="M0 172V0h172v172z" />
-                    <path
-                      d="M145.433 37.933L64.5 118.8658 33.7337 88.0996l-10.134 10.1341L64.5 139.1341l91.067-91.067z"
-                      fill="currentColor"
-                      stroke-width="1"
-                    />
-                  </g>
-                </svg>
-              </div>
-              <span class="select-none">2016</span>
-            </label>
-          </div>
-          <div class="mb-2">
-            <label class="custom-label flex">
-              <div
-                class="bg-white shadow w-6 h-6 p-1 flex justify-center items-center mr-2 cursor-pointer"
-              >
-                <input type="checkbox" class="hidden" checked />
-                <svg
-                  class="hidden w-4 h-4 text-green-600 pointer-events-none"
-                  viewBox="0 0 172 172"
-                >
-                  <g
-                    fill="none"
-                    stroke-width="none"
-                    stroke-miterlimit="10"
-                    font-family="none"
-                    font-weight="none"
-                    font-size="none"
-                    text-anchor="none"
-                    style="mix-blend-mode:normal"
-                  >
-                    <path d="M0 172V0h172v172z" />
-                    <path
-                      d="M145.433 37.933L64.5 118.8658 33.7337 88.0996l-10.134 10.1341L64.5 139.1341l91.067-91.067z"
-                      fill="currentColor"
-                      stroke-width="1"
-                    />
-                  </g>
-                </svg>
-              </div>
-              <span class="select-none">2017</span>
-            </label>
-          </div>
-          <div class="mb-2">
-            <label class="custom-label flex">
-              <div
-                class="bg-white shadow w-6 h-6 p-1 flex justify-center items-center mr-2 cursor-pointer"
-              >
-                <input type="checkbox" class="hidden" checked />
-                <svg
-                  class="hidden w-4 h-4 text-green-600 pointer-events-none"
-                  viewBox="0 0 172 172"
-                >
-                  <g
-                    fill="none"
-                    stroke-width="none"
-                    stroke-miterlimit="10"
-                    font-family="none"
-                    font-weight="none"
-                    font-size="none"
-                    text-anchor="none"
-                    style="mix-blend-mode:normal"
-                  >
-                    <path d="M0 172V0h172v172z" />
-                    <path
-                      d="M145.433 37.933L64.5 118.8658 33.7337 88.0996l-10.134 10.1341L64.5 139.1341l91.067-91.067z"
-                      fill="currentColor"
-                      stroke-width="1"
-                    />
-                  </g>
-                </svg>
-              </div>
-              <span class="select-none">2018</span>
-            </label>
-          </div>
-          <div class="mb-2">
-            <label class="custom-label flex">
-              <div
-                class="bg-white shadow w-6 h-6 p-1 flex justify-center items-center mr-2 cursor-pointer"
-              >
-                <input type="checkbox" class="hidden" checked />
-                <svg
-                  class="hidden w-4 h-4 text-green-600 pointer-events-none"
-                  viewBox="0 0 172 172"
-                >
-                  <g
-                    fill="none"
-                    stroke-width="none"
-                    stroke-miterlimit="10"
-                    font-family="none"
-                    font-weight="none"
-                    font-size="none"
-                    text-anchor="none"
-                    style="mix-blend-mode:normal"
-                  >
-                    <path d="M0 172V0h172v172z" />
-                    <path
-                      d="M145.433 37.933L64.5 118.8658 33.7337 88.0996l-10.134 10.1341L64.5 139.1341l91.067-91.067z"
-                      fill="currentColor"
-                      stroke-width="1"
-                    />
-                  </g>
-                </svg>
-              </div>
-              <span class="select-none">2019</span>
+              <span class="select-none">{{ item }}</span>
             </label>
           </div>
         </div>
@@ -235,7 +111,10 @@
           v-show="this.getKeywordToggle == true"
           class="flex flex-col justify-center w-full mb-2 ml-40"
         >
-          <div class="mb-2">
+          <div 
+            class="mb-2" 
+            v-for="item in this.getFilterData.categories"
+            :key="item">
             <label class="custom-label flex">
               <div
                 class="bg-white shadow w-6 h-6 p-1 flex justify-center items-center mr-2 cursor-pointer"
@@ -264,71 +143,7 @@
                   </g>
                 </svg>
               </div>
-              <span class="select-none">Virtual Reality</span>
-            </label>
-          </div>
-          <div class="mb-2">
-            <label class="custom-label flex">
-              <div
-                class="bg-white shadow w-6 h-6 p-1 flex justify-center items-center mr-2 cursor-pointer"
-              >
-                <input type="checkbox" class="hidden" checked />
-                <svg
-                  class="hidden w-4 h-4 text-green-600 pointer-events-none"
-                  viewBox="0 0 172 172"
-                >
-                  <g
-                    fill="none"
-                    stroke-width="none"
-                    stroke-miterlimit="10"
-                    font-family="none"
-                    font-weight="none"
-                    font-size="none"
-                    text-anchor="none"
-                    style="mix-blend-mode:normal"
-                  >
-                    <path d="M0 172V0h172v172z" />
-                    <path
-                      d="M145.433 37.933L64.5 118.8658 33.7337 88.0996l-10.134 10.1341L64.5 139.1341l91.067-91.067z"
-                      fill="currentColor"
-                      stroke-width="1"
-                    />
-                  </g>
-                </svg>
-              </div>
-              <span class="select-none">Augmented Reality</span>
-            </label>
-          </div>
-          <div class="mb-2">
-            <label class="custom-label flex">
-              <div
-                class="bg-white shadow w-6 h-6 p-1 flex justify-center items-center mr-2 cursor-pointer"
-              >
-                <input type="checkbox" class="hidden" checked />
-                <svg
-                  class="hidden w-4 h-4 text-green-600 pointer-events-none"
-                  viewBox="0 0 172 172"
-                >
-                  <g
-                    fill="none"
-                    stroke-width="none"
-                    stroke-miterlimit="10"
-                    font-family="none"
-                    font-weight="none"
-                    font-size="none"
-                    text-anchor="none"
-                    style="mix-blend-mode:normal"
-                  >
-                    <path d="M0 172V0h172v172z" />
-                    <path
-                      d="M145.433 37.933L64.5 118.8658 33.7337 88.0996l-10.134 10.1341L64.5 139.1341l91.067-91.067z"
-                      fill="currentColor"
-                      stroke-width="1"
-                    />
-                  </g>
-                </svg>
-              </div>
-              <span class="select-none">Gamification</span>
+              <span class="select-none">{{ item }}</span>
             </label>
           </div>
         </div>
@@ -353,7 +168,10 @@
           v-show="this.getPlacementToggle == true"
           class="flex flex-col justify-center w-full mb-2 ml-40"
         >
-          <div class="mb-2">
+          <div
+            class="mb-2" 
+            v-for="item in this.getFilterData.placements"
+            :key="item">
             <label class="custom-label flex">
               <div
                 class="bg-white shadow w-6 h-6 p-1 flex justify-center items-center mr-2 cursor-pointer"
@@ -382,71 +200,7 @@
                   </g>
                 </svg>
               </div>
-              <span class="select-none">Erstplatziert</span>
-            </label>
-          </div>
-          <div class="mb-2">
-            <label class="custom-label flex">
-              <div
-                class="bg-white shadow w-6 h-6 p-1 flex justify-center items-center mr-2 cursor-pointer"
-              >
-                <input type="checkbox" class="hidden" checked />
-                <svg
-                  class="hidden w-4 h-4 text-green-600 pointer-events-none"
-                  viewBox="0 0 172 172"
-                >
-                  <g
-                    fill="none"
-                    stroke-width="none"
-                    stroke-miterlimit="10"
-                    font-family="none"
-                    font-weight="none"
-                    font-size="none"
-                    text-anchor="none"
-                    style="mix-blend-mode:normal"
-                  >
-                    <path d="M0 172V0h172v172z" />
-                    <path
-                      d="M145.433 37.933L64.5 118.8658 33.7337 88.0996l-10.134 10.1341L64.5 139.1341l91.067-91.067z"
-                      fill="currentColor"
-                      stroke-width="1"
-                    />
-                  </g>
-                </svg>
-              </div>
-              <span class="select-none">Zweitplatziert</span>
-            </label>
-          </div>
-          <div class="mb-2">
-            <label class="custom-label flex">
-              <div
-                class="bg-white shadow w-6 h-6 p-1 flex justify-center items-center mr-2 cursor-pointer"
-              >
-                <input type="checkbox" class="hidden" checked />
-                <svg
-                  class="hidden w-4 h-4 text-green-600 pointer-events-none"
-                  viewBox="0 0 172 172"
-                >
-                  <g
-                    fill="none"
-                    stroke-width="none"
-                    stroke-miterlimit="10"
-                    font-family="none"
-                    font-weight="none"
-                    font-size="none"
-                    text-anchor="none"
-                    style="mix-blend-mode:normal"
-                  >
-                    <path d="M0 172V0h172v172z" />
-                    <path
-                      d="M145.433 37.933L64.5 118.8658 33.7337 88.0996l-10.134 10.1341L64.5 139.1341l91.067-91.067z"
-                      fill="currentColor"
-                      stroke-width="1"
-                    />
-                  </g>
-                </svg>
-              </div>
-              <span class="select-none">Drittplatziert</span>
+              <span class="select-none">Platz {{ item }}</span>
             </label>
           </div>
         </div>
@@ -473,11 +227,20 @@ export default {
     },
     togglePlacements() {
       this.$store.commit("togglePlacements");
+    },
+    checkCategories() {
+      console.log(this.getFilterData.categories)
     }
   },
   computed: {
     getFilter() {
       return this.$store.getters.getFilter;
+    },
+    getFilterData() {
+      return this.$store.getters.filter;
+    },
+    getProjects() {
+      return this.$store.getters.projects;
     },
     getYearToggle() {
       return this.$store.getters.getYearToggle;

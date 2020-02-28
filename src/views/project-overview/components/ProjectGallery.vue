@@ -104,6 +104,9 @@ export default {
     getFilter() {
       return this.$store.getters.getFilter;
     },
+    getFilterData() {
+      return this.$store.getters.filter;
+    },
     getProjects() {
       return this.$store.getters.projects;
     }
