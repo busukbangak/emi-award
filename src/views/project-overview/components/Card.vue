@@ -7,13 +7,16 @@
   >
     <div class="block relative">
       <img id="teaserImage" class="w-full h-56" :src="`${teaserImage}`" alt="teaser image" />
-      <span class="absolute bottom-0 right-0 pl-2 pr-2 text-white opacity-75 bg-gray-900">{{ year }}</span>
-      <span
-        class="absolute top-0 right-0 pl-2 pr-2 text-white opacity-75 bg-gray-900"
-      >{{ placement }}</span>
+      <!-- <span class="absolute bottom-0 right-0 pl-2 pr-2 text-white opacity-75 bg-gray-900">{{ year }}</span> -->
+      <span class="absolute top-0 right-0 pl-2 pr-2 bg-yellow-600 rounded-bl-full">
+        <p class="font-semibold ml-2">{{ placement }}</p>
+      </span>
     </div>
     <div class="px-6 py-4">
-      <div id="headline" class="font-bold text-xl mb-2">{{ headline }}</div>
+      <div class="flex justify-between items-center mb-2">
+        <div id="headline" class="font-bold text-xl">{{ headline }}</div>
+        <p class="font-semibold text-gray-700 bg-gray-300 rounded-full px-3 py-1 text-sm">{{ year }}</p>
+      </div>
       <div id="tags" class="p-1">
         <span
           class="inline-block bg-gray-300 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 m-1 mr-2"

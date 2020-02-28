@@ -27,7 +27,7 @@
       <div class="flex flex-col md:flex-row mt-5 mb-5 justify-between mx-auto w-11/12">
         <button
           class="text-xl font-bold border border-white hover:bg-red-500 hover:border-red-500 hover:text-black p-2 pl-6 pr-6 mb-3 md:mb-0"
-        >Alles löschen</button>
+        >Zurücksetzen</button>
         <button
           @click="toggleFilter"
           class="text-xl font-bold bg-orange-600 text-gray-800 border-white hover:text-white hover:bg-orange-500 p-2 pl-6 pr-6"
