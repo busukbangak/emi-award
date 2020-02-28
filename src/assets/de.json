@@ -13,22 +13,23 @@
                 "Anna-Tabea Manske"
             ],
             "categories": [
-                "AR",
-                "Online",
-                "T-Shirt"
+                "A DEU",
+                "BBBBBB",
+                "CCCCCCCCCCCCC"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "Das Thema der EMI",
-            "placement": "Platz 1",
+            "placement": 1,
             "likes": 45,
             "media": {
                 "images": [
                     "/assets/projects/virtualwear/VirtualWear_0.jpg",
                     "/assets/projects/virtualwear/VirtualWear_1.jpg",
-                    "/assets/projects/virtualwear/VirtualWear_2.jpg"
+                    "/assets/projects/virtualwear/VirtualWear_2.jpg",
+                    "/assets/projects/virtualwear/VerticalImage.jpg"
                 ],
                 "skyboxes": [
-                    "./assets/AUDIMAX_360.JPG"
+                    "./assets/projects/virtualwear/EMI_2020.JPG"
                 ],
                 "gltfObject": { "path": "", "position": "", "scale": "" }
             }
@@ -48,13 +49,13 @@
                 "Julia Richter"
             ],
             "categories": [
-                "AR",
+                "Computer",
                 "Online",
                 "Game"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "Das Thema der EMI",
-            "placement": "Platz 2",
+            "placement": 2,
             "likes": 0,
             "media": {
                 "images": [
@@ -64,7 +65,7 @@
                     "/assets/projects/augmentedhome/AugmentedHome_03.jpg"
                 ],
                 "skyboxes": [],
-                "gltfObject": { "path": "./assets/house.gltf", "position": "0.0 0.3 0.0", "scale": "0.08 0.08 0.08" }
+                "gltfObject": { "path": "./assets/projects/augmentedhome/house.gltf", "position": "0.0 0.3 0.0", "scale": "0.08 0.08 0.08" }
             }
         },
         {
@@ -82,13 +83,13 @@
                 "Rafael Wortmann"
             ],
             "categories": [
-                "VR",
+                "Online-Konsum",
                 "AR",
                 "Game"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "Das Thema der EMI",
-            "placement": "Platz 3",
+            "placement": 3,
             "likes": 14,
             "media": {
                 "images": [
@@ -122,9 +123,9 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "Das Thema der EMI",
-            "placement": "",
+            "placement": 0,
             "votes": 14,
             "media": {
                 "images": [
@@ -155,9 +156,9 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "Das Thema der EMI",
-            "placement": "",
+            "placement": 0,
             "votes": 14,
             "media": {
                 "images": [
@@ -188,9 +189,9 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "Das Thema der EMI",
-            "placement": "",
+            "placement": 0,
             "votes": 14,
             "media": {
                 "images": [
@@ -221,9 +222,9 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "Das Thema der EMI",
-            "placement": "",
+            "placement": 0,
             "votes": 14,
             "media": {
                 "images": [
@@ -254,9 +255,9 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "Das Thema der EMI",
-            "placement": "",
+            "placement": 0,
             "votes": 14,
             "media": {
                 "images": [
@@ -287,9 +288,42 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "Das Thema der EMI",
-            "placement": "",
+            "placement": 0,
+            "votes": 14,
+            "media": {
+                "images": [
+                    "./assets/demo.png"
+                ],
+                "skyboxes": [],
+                "gltfObject": { "path": "", "position": "", "scale": "" }
+            }
+        },
+        {
+            "id": 9,
+            "title": "8. ABC",
+            "subtitle": "ABC",
+            "description": "ABC",
+            "topic": "ABC",
+            "approach": "ABC",
+            "conclusion": "ABC",
+            "participants": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E"
+            ],
+            "categories": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "year": 2018,
+            "emiTopic": "Das Thema der EMI",
+            "placement": 0,
             "votes": 14,
             "media": {
                 "images": [
@@ -395,9 +429,27 @@
             "controlSection": "STEUERUNG",
             "computerTitle": "Computer",
             "smartphoneTitle": "Smartphone",
-            "computerControl": "<li>Benutze die <b>Maus</b>, um das Blickfeld zu verändern, und mit Objekten zu interagieren</li><li>Verwende die <b>Tasten Q</b> und <b>E</b> zum Anpassen von Rotationsgeschwindigkeiten</li>",
+            "computerControl": "<li>Benutze die <b>Maus</b>, um das Blickfeld zu verändern, und mit Objekten zu interagieren</li><li>Verwende die <b>Tasten W, A, S</b> und <b>D</b> zur Bewegung im Raum</li>",
             "smartphoneControl": "<li><b>Bewege</b> das Gerät, damit sich das Blickfeld verändert</li><li><b>Fokussiere</b> Objekte für eine kurze Zeit <b>(1 Sekunde)</b>, um mit diesen zu interagieren</li>",
+            "symbolSection": "SYMBOLE",
+            "symbolPlacement": "Platzierung",
+            "symbolControl": "Rotationssteuerung",
+            "symbolModel": "3-D Modell",
+            "symbol360": "360° Bild",
             "enterVRButton": "EMI-VR ROOM BETRETEN"
+        },
+        "emiRoom": {
+            "projectButton": "Zum Projekt",
+            "backToOverviewButton": "Zurück zur Übersicht",
+            "backToProjectButton": "Zurück zum Projekt",
+            "exitVRRoomButton": "EMI Room verlassen",
+            "leftArrow": "GALERIE",
+            "rightArrow": "INFORMATIONEN",
+            "descriptionTag": "BESCHREIBUNG",
+            "categoriesTag": "KATEGORIEN",
+            "topicTag": "THEMA",
+            "yearTag": "JAHR",
+            "createdBy": "ERSTELLT VON"
         }
     }
 }
