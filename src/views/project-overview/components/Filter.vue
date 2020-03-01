@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div name="filterView">
     <div
       @click="toggleFilter"
       class="w-full h-full bg-gray-900 fixed top-0 right-0 bottom-0 left-0 m-auto z-50 opacity-50"
@@ -26,11 +26,11 @@
       <hr />
       <div class="flex flex-col md:flex-row mt-5 mb-5 justify-between mx-auto w-11/12">
         <button
-          @click="checkCategories"
+          @click="resetFilter"
           class="text-xl font-bold border border-white hover:bg-red-500 hover:border-red-500 hover:text-black p-2 pl-6 pr-6 mb-3 md:mb-0"
         >Zurücksetzen</button>
         <button
-          @click="toggleFilter"
+          @click="useFilter()"
           class="text-xl font-bold bg-orange-600 text-gray-800 border-white hover:text-white hover:bg-orange-500 p-2 pl-6 pr-6"
         >Anwenden</button>
       </div>
@@ -56,13 +56,13 @@
         >
           <div 
             class="mb-2" 
-            v-for="item in this.getFilterData.years"
-            :key="item">
+            v-for="item in this.filter.years"
+            :key="item.id">
             <label class="custom-label flex">
               <div
                 class="bg-white shadow w-6 h-6 p-1 flex justify-center items-center mr-2 cursor-pointer cursor-pointer"
               >
-                <input type="checkbox" class="hidden" checked />
+                <input name="filterView" type="checkbox" class="hidden" :value="item" v-model="years" />
                 <svg
                   class="hidden w-4 h-4 text-green-600 pointer-events-none"
                   viewBox="0 0 172 172"
@@ -113,13 +113,13 @@
         >
           <div 
             class="mb-2" 
-            v-for="item in this.getFilterData.categories"
-            :key="item">
+            v-for="item in this.filter.categories"
+            :key="item.id">
             <label class="custom-label flex">
               <div
                 class="bg-white shadow w-6 h-6 p-1 flex justify-center items-center mr-2 cursor-pointer"
               >
-                <input type="checkbox" class="hidden" checked />
+                <input name="filterView" type="checkbox" class="hidden" :value="item" v-model="keywords"/>
                 <svg
                   class="hidden w-4 h-4 text-green-600 pointer-events-none"
                   viewBox="0 0 172 172"
@@ -170,13 +170,13 @@
         >
           <div
             class="mb-2" 
-            v-for="item in this.getFilterData.placements"
-            :key="item">
+            v-for="item in this.filter.placements"
+            :key="item.id">
             <label class="custom-label flex">
               <div
                 class="bg-white shadow w-6 h-6 p-1 flex justify-center items-center mr-2 cursor-pointer"
               >
-                <input type="checkbox" class="hidden" checked />
+                <input name="filterView" type="checkbox" class="hidden" :value="item" v-model="placements" />
                 <svg
                   class="hidden w-4 h-4 text-green-600 pointer-events-none"
                   viewBox="0 0 172 172"
@@ -215,7 +215,21 @@ import { mapState } from "vuex";
 
 export default {
   store,
+  data() {
+    return {
+      projects: [],
+      filter: {},
+      years: [],
+      keywords: [],
+      placements: [],
+      concat: []
+    }
+  },
   methods: {
+    load() {
+      this.projects = this.getProjects;
+      this.filter = this.getFilterData;
+    },
     toggleFilter() {
       this.$store.commit("toggleFilter");
     },
@@ -228,9 +242,83 @@ export default {
     togglePlacements() {
       this.$store.commit("togglePlacements");
     },
-    checkCategories() {
-      console.log(this.getFilterData.categories)
+
+    // method resets the filter section
+    resetFilter() {
+      // empty the compare array
+      this.concat.forEach(element => {
+        this.concat.splice(0, this.test.length)
+      });
+      // empty the years array
+      this.years.forEach(element => {
+        this.years.splice(0, this.years.length)
+      });
+      //empty the keywords array
+      this.keywords.forEach(element => {
+        this.keywords.splice(0, this.keywords.length)
+      });
+      // empty the placements array
+      this.placements.forEach(element => {
+        this.placements.splice(0, this.placements.length)
+      });
+      // reset the checkboxes
+      var items = document.getElementsByName('filterView')
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type == 'checkbox') {
+          items[i].checked = false;
+        }
+      }
+    },
+
+    // method initiates the filter with the given options
+    useFilter() {
+      // go through every project
+      for (let i = 0; i < this.projects.length; i++) {
+        const check = this.projects[i];
+        // checking for keywords
+        for (let l = 0; l < this.keywords.length; l++) {
+          const elementKeywords = this.keywords[l];
+          for (let m = 0; m < check.categories.length; m++) {
+            const a = check.categories[m];
+            if (elementKeywords == a  && this.concat.includes(check) == false) {
+              this.concat.push(check)
+            }
+          }
+        }
+        // checking for years
+        for (let k = 0; k < this.years.length; k++) {
+          const elementYears = this.years[k];
+          if (elementYears == check.year && this.concat.includes(check) == false) {
+            // console.log('ok')
+            this.concat.push(check)
+          }
+        }
+        // checking for placement
+        for (let j = 0; j < this.placements.length; j++) {
+          const elementPlacement = this.placements[j];
+          if (elementPlacement == check.placement  && this.concat.includes(check) == false) {
+            // console.log('ok')
+            this.concat.push(check)
+          }
+        }
+      }
+      // console.log(this.test)
+      // for (let n = 0; n < this.test.length; n++) {
+      //     const e1 = this.test[n];
+      //     for (let o = 0; o < this.test.length; o++) {
+      //       const e2 = this.test[o];
+      //       if (e1.id == e2.id) {
+      //         console.log('true')
+      //         this.test.splice(e2)
+      //       }
+      //     }
+      //   }
+      console.log(this.concat)
+      this.concat = []
     }
+  },
+  beforeMount() {
+    this.load();
   },
   computed: {
     getFilter() {
