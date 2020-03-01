@@ -11,6 +11,7 @@
           <div class="inline-flex items-center w-full mt-3 mb-3 md:w-1/2">
             <input
               v-model="input"
+              @keyup.enter="search(input)"
               class="w-full border border-gray-400 p-2 text-xl rounded-sm"
               type="search"
               id="suche"
