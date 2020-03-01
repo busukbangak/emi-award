@@ -222,7 +222,11 @@ export default {
       years: [],
       keywords: [],
       placements: [],
-      concat: []
+      concat: [],
+      concat1: [],
+      concat2: [],
+      concat3: [],
+      result: []
     }
   },
   methods: {
@@ -247,7 +251,23 @@ export default {
     resetFilter() {
       // empty the compare array
       this.concat.forEach(element => {
-        this.concat.splice(0, this.test.length)
+        this.concat.splice(0, this.concat.length)
+      });
+      // empty the compare array
+      this.concat1.forEach(element => {
+        this.concat1.splice(0, this.concat1.length)
+      });
+      // empty the compare array
+      this.concat2.forEach(element => {
+        this.concat2.splice(0, this.concat2.length)
+      });
+      // empty the compare array
+      this.concat3.forEach(element => {
+        this.concat3.splice(0, this.concat3.length)
+      });
+      // empty the compare array
+      this.result.forEach(element => {
+        this.result.splice(0, this.result.length)
       });
       // empty the years array
       this.years.forEach(element => {
@@ -281,6 +301,7 @@ export default {
           for (let m = 0; m < check.categories.length; m++) {
             const a = check.categories[m];
             if (elementKeywords == a  && this.concat.includes(check) == false) {
+              this.concat1.push(check)
               this.concat.push(check)
             }
           }
@@ -290,6 +311,7 @@ export default {
           const elementYears = this.years[k];
           if (elementYears == check.year && this.concat.includes(check) == false) {
             // console.log('ok')
+            this.concat2.push(check)
             this.concat.push(check)
           }
         }
@@ -298,23 +320,25 @@ export default {
           const elementPlacement = this.placements[j];
           if (elementPlacement == check.placement  && this.concat.includes(check) == false) {
             // console.log('ok')
+            this.concat3.push(check)
             this.concat.push(check)
           }
         }
       }
-      // console.log(this.test)
-      // for (let n = 0; n < this.test.length; n++) {
-      //     const e1 = this.test[n];
-      //     for (let o = 0; o < this.test.length; o++) {
-      //       const e2 = this.test[o];
-      //       if (e1.id == e2.id) {
-      //         console.log('true')
-      //         this.test.splice(e2)
-      //       }
-      //     }
-      //   }
       console.log(this.concat)
+      this.concat.forEach(element => {
+        if (this.concat1.includes(element) && this.concat2.includes(element) && this.concat3.includes(element)) {
+          this.result.push(element)
+        } else if (this.concat1.includes(element) && this.concat2.includes(element)) {
+          this.result.push(element)
+        }
+      });
+      console.log(this.result)
+      this.result = []
       this.concat = []
+      this.concat1 = []
+      this.concat2 = []
+      this.concat3 = []
     }
   },
   beforeMount() {
