@@ -10,13 +10,14 @@
         <div class="flex flex-col md:flex-row items-center justify-between">
           <div class="inline-flex items-center w-full mt-3 mb-3 md:w-1/2">
             <input
+              v-model="input"
               class="w-full border border-gray-400 p-2 text-xl rounded-sm"
               type="search"
               id="suche"
               placeholder="Suche..."
             />
             <button
-              @click="test"
+              @click="search(input)"
               class="bg-gray-800 p-2 hover:bg-gray-700 mt-0 md:mt-0 text-white font-bold text-xl"
             >
               <svg
@@ -45,12 +46,12 @@
           </button>
         </div>
         <br />
-        <p class="p-2 text-lg">{{this.getProjects.length}} Projekte</p>
+        <p class="p-2 text-lg">{{this.projects.length}} Projekte</p>
       </div>
       <seperator />
       <div id="projects" class="flex flex-wrap justify-center md:justify-between container mx-auto">
         <card
-          v-for="item in this.getProjects"
+          v-for="item in this.projects"
           :key="item.id"
           :projectID="item.id"
           :teaserImage="item.media.images[0]"
@@ -79,6 +80,7 @@ import filter from "./Filter.vue";
 import store from "../../../core/store/store.js";
 import seperator from "../../../shared/components/Seperator.vue";
 import { mapState } from "vuex";
+import FuzzySearch from 'fuzzy-search';
 
 export default {
   components: {
@@ -88,16 +90,29 @@ export default {
   },
   data() {
     return {
-      cards: []
+      cards: [],
+      projects: [],
+      input: ""
     };
   },
   store,
+  beforeMount() {
+    this.load();
+  },
   methods: {
+    load() {
+      this.projects = this.getProjects;
+    },
     toggleFilter() {
       this.$store.commit("toggleFilter");
     },
-    test() {
-      console.log(this.cards);
+    search(a) {
+      const searcher = new FuzzySearch(this.getProjects, ['title', 'subtitle', 'participants', 'categories', 'year'], {
+        caseSensitive: false,
+      });
+      const result = searcher.search(a);
+      this.projects = result;
+      return result;
     }
   },
   computed: {
