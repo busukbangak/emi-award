@@ -64,7 +64,9 @@
                     "/assets/projects/augmentedhome/AugmentedHome_02.jpg",
                     "/assets/projects/augmentedhome/AugmentedHome_03.jpg"
                 ],
-                "skyboxes": [],
+                "skyboxes": [
+                    "./assets/projects/virtualwear/EMI_2020.JPG"
+                ],
                 "gltfObject": { "path": "./assets/projects/augmentedhome/house.gltf", "position": "0.0 0.3 0.0", "scale": "0.08 0.08 0.08" }
             }
         },

@@ -15,9 +15,14 @@
     <a-text :value="project.categories[0]" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="right" width="1.25" position="0.35 0.26 -0.015">
       <a-plane color="black" :width="(calcBackgroundWidth((project.categories[0]).length)).toString()" height="0.1" :position="calcBackgroundPosition((project.categories[0]).length)"></a-plane>
     </a-text>
+
+    <!-- Hinweis auf 360 Grad Bild -->
+    <a-gltf-model v-if="hasSkyboxes()" src="#button_360" scale="0.42 0.42 0.42" :position="calcSkyboxHintPosition(0.435, 0.0)">
+       <a-text font="/assets/fonts/Asap-Regular-msdf.json" negate="false" position="0.01 0.04 0.01" value="360°" color="white" align="center" width="3.8"></a-text>
+    </a-gltf-model>
     
     <!-- Hinweis auf 3-D Modell -->
-    <a-cylinder v-if="hasObject()" color="#1A202C" height="0.05" radius="0.08" position="0.3 0.44 -0.025" rotation="90 0 0" segments-radial="6">
+    <a-cylinder v-if="hasObject()" color="#1A202C" height="0.05" radius="0.08" position="0.34 0.44 -0.025" rotation="90 0 0" segments-radial="6">
       <a-text value="3D" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="center" width="1.8" rotation="-90 0 0" position="0.0 0.03 -0.01"></a-text>
     </a-cylinder>
 
@@ -51,6 +56,22 @@ name: 'Entry',
     hasObject: function() {
       // Ueberpruefung auf 3-D Modell
       return !(this.project.media.gltfObject["path"] === "");
+    },
+    hasSkyboxes: function() {
+      // Ueberpruefung auf 3-D Modell
+      return (this.project.media.skyboxes.length > 0);
+    },
+    calcSkyboxHintPosition: function(yPos, zPos) {
+      // Waehle Position, falls der 3-D Hinweis gezeigt wird
+      var xPos;
+      if (this.hasObject()) {
+        xPos = 0.15;
+      }else {
+        xPos = 0.3;
+      }
+
+      // Gebe die Position als String zurück
+      return String(xPos) + ' ' + String(yPos) + ' ' + String(zPos);
     },
     calcBackgroundWidth: function(length) {
       // Berechne die Breite des Hintergrundes fuer die Kategorie 
