@@ -212,6 +212,7 @@
 <script>
 import store from "../../../core/store/store.js";
 import { mapState } from "vuex";
+import {_} from 'vue-underscore';
 
 export default {
   store,
@@ -222,7 +223,6 @@ export default {
       years: [],
       keywords: [],
       placements: [],
-      concat: [],
       concat1: [],
       concat2: [],
       concat3: [],
@@ -249,10 +249,6 @@ export default {
 
     // method resets the filter section
     resetFilter() {
-      // empty the compare array
-      this.concat.forEach(element => {
-        this.concat.splice(0, this.concat.length)
-      });
       // empty the compare array
       this.concat1.forEach(element => {
         this.concat1.splice(0, this.concat1.length)
@@ -288,6 +284,8 @@ export default {
           items[i].checked = false;
         }
       }
+      this.result = []
+      store.commit('setFilter', this.getProjects)
     },
 
     // method initiates the filter with the given options
@@ -300,42 +298,49 @@ export default {
           const elementKeywords = this.keywords[l];
           for (let m = 0; m < check.categories.length; m++) {
             const a = check.categories[m];
-            if (elementKeywords == a  && this.concat.includes(check) == false) {
+            if (elementKeywords === a  && this.concat1.includes(check) == false) {
               this.concat1.push(check)
-              this.concat.push(check)
             }
           }
         }
         // checking for years
         for (let k = 0; k < this.years.length; k++) {
           const elementYears = this.years[k];
-          if (elementYears == check.year && this.concat.includes(check) == false) {
-            // console.log('ok')
+          if (elementYears === check.year && this.concat2.includes(check) == false) {
             this.concat2.push(check)
-            this.concat.push(check)
           }
         }
         // checking for placement
         for (let j = 0; j < this.placements.length; j++) {
           const elementPlacement = this.placements[j];
-          if (elementPlacement == check.placement  && this.concat.includes(check) == false) {
-            // console.log('ok')
+          if (elementPlacement === check.placement  && this.concat3.includes(check) == false) {
             this.concat3.push(check)
-            this.concat.push(check)
           }
         }
       }
-      console.log(this.concat)
-      this.concat.forEach(element => {
-        if (this.concat1.includes(element) && this.concat2.includes(element) && this.concat3.includes(element)) {
-          this.result.push(element)
-        } else if (this.concat1.includes(element) && this.concat2.includes(element)) {
-          this.result.push(element)
-        }
-      });
+
+      // set result array with final filter content based on which options were selected
+      if (this.concat1.length > 0 && this.concat2.length > 0 && this.concat3.length > 0) {
+        this.result = this.$_.intersection(this.concat1, this.concat2, this.concat3);
+      } else if (this.concat1.length == 0 && this.concat2.length > 0 && this.concat3.length > 0) {
+        this.result = this.$_.intersection(this.concat2, this.concat3);
+      } else if (this.concat1.length > 0 && this.concat2.length == 0 && this.concat3.length > 0) {
+        this.result = this.$_.intersection(this.concat1, this.concat3);
+      } else if (this.concat1.length > 0 && this.concat2.length > 0 && this.concat3.length == 0) {
+        this.result = this.$_.intersection(this.concat1, this.concat2);
+      } else if (this.concat1.length == 0 && this.concat2.length == 0 && this.concat3.length > 0) {
+        this.result = this.concat3
+      } else if (this.concat1.length == 0 && this.concat2.length > 0 && this.concat3.length == 0) {
+        this.result = this.concat2
+      } else if (this.concat1.length > 0 && this.concat2.length == 0 && this.concat3.length == 0) {
+        this.result = this.concat1
+      } else {
+        this.result = this.projects
+      }
+      
       console.log(this.result)
+      store.commit('setFilter', this.result)
       this.result = []
-      this.concat = []
       this.concat1 = []
       this.concat2 = []
       this.concat3 = []
@@ -350,6 +355,9 @@ export default {
     },
     getFilterData() {
       return this.$store.getters.filter;
+    },
+    getFilterArray() {
+      return this.$store.getters.getFilterArray;
     },
     getProjects() {
       return this.$store.getters.projects;

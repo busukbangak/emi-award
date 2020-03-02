@@ -47,12 +47,12 @@
           </button>
         </div>
         <br />
-        <p class="p-2 text-lg">{{this.projects.length}} Projekte</p>
+        <p class="p-2 text-lg">{{this.getFilterArray.length}} Projekte</p>
       </div>
       <seperator />
       <div id="projects" class="flex flex-wrap justify-center md:justify-between container mx-auto">
         <card
-          v-for="item in this.projects"
+          v-for="item in this.getFilterArray"
           :key="item.id"
           :projectID="item.id"
           :teaserImage="item.media.images[0]"
@@ -122,6 +122,9 @@ export default {
     },
     getFilterData() {
       return this.$store.getters.filter;
+    },
+    getFilterArray() {
+      return this.$store.getters.getFilterArray;
     },
     getProjects() {
       return this.$store.getters.projects;
