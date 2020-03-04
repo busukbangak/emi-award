@@ -29,7 +29,8 @@
                     "/assets/projects/virtualwear/VerticalImage.jpg"
                 ],
                 "skyboxes": [
-                    "./assets/projects/virtualwear/EMI_2020.JPG"
+                    "./assets/projects/virtualwear/EMI_2020_1.JPG",
+                    "./assets/projects/virtualwear/EMI_2020_2.JPG"
                 ],
                 "gltfObject": {
                     "path": "",
@@ -68,7 +69,9 @@
                     "/assets/projects/augmentedhome/AugmentedHome_02.jpg",
                     "/assets/projects/augmentedhome/AugmentedHome_03.jpg"
                 ],
-                "skyboxes": [],
+                "skyboxes": [
+                    "./assets/projects/augmentedhome/EMI_2020_3.JPG"
+                ],
                 "gltfObject": {
                     "path": "./assets/house.gltf",
                     "position": "0.0 0.3 0.0",
