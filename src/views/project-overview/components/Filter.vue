@@ -285,9 +285,12 @@ export default {
         }
       }
       this.result = []
+      // reset filterarray in store
       store.commit('setFilter', this.getProjects)
+      // close filter overlay
+      store.commit("toggleFilter");
     },
-
+    
     // method initiates the filter with the given options
     useFilter() {
       // go through every project
@@ -338,12 +341,15 @@ export default {
         this.result = this.projects
       }
       
-      console.log(this.result)
+      // set filter array in store to result of the function
       store.commit('setFilter', this.result)
+      // empty all arrays
       this.result = []
       this.concat1 = []
       this.concat2 = []
       this.concat3 = []
+      // close filter overlay
+      store.commit("toggleFilter");
     }
   },
   beforeMount() {

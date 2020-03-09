@@ -47,7 +47,7 @@
           </button>
         </div>
         <br />
-        <p class="p-2 text-lg">{{this.getFilterArray.length}} Projekte</p>
+        <p class="p-2 text-lg">{{this.getFilterArray.length}} {{ projectCount }}</p>
       </div>
       <seperator />
       <div id="projects" class="flex flex-wrap justify-center md:justify-between container mx-auto">
@@ -93,7 +93,8 @@ export default {
     return {
       cards: [],
       projects: [],
-      input: ""
+      input: "",
+      projectCount: "Projekt(e)"
     };
   },
   store,
@@ -107,12 +108,18 @@ export default {
     toggleFilter() {
       this.$store.commit("toggleFilter");
     },
+
+    // Method takes the input a from the user and looks for matching projects in the database
     search(a) {
       const searcher = new FuzzySearch(this.getProjects, ['title', 'subtitle', 'participants', 'categories', 'year'], {
         caseSensitive: false,
       });
       const result = searcher.search(a);
-      this.projects = result;
+      if (a != "") {
+        store.commit('setFilter', result);
+      } else {
+        store.commit('setFilter', this.getProjects)
+      }
       return result;
     }
   },
