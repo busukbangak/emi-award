@@ -6,7 +6,6 @@
       :class="[getFilter ? '' : 'hideFilter']"
     ></div>
     <div
-      v-body-scroll-lock="getFilter"
       class="bg-gray-800 overflow-y-scroll transition h-screen fixed top-0 right-0 z-50 text-white w-full md:w-1/2 lg:w-1/3"
       :class="[getFilter ? '' : 'hideFilter']"
     >

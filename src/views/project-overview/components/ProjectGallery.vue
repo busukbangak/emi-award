@@ -50,7 +50,7 @@
         <p class="p-2 text-lg">{{this.getFilterArray.length}} {{ projectCount }}</p>
       </div>
       <seperator />
-      <div id="projects" class="flex flex-wrap justify-center md:justify-between container mx-auto">
+      <div id="projects" class="flex flex-wrap justify-center container mx-auto">
         <card
           v-for="item in this.getFilterArray"
           :key="item.id"

@@ -11,7 +11,7 @@ export default new Vuex.Store({
     state: {
         projects: database.projects,
         pages: database.pages,
-        filter: database.filter,
+        filter: database.pages.projectOverviewPage.filter,
         filterClicked: false,
         yearsClicked: false,
         keywordsClicked: false,

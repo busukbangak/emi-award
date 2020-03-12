@@ -1,38 +1,4 @@
 {
-    "filter": {
-            "categories":[
-                "A",
-                "AR",
-                "B",
-                "C",
-                "Computer",
-                "D",
-                "Game",
-                "Kleidung",
-                "Online",
-                "Online-Konsum",
-                "QR-Code"
-            ],
-            "years": [
-                2015,
-                2016,
-                2017,
-                2018,
-                2019
-            ],
-            "topics": [
-                "Digitales Alter – Wie werden wir in Zukunft leben?",
-                "Wie sieht’s morgen aus? Informatik trifft Psychologie",
-                "Digitale Mündigkeit versus Verantwortung der Entwickler",
-                "Create and Care - Vom Krankenzimmer zum Heilungsprozess",
-                "Cross Reality: Beyond the Surface"
-            ],
-            "placements": [
-                1,
-                2,
-                3
-            ]
-    },
     "projects": [{
             "id": 0,
             "title": "Virtual Wear",
@@ -47,9 +13,9 @@
                 "Anna-Tabea Manske"
             ],
             "categories": [
-                "AR",
+                "QR-Code",
                 "Kleidung",
-                "QR-Code"
+                "AR"
             ],
             "year": 2019,
             "emiTopic": "Das Thema der EMI",
@@ -138,39 +104,6 @@
         },
         {
             "id": 3,
-            "title": "3. ABC",
-            "subtitle": "ABC",
-            "description": "ABC",
-            "topic": "ABC",
-            "approach": "ABC",
-            "conclusion": "ABC",
-            "participants": [
-                "A",
-                "B",
-                "C",
-                "D",
-                "E"
-            ],
-            "categories": [
-                "A",
-                "B",
-                "C",
-                "D"
-            ],
-            "year": 2019,
-            "emiTopic": "Das Thema der EMI",
-            "placement": 0,
-            "votes": 14,
-            "media": {
-                "images": [
-                    "./assets/demo.png"
-                ],
-                "skyboxes": [],
-                "gltfObject": { "path": "", "position": "", "scale": "" }
-            }
-        },
-        {
-            "id": 4,
             "title": "4. ABC",
             "subtitle": "ABC",
             "description": "ABC",
@@ -203,7 +136,7 @@
             }
         },
         {
-            "id": 5,
+            "id": 4,
             "title": "5. ABC",
             "subtitle": "ABC",
             "description": "ABC",
@@ -236,7 +169,7 @@
             }
         },
         {
-            "id": 6,
+            "id": 5,
             "title": "6. ABC",
             "subtitle": "ABC",
             "description": "ABC",
@@ -269,7 +202,7 @@
             }
         },
         {
-            "id": 7,
+            "id": 6,
             "title": "7. ABC",
             "subtitle": "ABC",
             "description": "ABC",
@@ -302,7 +235,7 @@
             }
         },
         {
-            "id": 8,
+            "id": 7,
             "title": "8. ABC",
             "subtitle": "ABC",
             "description": "ABC",
@@ -335,8 +268,41 @@
             }
         },
         {
+            "id": 8,
+            "title": "9. ABC",
+            "subtitle": "ABC",
+            "description": "ABC",
+            "topic": "ABC",
+            "approach": "ABC",
+            "conclusion": "ABC",
+            "participants": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E"
+            ],
+            "categories": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "year": 2019,
+            "emiTopic": "Das Thema der EMI",
+            "placement": 0,
+            "votes": 14,
+            "media": {
+                "images": [
+                    "./assets/demo.png"
+                ],
+                "skyboxes": [],
+                "gltfObject": { "path": "", "position": "", "scale": "" }
+            }
+        },
+        {
             "id": 9,
-            "title": "8. ABC",
+            "title": "10. ABC",
             "subtitle": "ABC",
             "description": "ABC",
             "topic": "ABC",
@@ -445,7 +411,41 @@
             }
         },
         "projectOverviewPage": {
-            "name": "Projekte"
+            "name": "Projekte",
+            "filter": {
+                "categories":[
+                    "A",
+                    "AR",
+                    "B",
+                    "C",
+                    "Computer",
+                    "D",
+                    "Game",
+                    "Kleidung",
+                    "Online",
+                    "Online-Konsum",
+                    "QR-Code"
+                ],
+                "years": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                ],
+                "topics": [
+                    "Digitales Alter – Wie werden wir in Zukunft leben?",
+                    "Wie sieht’s morgen aus? Informatik trifft Psychologie",
+                    "Digitale Mündigkeit versus Verantwortung der Entwickler",
+                    "Create and Care - Vom Krankenzimmer zum Heilungsprozess",
+                    "Cross Reality: Beyond the Surface"
+                ],
+                "placements": [
+                    1,
+                    2,
+                    3
+                ]
+            }
         },
         "projectDetailPage": {
             "name": "Projektdetail",

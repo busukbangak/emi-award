@@ -3,7 +3,7 @@
     tag="div"
     @click.native="$scrollToTop"
     :to="`projects/${projectID}`"
-    class="max-w-xs transition duration-500 ease-in-out transition-shadow rounded-sm overflow-hidden m-5 shadow-lg hover:shadow-2xl cursor-pointer relative"
+    class="max-w-xs transition duration-200 ease-in-out transition-shadow rounded-sm overflow-hidden m-5 shadow-lg hover:shadow-2xl cursor-pointer relative lg:ml-12 mr-12"
   >
     <div class="block relative">
       <img id="teaserImage" class="w-full h-56" :src="`${teaserImage}`" alt="teaser image" />
@@ -15,11 +15,12 @@
     <div class="px-6 py-4">
       <div class="flex justify-between items-center mb-2">
         <div id="headline" class="font-bold text-xl">{{ headline }}</div>
-        <p class="font-semibold text-gray-700 bg-gray-300 rounded-full px-3 py-1 text-sm">{{ year }}</p>
+        <!-- <p class="font-semibold text-gray-700 bg-gray-300 rounded-full px-3 py-1 text-sm">{{ year }}</p> -->
       </div>
       <div id="tags" class="p-1">
+        <p class="inline-block font-semibold text-gray-700 bg-gray-300 rounded-full px-3 py-1 text-sm m-1 mr-1">{{ year }}</p>
         <span
-          class="inline-block bg-gray-300 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 m-1 mr-2"
+          class="inline-block bg-gray-300 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 m-1 mr-1"
           v-for="(item, index) in tags.length"
           :key="index"
         >{{ tags[index] }}</span>
