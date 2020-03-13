@@ -32,11 +32,7 @@
                     "./assets/projects/virtualwear/EMI_2020_1.JPG",
                     "./assets/projects/virtualwear/EMI_2020_2.JPG"
                 ],
-                "gltfObject": {
-                    "path": "",
-                    "position": "",
-                    "scale": ""
-                }
+                "gltfObject": { "path": "", "position": "", "scale": "" }
             }
         },
         {
@@ -72,11 +68,7 @@
                 "skyboxes": [
                     "./assets/projects/augmentedhome/EMI_2020_3.JPG"
                 ],
-                "gltfObject": {
-                    "path": "./assets/house.gltf",
-                    "position": "0.0 0.3 0.0",
-                    "scale": "0.08 0.08 0.08"
-                }
+                "gltfObject": { "path": "./assets/projects/augmentedhome/house.gltf", "position": "0.0 0.3 0.0", "scale": "0.08 0.08 0.08" }
             }
         },
         {
@@ -464,7 +456,7 @@
         "virtualRealityPage": {
             "name": "vr room",
             "titleFirstLine": "EMI VR ROOM",
-            "subtitleFirstLine": "View EMI projects in a 3-D gallery",
+            "subtitleFirstLine": "View the EMI projects in a 3-D VR gallery",
             "controlSection": "CONTROL",
             "computerTitle": "Computer",
             "smartphoneTitle": "Smartphone",
