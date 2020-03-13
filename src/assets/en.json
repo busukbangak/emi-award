@@ -464,7 +464,7 @@
         "virtualRealityPage": {
             "name": "vr room",
             "titleFirstLine": "EMI VR ROOM",
-            "subtitleFirstLine": "View 3-D models and 360° images of EMI projects",
+            "subtitleFirstLine": "View EMI projects in a 3-D gallery",
             "controlSection": "CONTROL",
             "computerTitle": "Computer",
             "smartphoneTitle": "Smartphone",
@@ -473,8 +473,8 @@
             "symbolSection": "SYMBOL",
             "symbolPlacement": "Placement",
             "symbolControl": "Rotation Control",
-            "symbolModel": "3-D Object",
-            "symbol360": "360° Picture",
+            "symbolModel": "Project includes 3-D model",
+            "symbol360": "Project includes 360° image",
             "enterVRButton": "ENTER EMI-VR ROOM"
         },
         "emiRoom": {
