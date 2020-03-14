@@ -7,7 +7,7 @@
         v-show="visible"
         @click="$scrollToTop"
       >
-        <p style="position: relative;bottom: 6px; font-weight: 900;">&and;</p>
+        <p style="position: relative; top: 50%; bottom: 50%; font-weight: 900;">&and;</p>
       </div>
     </transition>
   </div>

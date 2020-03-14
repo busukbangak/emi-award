@@ -7,9 +7,9 @@
             @click="openShareDialog"
             class="w-10 h-10 fill-current text-gray-800 hover:text-gray-700 cursor-pointer"
           ></share-svg>
-          <p class="text-sm">share</p>
+          <p class="ml-px text-xs">SHARE</p>
         </div>
-        <div>
+        <div class="ml-4">
           <div class="relative">
             <like-svg
               @click="likes++"
@@ -21,10 +21,10 @@
               class="bg-orange-600"
               style="width: 20px; height: 20px; position: absolute;top: 0; right: 0;border-radius: 50%;margin-top: -5px; margin-right: -5px;"
             >
-              <p class="text-xs text-center mt-px text-white font-medium">{{likes}}</p>
+              <p class="text-xs text-center mt-px text-white">{{likes}}</p>
             </div>
           </div>
-          <p class="ml-3 text-sm">like</p>
+          <p class="ml-2 text-xs">LIKE</p>
         </div>
       </div>
     </app-text-section>
