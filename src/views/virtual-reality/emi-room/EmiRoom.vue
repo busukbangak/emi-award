@@ -493,6 +493,7 @@ export default {
     // Bildergalerie in Details
     //
 
+    // Event zum setzen der Skybox
     _this.bus.$on('setSkyboxImage', (image) => _this.setSkyboxImage(image));
 
     // Aktion fuer Vorschaubilder
@@ -521,6 +522,23 @@ export default {
           }else {
             _this.bus.$emit('gallery-control', -1);
           }
+        });
+      }
+    });
+
+
+    //
+    // Funktionen fuer Likes
+    //
+    AFRAME.registerComponent('cursor-listener-likes', {
+      init: function () {
+        // Referenzen speichern
+        var el = this.el;
+
+        // Beim Klick eines Likes-Buttons wird ein Event abgefeuert
+        el.addEventListener('click', function (evt) {
+          // Like wird einen hochgesetzt
+          _this.bus.$emit('updateLikes', 1);
         });
       }
     });

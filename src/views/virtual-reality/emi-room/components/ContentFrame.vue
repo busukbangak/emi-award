@@ -39,13 +39,13 @@
 
     <!-- Team -->
     <a-gltf-model v-for="(member, index) in members" :key="member._id" src="#member" scale="0.8 0.8 0.8" :position="calcMemberPosition(index)">
-      <a-plane color="black" width="0.94" height="0.3" position="0.0 0.6 0.0">
+      <a-plane color="#11151D" width="0.94" height="0.3" position="0.0 0.6 0.0">
         <a-text :value="member" font="/assets/fonts/Asap-Regular-msdf.json" negate="false" align="center" width="1.0" wrap-count="20" position="0.0 0.0 0.01"></a-text>
       </a-plane>
     </a-gltf-model>
 
     <!-- Likes -->
-    <a-gltf-model src="#heart" scale="1.3 1.3 1.3" position="1.25 0.0 0.0" rotation="0 -20 0" pulsation-animation="to: 1.2 1.2 1.2;">
+    <a-gltf-model class="clickable" src="#heart" scale="1.3 1.3 1.3" position="1.25 0.0 0.0" rotation="0 -20 0" scale-on-mouseenter="to: 1.6 1.6 1.6" scale-on-mouseleave="to: 1.3 1.3 1.3" cursor-listener-likes>
       <a-text position="0 -0.02 0.005" :value="likes" color="white" align="center" width="2"></a-text>
 
       <!-- Partikel System -->
@@ -74,9 +74,25 @@ export default {
     topic: String,
 
     // Likes
-    likes: Number
+    likes: Number,
+
+    // Bus fuer Kommunikation
+    bus: Object
   },
-  created: function () {},
+  created: function () {
+    // Referenz speichern
+    const _this = this; 
+
+    // Kommunikation setzen
+    _this.bus.$on('updateLikes', (likes) => this.updateLikes(likes));
+  },
+  beforeDestroy(){
+    // Referenz speichern
+    const _this = this; 
+
+    // Kommunikation entfernen
+    _this.bus.$off('updateLikes');
+  },
   components: {},
   methods: {
     calcMemberPosition: function(index) {
@@ -105,6 +121,9 @@ export default {
         }
       }
       return categoriesString;
+    },
+    updateLikes: function(likes) {
+      this.likes += likes;
     }
   }
 }

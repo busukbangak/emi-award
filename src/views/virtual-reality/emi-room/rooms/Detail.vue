@@ -20,7 +20,7 @@
     </a-entity> 
 
     <!-- Infotafel -->
-    <ContentFrame :description="project.description" :year="project.year" :members="project.participants" :categories="project.categories" :topic="project.emiTopic" :likes="project.likes" :position="calcCirclePosition(2, Math.PI/(-2.4), 1.8)" rotation="0 -75 0"/>
+    <ContentFrame :description="project.description" :year="project.year" :members="project.participants" :categories="project.categories" :topic="project.emiTopic" :likes="project.likes" :bus="bus" :position="calcCirclePosition(2, Math.PI/(-2.4), 1.8)" rotation="0 -75 0"/>
 
     <!-- Hinweise -->
     <a-entity look-at="#zero" :position="calcCirclePosition(4, (Math.PI/6), 1.25)">

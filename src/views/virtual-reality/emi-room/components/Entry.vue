@@ -51,7 +51,14 @@ name: 'Entry',
   methods: {
     getImage: function() {
       // Bekomme das Projektbild
-      return this.project.media.images[0];
+      const image = this.project.media.images[0];
+
+      // Nur fuer Demo
+      if (image.includes("demo")) {
+        return "/assets/emiRoom/emiRoom_demo.jpg";
+      }else {
+        return this.project.media.images[0];
+      }
     },
     hasObject: function() {
       // Ueberpruefung auf 3-D Modell
