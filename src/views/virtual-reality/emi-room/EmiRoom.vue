@@ -623,7 +623,7 @@ export default {
       return AFRAME.utils.device.checkHeadsetConnected();
     },
     rotateRoom: function () {
-      return !(this.showCursor());
+      return true; //!(this.showCursor());
     },
     showCursor: function() {
       return this.isSmartphone() || this.isVR();
