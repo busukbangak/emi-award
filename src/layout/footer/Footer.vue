@@ -70,7 +70,7 @@
           <div id="leftFooterContent" class="flex flex-wrap overflow-hidden">
             <p
               class="w-full overflow-hidden text-base lg:w-24"
-              :class="[$i18n.locale === 'de' ? 'lg:mr-4' : 'lg:-mr-2']"
+              :class="[$i18n.locale === 'de' ? 'lg:mr-5' : 'lg:mr-1']"
             >
               <a
                 href="#"
@@ -81,7 +81,7 @@
               <a
                 href="#"
                 class="text-gray-900 hover:text-gray-600"
-              >{{$t('pages.misc.footer.contact') | uppercase}}</a>
+              >{{$t('pages.misc.footer.adress') | uppercase}}</a>
             </p>
             <p class="w-full overflow-hidden text-base lg:w-32 lg:mr-6">
               <a
