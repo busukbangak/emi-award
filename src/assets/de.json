@@ -431,7 +431,7 @@
             "subtitleFirstLine": "Betrachte die EMI-Projekte in einer 3-D VR Galerie",
             "controlSection": "STEUERUNG",
             "computerTitle": "Computer",
-            "smartphoneTitle": "Smartphone",
+            "smartphoneTitle": "Smartphone / VR",
             "computerControl": "<li>Benutze die <b>Maus</b>, um das Blickfeld zu verändern, und mit Objekten zu interagieren</li><li>Verwende die <b>Tasten W, A, S</b> und <b>D</b> zur Bewegung im Raum</li>",
             "smartphoneControl": "<li><b>Bewege</b> das Gerät, damit sich das Blickfeld verändert</li><li><b>Fokussiere</b> Objekte für eine kurze Zeit <b>(1 Sekunde)</b>, um mit diesen zu interagieren</li>",
             "symbolSection": "SYMBOLE",

@@ -459,7 +459,7 @@
             "subtitleFirstLine": "View the EMI projects in a 3-D VR gallery",
             "controlSection": "CONTROL",
             "computerTitle": "Computer",
-            "smartphoneTitle": "Smartphone",
+            "smartphoneTitle": "Smartphone / VR",
             "computerControl": "<li>Use the <b>mouse</b> to change the field of view and interact with objects</li><li>Use the <b>keys W, A, S</b> and <b>D</b> for movement in space</li>",
             "smartphoneControl": "<li><b>Move</b> the device to change the field of view</li><li><b>Focus</b> objects for a short time <b>(1 second)</b> to interact with them</li>",
             "symbolSection": "SYMBOL",
