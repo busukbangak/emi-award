@@ -36,21 +36,21 @@
           <li @click="toggleMenuBar" class="mt-6">
             <router-link
               @click.native="$scrollToTop"
-              class="text-white hover:text-gray-400 text-lg"
+              class="text-white hover:text-gray-400"
               :to="{ name: 'home'}"
             >{{$t('pages.landingPage.name') | uppercase}}</router-link>
           </li>
           <li @click="toggleMenuBar" class="mt-6">
             <router-link
               @click.native="$scrollToTop"
-              class="text-white hover:text-gray-400 text-lg"
+              class="text-white hover:text-gray-400"
               :to="{ name: 'projectOverview'}"
             >{{$t('pages.projectOverviewPage.name') | uppercase}}</router-link>
           </li>
           <li @click="toggleMenuBar" class="mt-6">
             <router-link
               @click.native="$scrollToTop"
-              class="text-white hover:text-gray-400 text-lg"
+              class="text-white hover:text-gray-400"
               :to="{ name: 'virtualReality'}"
             >{{$t('pages.virtualRealityPage.name') | uppercase}}</router-link>
           </li>
@@ -77,11 +77,11 @@
           <div class="languageMenu" :class="[isLanguageMenuOpen ? '' : 'invisible']">
             <ul class="flex flex-col text-center">
               <li
-                class="mt-6 hover:text-gray-400 cursor-pointer text-white text-lg"
+                class="mt-6 hover:text-gray-400 cursor-pointer text-white"
                 @click="toggleMenuBar($event); toggleLanguageMenu($event); swapLanguage('en')"
               >{{$t('pages.misc.language.english') | uppercase}}</li>
               <li
-                class="mt-6 hover:text-gray-400 cursor-pointer text-white text-lg"
+                class="mt-6 hover:text-gray-400 cursor-pointer text-white"
                 @click="toggleMenuBar($event); toggleLanguageMenu($event); swapLanguage('de')"
               >{{$t('pages.misc.language.german') | uppercase}}</li>
             </ul>

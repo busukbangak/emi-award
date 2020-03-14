@@ -11,7 +11,7 @@
 import navigation from "./layout/navigation/Navigation.vue";
 import content from "./layout/content/Content.vue";
 import footer from "./layout/footer/Footer.vue";
-import backToTop from "./shared/components/BackToTop.vue"
+import backToTop from "./shared/components/BackToTop.vue";
 
 export default {
   components: {
@@ -30,17 +30,16 @@ export default {
 </script>
 
 <style lang="scss">
-
-@import url('https://fonts.googleapis.com/css?family=Roboto:100,100i,300,300i,400,400i,500,500i,700,700i,900,900i&display=swap');
+@import url("https://fonts.googleapis.com/css?family=Roboto:100,100i,300,300i,400,400i,500,500i,700,700i,900,900i&display=swap");
 #app {
-  font-family: 'Roboto', sans-serif;
+  font-family: "Roboto", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   /* color: #1a202c; */
 }
 
-
 html {
   scroll-behavior: smooth;
+  font-size: 110%;
 }
 </style>

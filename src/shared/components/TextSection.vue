@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-wrap overflow-hidden">
-    <div class="w-full overflow-hidden lg:w-1/2 text-4.5xl">
+    <div class="w-full overflow-hidden lg:w-1/2 text-4xl">
       <h1 class="text-left font-medium">
         {{ titleFirstLine | uppercase}}
         <br v-if="titleSecondLine"/>
@@ -11,7 +11,7 @@
     </div>
 
     <div class="w-full overflow-hidden lg:w-1/2">
-      <div class="mt-2 text-left text-lg">
+      <div class="mt-2 text-left">
         <slot></slot>
       </div>
     </div>

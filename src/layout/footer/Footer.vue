@@ -3,7 +3,7 @@
     <div class="pt-6 pb-12 w-10/12 m-auto">
       <div class="flex flex-wrap overflow-hidden pb-6">
         <div id="sponsors-section" class="pt-6 w-full overflow-hidden lg:w-1/2">
-          <h3 class="text-xl">{{$t('pages.misc.footer.sponsorsTitle') | uppercase}}</h3>
+          <h3 class="text-lg">{{$t('pages.misc.footer.sponsorsTitle') | uppercase}}</h3>
           <div
             id="sponsors"
             class="flex flex-wrap overflow-hidden w-9/12"
@@ -34,7 +34,7 @@
         </div>
 
         <div id="social-section" class="pt-6 w-full overflow-hidden lg:w-1/2">
-          <h3 class="text-xl">{{$t('pages.misc.footer.socialTitle') | uppercase}}</h3>
+          <h3 class="text-lg">{{$t('pages.misc.footer.socialTitle') | uppercase}}</h3>
           <div
             id="social"
             class="flex flex-wrap overflow-hidden"

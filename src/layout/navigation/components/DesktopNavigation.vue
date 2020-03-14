@@ -6,21 +6,21 @@
         <li class="mr-6">
           <router-link
             @click.native="$scrollToTop"
-            class="text-black hover:text-gray-700 text-lg"
+            class="text-black hover:text-gray-700 "
             :to="{ name: 'home'}"
           >{{$t('pages.landingPage.name') | uppercase}}</router-link>
         </li>
         <li class="mr-6">
           <router-link
             @click.native="$scrollToTop"
-            class="text-black hover:text-gray-700 text-lg"
+            class="text-black hover:text-gray-700 "
             :to="{ name: 'projectOverview'}"
           >{{$t('pages.projectOverviewPage.name') | uppercase}}</router-link>
         </li>
         <li class="mr-6">
           <router-link
             @click.native="$scrollToTop"
-            class="text-black hover:text-gray-700 text-lg"
+            class="text-black hover:text-gray-700 "
             :to="{ name: 'virtualReality'}"
           >{{$t('pages.virtualRealityPage.name') | uppercase}}</router-link>
         </li>
@@ -50,11 +50,11 @@
           >
             <li
               @click="toggleLanguageMenu($event); swapLanguage('en')"
-              class="hover:text-gray-700 hover:bg-gray-300 cursor-pointer pt-3 pb-3 pl-2 pr-2 bg-gray-200 text-lg"
+              class="hover:text-gray-700 hover:bg-gray-300 cursor-pointer pt-3 pb-3 pl-2 pr-2 bg-gray-200 "
             >{{$t('pages.misc.language.english') | uppercase}}</li>
             <li
               @click="toggleLanguageMenu($event); swapLanguage('de')"
-              class="hover:text-gray-700 hover:bg-gray-300 cursor-pointer pt-3 pb-3 pl-2 pr-2 bg-gray-200 text-lg"
+              class="hover:text-gray-700 hover:bg-gray-300 cursor-pointer pt-3 pb-3 pl-2 pr-2 bg-gray-200 "
             >{{$t('pages.misc.language.german') | uppercase}}</li>
           </ul>
         </div>

@@ -12,7 +12,7 @@
       :textPageMargin="'10/12'"
       :backgroundOverlayOpacity="25"
       :height="600"
-      :titleTextSize="'text-6xl'"
+      :titleTextSize="'text-5xl sm:text-6xl'"
       :subtitleTextSize="'text-3xl'"
       :isScrollSymbol="true"
       :isParallax="true"
