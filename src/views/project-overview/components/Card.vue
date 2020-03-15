@@ -3,7 +3,7 @@
     tag="div"
     @click.native="$scrollToTop"
     :to="`projects/${projectID}`"
-    class="max-w-xs transition duration-200 ease-in-out transition-shadow rounded-sm overflow-hidden m-5 shadow-lg hover:shadow-2xl cursor-pointer relative lg:ml-12 mr-12"
+    class="max-w-xs transition duration-200 ease-in-out transition-shadow rounded-sm overflow-hidden m-5 shadow-lg hover:shadow-2xl cursor-pointer relative lg:ml-8 mr-8"
   >
     <div class="block relative">
       <img id="teaserImage" class="w-full h-56" :src="`${teaserImage}`" alt="teaser image" />
