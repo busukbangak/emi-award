@@ -1,7 +1,7 @@
 <template>
   <a-entity>
     <!-- Projekte -->
-    <a-entity id="gallery" layout="type: circle; radius: 2; plane: xz;" position="0 1.6 0" rotation="0 90 0" rotation-animation="maxSpeed: 0.01; speedSteps: 0.002;">
+    <a-entity id="gallery" layout="type: circle; radius: 2; plane: xz;" position="0 1.6 0" rotation="0 90 0" rotation-animation="maxSpeed: 0.01; speedSteps: 0.005;">
       <Entry v-for="project in projects" :project="$t(`projects[${project.id}]`)" :key="project.id"/>
     </a-entity>
 

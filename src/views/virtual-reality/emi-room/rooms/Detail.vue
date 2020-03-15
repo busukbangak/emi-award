@@ -16,7 +16,7 @@
       <a-cylinder color="#bdbdbd" height="0.1" radius="0.8" position="0 0.1 0" segments-radial="8"></a-cylinder> 
 
       <!-- Model -->
-      <a-gltf-model id="object" :src="getObject()" :position="getObjectPosition()" :scale="getObjectScale()" rotation-animation="speed: 0.02; maxSpeed: 0.05; speedSteps: 0.01;"></a-gltf-model>
+      <a-gltf-model id="object" :src="getObject()" :position="getObjectPosition()" :scale="getObjectScale()" rotation-animation="speed: 0.02; maxSpeed: 0.05; speedSteps: 0.02;"></a-gltf-model>
     </a-entity> 
 
     <!-- Infotafel -->
