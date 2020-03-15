@@ -22,7 +22,7 @@
             "placement": 1,
             "likes": 45,
             "media": {
-                "teaser": "/assets/projects/virtualwear/VirtualWear_0.jpg",
+                "teaser": "/assets/projects/virtualwear/VirtualWear_0.webp",
                 "images": [
                     "/assets/projects/virtualwear/VirtualWear_1.jpg",
                     "/assets/projects/virtualwear/VirtualWear_2.jpg"
@@ -58,7 +58,7 @@
             "placement": 2,
             "likes": 0,
             "media": {
-                "teaser": "/assets/projects/augmentedhome/AugmentedHome_00.png",
+                "teaser": "/assets/projects/augmentedhome/AugmentedHome_00.webp",
                 "images": [
                     "/assets/projects/augmentedhome/AugmentedHome_01.jpg",
                     "/assets/projects/augmentedhome/AugmentedHome_02.jpg",
@@ -95,7 +95,7 @@
             "placement": 3,
             "likes": 14,
             "media": {
-                "teaser": "/assets/projects/thereality/TheReality_00.png",
+                "teaser": "/assets/projects/thereality/TheReality_00.webp",
                 "images": [
                     "/assets/projects/thereality/TheReality_01.jpg",
                     "/assets/projects/thereality/TheReality_02.jpg",
