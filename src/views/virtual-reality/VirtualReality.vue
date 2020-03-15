@@ -10,7 +10,7 @@
       </div>
     </div>-->
     <app-herobanner
-        id="pd-herobanner-section"
+        id="vr-herobanner-section"
         class="w-full overflow-hidden mb-10"
         :image="'/assets/emiRoom/emiRoom.png'"
         :titleFirstLine="$t('pages.virtualRealityPage.titleFirstLine')"
