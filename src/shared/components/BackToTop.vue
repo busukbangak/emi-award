@@ -3,18 +3,23 @@
     <transition name="back-to-top-fade">
       <div
         id="backToTop"
-        class="fixed cursor-pointer bg-orange-600 hover:bg-orange-500 w-12 h-12 text-white rounded-sm text-center text-4xl bottom-0 right-0 mr-6 mb-6"
+        class="fixed cursor-pointer bg-orange-600 hover:bg-orange-500 w-12 h-12 text-white rounded-sm text-center text-4xl bottom-0 right-0 mr-6 mb-6 text-center align-middle flex flex-col-reverse"
         v-show="visible"
         @click="$scrollToTop"
       >
-        <p style="position: relative; top: 50%; bottom: 50%; font-weight: 900;">&and;</p>
+        <top-svg class="mx-auto text-white fill-current"></top-svg>
       </div>
     </transition>
   </div>
 </template>
 
 <script>
+import topSvg from "../../assets/top.svg?inline";
+
 export default {
+  components: {
+    topSvg
+  },
   props: {
     visibleoffset: {
       type: [String, Number],
