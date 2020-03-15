@@ -42,7 +42,7 @@ import likeSvg from "../../../../assets/social/like.svg?inline";
 import shareOptions from "../share-options/ShareOptions";
 import modalBox from "../../../../shared/components/ModalBox";
 
-/* TODO(HIGH): Make working like button */
+/* TODO: Make working like button */
 export default {
   props: {
     likes: Number

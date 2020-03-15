@@ -36,9 +36,7 @@ export default new Vuex.Store({
         }
     },
     actions: {
-        initDatabase() {
-            // TODO: here should be the axios code loaded 
-        }
+        // TODO: here should be the axios code loaded and the rest api implemented
     },
     getters: {
         projects(state) {

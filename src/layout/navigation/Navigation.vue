@@ -13,8 +13,6 @@ import appBranding from "./components/Branding.vue";
 import appDesktopNavigation from "./components/DesktopNavigation.vue";
 import appMobileNavigation from "./components/MobileNavigation.vue";
 
-
-/* TODO: Translate navigation links  */
 export default {
   components: {
     appBranding,
