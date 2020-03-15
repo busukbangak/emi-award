@@ -13,11 +13,11 @@
                 "Anna-Tabea Manske"
             ],
             "categories": [
-                "AR",
+                "AR ENG",
                 "Online",
                 "T-Shirt"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "The topic of the EMI",
             "placement": 1,
             "likes": 45,
@@ -25,16 +25,14 @@
                 "teaser": "/assets/projects/virtualwear/VirtualWear_0.jpg",
                 "images": [
                     "/assets/projects/virtualwear/VirtualWear_1.jpg",
-                    "/assets/projects/virtualwear/VirtualWear_2.jpg"
+                    "/assets/projects/virtualwear/VirtualWear_2.jpg",
+                    "/assets/projects/virtualwear/VerticalImage.jpg"
                 ],
                 "skyboxes": [
-                    "./assets/AUDIMAX_360.JPG"
+                    "./assets/projects/virtualwear/EMI_2020_1.JPG",
+                    "./assets/projects/virtualwear/EMI_2020_2.JPG"
                 ],
-                "gltfObject": {
-                    "path": "",
-                    "position": "",
-                    "scale": ""
-                }
+                "gltfObject": { "path": "", "position": "", "scale": "" }
             }
         },
         {
@@ -56,7 +54,7 @@
                 "Online",
                 "Game"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "The topic of the EMI",
             "placement": 2,
             "likes": 0,
@@ -67,12 +65,10 @@
                     "/assets/projects/augmentedhome/AugmentedHome_02.jpg",
                     "/assets/projects/augmentedhome/AugmentedHome_03.jpg"
                 ],
-                "skyboxes": [],
-                "gltfObject": {
-                    "path": "./assets/house.gltf",
-                    "position": "0.0 0.3 0.0",
-                    "scale": "0.08 0.08 0.08"
-                }
+                "skyboxes": [
+                    "./assets/projects/augmentedhome/EMI_2020_3.JPG"
+                ],
+                "gltfObject": { "path": "./assets/projects/augmentedhome/house.gltf", "position": "0.0 0.3 0.0", "scale": "0.08 0.08 0.08" }
             }
         },
         {
@@ -95,7 +91,7 @@
                 "AR",
                 "Game"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "The topic of the EMI",
             "placement": 3,
             "likes": 14,
@@ -135,7 +131,7 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "The topic of the EMI",
             "placement": 0,
             "votes": 14,
@@ -173,7 +169,7 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "The topic of the EMI",
             "placement": 0,
             "votes": 14,
@@ -211,7 +207,7 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "The topic of the EMI",
             "placement": 0,
             "votes": 14,
@@ -249,7 +245,7 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "The topic of the EMI",
             "placement": 0,
             "votes ": 14,
@@ -287,7 +283,7 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "The topic of the EMI",
             "placement": 0,
             "votes": 14,
@@ -325,7 +321,7 @@
                 "C",
                 "D"
             ],
-            "year": "2019",
+            "year": 2019,
             "emiTopic": "The topic of the EMI",
             "placement": 0,
             "votes": 14,
@@ -340,6 +336,39 @@
                     "position": "",
                     "scale": ""
                 }
+            }
+        },
+        {
+            "id": 9,
+            "title": "8. ABC",
+            "subtitle": "ABC",
+            "description": "ABC",
+            "topic": "ABC",
+            "approach": "ABC",
+            "conclusion": "ABC",
+            "participants": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E"
+            ],
+            "categories": [
+                "A",
+                "B",
+                "C",
+                "D"
+            ],
+            "year": 2018,
+            "emiTopic": "Das Thema der EMI",
+            "placement": 0,
+            "votes": 14,
+            "media": {
+                "images": [
+                    "./assets/demo.png"
+                ],
+                "skyboxes": [],
+                "gltfObject": { "path": "", "position": "", "scale": "" }
             }
         }
     ],
@@ -432,13 +461,31 @@
         "virtualRealityPage": {
             "name": "vr room",
             "titleFirstLine": "EMI VR ROOM",
-            "subtitleFirstLine": "View 3-D models and 360° images of EMI projects",
+            "subtitleFirstLine": "View the EMI projects in a 3-D VR gallery",
             "controlSection": "CONTROL",
             "computerTitle": "Computer",
-            "smartphoneTitle": "Smartphone",
-            "computerControl": "<li>Use the <b>mouse</b> to change the field of view and interact with objects</li><li>Use the <b>keys Q</b> and <b>E</b> to adjust rotation speeds</li>",
+            "smartphoneTitle": "Smartphone / VR",
+            "computerControl": "<li>Use the <b>mouse</b> to change the field of view and interact with objects</li><li>Use the <b>keys W, A, S</b> and <b>D</b> for movement in space</li>",
             "smartphoneControl": "<li><b>Move</b> the device to change the field of view</li><li><b>Focus</b> objects for a short time <b>(1 second)</b> to interact with them</li>",
+            "symbolSection": "SYMBOL",
+            "symbolPlacement": "Placement",
+            "symbolControl": "Rotation Control",
+            "symbolModel": "Project includes 3-D model",
+            "symbol360": "Project includes 360° image",
             "enterVRButton": "ENTER EMI-VR ROOM"
+        },
+        "emiRoom": {
+            "projectButton": "To Project",
+            "backToOverviewButton": "Back to Overview",
+            "backToProjectButton": "Back to Project",
+            "exitVRRoomButton": "Exit EMI Room",
+            "leftArrow": "GALLERY",
+            "rightArrow": "INFORMATION",
+            "descriptionTag": "DESCRIPTION",
+            "categoriesTag": "CATEGORIES",
+            "topicTag": "TOPIC",
+            "yearTag": "YEAR",
+            "createdBy": "CREATED BY"
         }
     }
 }

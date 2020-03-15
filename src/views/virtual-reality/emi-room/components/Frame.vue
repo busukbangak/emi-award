@@ -8,19 +8,18 @@ export default {
   name: 'Frame',
   props: {
     // Platzierung des Projektes
-    placement: String
+    placement: Number
   },
   created: function () {},
   components: {},
   methods: {
     getFrameModel: function(placement) {
       // Bekomme den richtigen Rahmen je Platzierung
-
-      if (placement.includes("1")) {
+      if (this.placement == 1) {
         return "frame_first";
-      }else if (placement.includes("2")) {
+      }else if (this.placement == 2) {
         return "frame_second";
-      }else if (placement.includes("3")) {
+      }else if (this.placement == 3) {
         return "frame_third";
       }else {
         return "frame_standard";

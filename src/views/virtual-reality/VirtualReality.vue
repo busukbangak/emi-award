@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="hero-image flex">
+    <!--<div class="hero-image flex">
       <div class="text-white m-auto" style="width: 80%;">
         <h1
           class="text-5xl"
@@ -8,8 +8,8 @@
         >{{ $t("pages.virtualRealityPage.titleFirstLine") }}</h1>
         <h1 class="text-2xl">{{ $t("pages.virtualRealityPage.subtitleFirstLine") }}</h1>
       </div>
-    </div>
-    <!--<app-herobanner
+    </div>-->
+    <app-herobanner
         id="pd-herobanner-section"
         class="w-full overflow-hidden mb-10"
         :image="'/assets/emiRoom/emiRoom.png'"
@@ -17,27 +17,20 @@
         :subtitleFirstLine="$t('pages.virtualRealityPage.subtitleFirstLine')"
         :isTextCentered="false"
         :textPageMargin="'10/12'"
-        :backgroundOverlayOpacity="50"
-        :height="'300'"
+        :backgroundOverlayOpacity="75"
+        :height="'500'"
         :titleTextSize="'text-5xl'"
         :subtitleTextSize="'text-2xl'"
-        :isScrollSymbol="false"
+        :isScrollSymbol="true"
         :isParallax="true"
-      ></app-herobanner>-->
+      ></app-herobanner>
 
-    <p
-      class="text-3xl font-bold text-center mt-10"
-    >{{ $t("pages.virtualRealityPage.controlSection") }}</p>
+    <p class="text-3xl font-bold text-center mt-10">{{ $t("pages.virtualRealityPage.controlSection") }}</p>
 
-    <div class="flex flex-wrap max-w-5xl mx-auto mt-5">
-      <div class="w-full overflow-hidden lg:w-1/2 pb-5">
+    <div class="flex flex-wrap max-w-5xl mx-auto mt-5 pb-5">
+      <div class="w-full overflow-hidden lg:w-1/2">
         <div class="w-20 h-11 m-auto">
-          <svg class="fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-            <path
-              class="heroicon-ui"
-              d="M13 17h-2v2h2v-2zm2 0v2h2a1 1 0 0 1 0 2H7a1 1 0 0 1 0-2h2v-2H4a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5zM4 5v10h16V5H4z"
-            />
-          </svg>
+          <desktopSvg class="iconControl" style="width: 62px; height: 62px;"/>
         </div>
         <p
           class="text-2xl text-center font-bold m-2"
@@ -48,12 +41,7 @@
       </div>
       <div class="w-full overflow-hidden lg:w-1/2">
         <div class="w-20 h-11 m-auto">
-          <svg class="fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 24">
-            <path
-              class="heroicon-ui"
-              d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4c0-1.1.9-2 2-2zm0 2v16h8V4H8zm4 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"
-            />
-          </svg>
+          <mobileSvg class="iconControl" style="width: 60px; height: 60px;"/>
         </div>
         <p
           class="text-2xl text-center font-bold m-2"
@@ -61,6 +49,43 @@
         <ul class="list-disc mr-5 ml-10">
           <span v-html="$t('pages.virtualRealityPage.smartphoneControl')"></span>
         </ul>
+      </div>
+    </div>
+
+    <p class="text-3xl font-bold text-center mt-10">{{ $t("pages.virtualRealityPage.symbolSection") }}</p>
+
+    <div class="flex flex-wrap max-w-5xl mx-auto mt-5">
+      <div class="w-full overflow-hidden sm:w-1/2 md:w-1/3 lg:w-1/4 pb-2">
+        <div class="w-20 h-11 m-auto">
+          <hintPlacementSvg class="iconControl" style="width: 52px; height: 60px;"/>
+        </div>
+        <p
+          class="text-lg text-center font-bold m-2"
+        >{{ $t("pages.virtualRealityPage.symbolPlacement") }}</p>
+      </div>
+      <div class="w-full overflow-hidden sm:w-1/2 md:w-1/3 lg:w-1/4 pb-2">
+        <div class="w-24 h-11 m-auto">
+          <hintRotationControl class="iconControl" style="width: 90px; height: 60px;"/>
+        </div>
+        <p
+          class="text-lg text-center font-bold m-2"
+        >{{ $t("pages.virtualRealityPage.symbolControl") }}</p>
+      </div>
+      <div class="w-full overflow-hidden sm:w-1/2 md:w-1/3 lg:w-1/4 pb-2">
+        <div class="w-20 h-11 m-auto">
+          <hint3DSvg class="iconControl" style="width: 46px; height: 60px;"/>
+        </div>
+        <p
+          class="text-lg text-center font-bold m-2"
+        >{{ $t("pages.virtualRealityPage.symbolModel") }}</p>
+      </div>
+      <div class="w-full overflow-hidden sm:w-1/2 md:w-1/3 lg:w-1/4">
+        <div class="w-20 h-11 m-auto">
+          <hint360Svg class="iconControl" style="width: 60px; height: 60px;"/>
+        </div>
+        <p
+          class="text-lg text-center font-bold m-2"
+        >{{ $t("pages.virtualRealityPage.symbol360") }}</p>
       </div>
     </div>
 
@@ -77,9 +102,22 @@
 </template>
 <script>
 import herobanner from "../../shared/components/Herobanner.vue"
+import mobileSvg from "../../assets/emiRoom/icon-mobile.svg?inline";
+import desktopSvg from "../../assets/emiRoom/icon-desktop.svg?inline";
+import hintPlacementSvg from "../../assets/emiRoom/icon-placement.svg?inline";
+import hintRotationControl from "../../assets/emiRoom/icon-rotationControl.svg?inline";
+import hint3DSvg from "../../assets/emiRoom/icon-3D.svg?inline";
+import hint360Svg from "../../assets/emiRoom/icon-360.svg?inline";
+
 export default {
   components: {
-    appHerobanner: herobanner
+    appHerobanner: herobanner,
+    mobileSvg,
+    desktopSvg,
+    hintPlacementSvg,
+    hintRotationControl,
+    hint3DSvg,
+    hint360Svg
   }
 }
 </script>
@@ -92,5 +130,9 @@ export default {
   background-repeat: no-repeat;
   background-size: cover;
   position: relative;
+}
+.iconControl {
+  vertical-align: middle;
+  margin: auto;
 }
 </style>
