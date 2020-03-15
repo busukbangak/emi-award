@@ -51,13 +51,13 @@ name: 'Entry',
   methods: {
     getImage: function() {
       // Bekomme das Projektbild
-      const image = this.project.media.images[0];
+      const image = this.project.media.teaser;
 
       // Nur fuer Demo
       if (image.includes("demo")) {
         return "/assets/emiRoom/emiRoom_demo.jpg";
       }else {
-        return this.project.media.images[0];
+        return image;
       }
     },
     hasObject: function() {

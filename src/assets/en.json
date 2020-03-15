@@ -25,8 +25,7 @@
                 "teaser": "/assets/projects/virtualwear/VirtualWear_0.jpg",
                 "images": [
                     "/assets/projects/virtualwear/VirtualWear_1.jpg",
-                    "/assets/projects/virtualwear/VirtualWear_2.jpg",
-                    "/assets/projects/virtualwear/VerticalImage.jpg"
+                    "/assets/projects/virtualwear/VirtualWear_2.jpg"
                 ],
                 "skyboxes": [
                     "./assets/projects/virtualwear/EMI_2020_1.JPG",
