@@ -44,6 +44,9 @@ export default {
         const imageWidth = this.width;
         const imageHeight = this.height;
 
+        // Wenn Breite des Bildes groesser als hoehe, nutze Breite voll aus
+        // Sonst hoehe
+        // Passe die andere Seite an, damit das Verhaeltniss der Seiten nicht veraendert wird
         if (imageWidth > imageHeight) {
           _this.width = _this.maxWidth;
 

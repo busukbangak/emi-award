@@ -64,8 +64,8 @@
         >{{ $t("pages.virtualRealityPage.symbolPlacement") }}</p>
       </div>
       <div class="w-full overflow-hidden sm:w-1/2 md:w-1/3 lg:w-1/4 pb-2">
-        <div class="w-24 h-11 m-auto">
-          <hintRotationControl class="iconControl" style="width: 90px; height: 60px;"/>
+        <div class="w-32 h-11 m-auto">
+          <hintRotationControl class="iconControl" style="width: 120px; height: 60px;"/>
         </div>
         <p
           class="text-lg text-center font-bold m-2"

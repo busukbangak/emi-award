@@ -18,6 +18,9 @@
       <a-entity position="-0.3 0 0" rotation="0 15 4">
         <a-gltf-model class="clickable" src="#button_rotation" scale="0.8 0.8 0.8" scale-on-mouseenter="to: 1.0 1.0 1.0" scale-on-mouseleave="to: 0.8 0.8 0.8" cursor-listener-rotation="direction: -1;"></a-gltf-model>
       </a-entity>
+      <a-entity position="0 0 0" rotation="0 0 0">
+        <a-gltf-model class="clickable" src="#button_rotation_pause" scale="0.8 0.8 0.8" scale-on-mouseenter="to: 1.0 1.0 1.0" scale-on-mouseleave="to: 0.8 0.8 0.8" cursor-listener-rotation="direction: 99;"></a-gltf-model>
+      </a-entity>
       <a-entity position="0.3 0 0" rotation="0 -15 -4">
         <a-gltf-model class="clickable" src="#button_rotation" rotation="0 0 180" scale="0.8 0.8 0.8" scale-on-mouseenter="to: 1.0 1.0 1.0" scale-on-mouseleave="to: 0.8 0.8 0.8" cursor-listener-rotation="direction: 1;"></a-gltf-model>
       </a-entity>
