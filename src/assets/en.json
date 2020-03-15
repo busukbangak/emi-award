@@ -363,6 +363,7 @@
             "placement": 0,
             "votes": 14,
             "media": {
+                "teaser": "./assets/demo.png",
                 "images": [
                     "./assets/demo.png"
                 ],
