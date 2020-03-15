@@ -33,6 +33,7 @@
         <a-asset-item id="button_year" src="/assets/models/buttons/button_year.gltf"></a-asset-item>
         <a-asset-item id="button_360" src="/assets/models/buttons/button_360.gltf"></a-asset-item>
         <a-asset-item id="button_rotation" src="/assets/models/buttons/button_rotation.gltf"></a-asset-item>
+        <a-asset-item id="button_rotation_pause" src="/assets/models/buttons/button_rotation_pause.gltf"></a-asset-item>
 
         <!-- Bilder -->
         <img id="default_skybox" src="/assets/emiRoom/skybox.jpg">
@@ -114,7 +115,7 @@ export default {
       // Skybox
       skyboxImage: "#default_skybox",
 
-      // Rotationsgeschwindigkeit (-1 = setze niedriger, 0 = neutral, 1 = setze hoeher)
+      // Rotationsgeschwindigkeit (-1 = setze niedriger, 0 = neutral, 1 = setze hoeher, 99 = pause)
       rotationDirection: 0,
 
       // Szene wird dargestellt
@@ -199,6 +200,7 @@ export default {
         delete AFRAME.components['cursor-listener-gallery-buttons'];
         delete AFRAME.components['cursor-listener-skybox'];
         delete AFRAME.components['pulsation-animation'];
+        delete AFRAME.components['cursor-listener-likes'];
         delete AFRAME.components['deallocate'];
       },
     });
@@ -221,13 +223,26 @@ export default {
         var rotationTmp = this.rotationTmp = this.rotationTmp || {x: 0, y: 0, z: 0};
 
         // Veraendere die Rotationsgeschwindigkeit bei einer Flag
-        if (_this.rotationDirection > 0) {
-          data.speed -= data.speedSteps;
+        if (_this.rotationDirection == 1) {
+          if (data.speed < 0.0) {
+            data.speed -= data.speedSteps;
+          }else {
+            data.speed = -data.speedSteps;
+          }
 
           // Setzte neutral
           _this.rotationDirection = 0;
-        }else if (_this.rotationDirection < 0) {
-          data.speed += data.speedSteps;
+        }else if (_this.rotationDirection == -1) {
+          if (data.speed > 0.0) {
+            data.speed += data.speedSteps;
+          }else {
+            data.speed = data.speedSteps;
+          }
+
+          // Setzte neutral
+          _this.rotationDirection = 0;
+        }else if (_this.rotationDirection == 99) {
+          data.speed = 0.0;
 
           // Setzte neutral
           _this.rotationDirection = 0;
