@@ -11,11 +11,12 @@ export default new Vuex.Store({
     state: {
         projects: database.projects,
         pages: database.pages,
+        filter: database.pages.projectOverviewPage.filter,
         filterClicked: false,
         yearsClicked: false,
         keywordsClicked: false,
         placementClicked: false,
-
+        filterArray: database.projects
     },
     mutations: {
         toggleFilter(state) {
@@ -29,6 +30,9 @@ export default new Vuex.Store({
         },
         togglePlacements(state) {
             state.placementClicked = !state.placementClicked;
+        },
+        setFilter(state, n) {
+            state.filterArray = n;
         }
     },
     actions: {
@@ -42,6 +46,12 @@ export default new Vuex.Store({
         },
         pages(state) {
             return state.pages;
+        },
+        filter(state) {
+            return state.filter;
+        },
+        getFilterArray(state) {
+            return state.filterArray;
         },
         getFilter(state) {
             return state.filterClicked;
