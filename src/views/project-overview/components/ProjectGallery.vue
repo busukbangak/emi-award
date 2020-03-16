@@ -3,7 +3,7 @@
     <div class="container w-11/12 md:w-10/12 mx-auto">
       <pFilter id="filter"></pFilter>
       <div class="flex flex-wrap items-center p-4">
-        <p class="text-4xl mr-10">Projekt-Galerie</p>
+        <p class="text-4xl">Projekt-Galerie</p>
       </div>
       <seperator />
       <div class="container mx-auto">
