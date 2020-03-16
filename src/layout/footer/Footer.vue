@@ -9,7 +9,7 @@
             class="flex flex-wrap overflow-hidden w-9/12"
             style="justify-content: space-between;"
           >
-            <a href="https://www.ergosign.de/de" target="_blank">
+            <a href="https://www.ergosign.de/de" rel="noopener" target="_blank">
               <img
                 :src="ergosignImg"
                 class="w-full overflow-hidden lg:w-1/3"
@@ -17,7 +17,7 @@
                 alt="Ergosign"
               />
             </a>
-            <a href="https://www.mach.de/de" target="_blank">
+            <a href="https://www.mach.de/de" rel="noopener" target="_blank">
               <img
                 :src="machagImg"
                 class="w-full overflow-hidden lg:w-1/3"
@@ -25,7 +25,7 @@
                 alt="Mach AG"
               />
             </a>
-            <a href="https://www.jb.de/" target="_blank">
+            <a href="https://www.jb.de/" rel="noopener" target="_blank">
               <img
                 :src="jungeImg"
                 class="w-full overflow-hidden lg:w-1/3"
@@ -43,7 +43,7 @@
             class="flex flex-wrap overflow-hidden"
             style="width: 40%;justify-content: space-between;"
           >
-            <a href="https://www.facebook.com/events/186373419415258/" target="_blank">
+            <a href="https://www.facebook.com/events/186373419415258/" rel="noopener" target="_blank">
               <img
                 :src="facebookImg"
                 class="w-full overflow-hidden lg:w-1/3"
@@ -51,7 +51,7 @@
                 alt="Facebook"
               />
             </a>
-            <a href="https://www.instagram.com/emi_award_luebeck" target="_blank">
+            <a href="https://www.instagram.com/emi_award_luebeck" rel="noopener" target="_blank">
               <img
                 :src="instagramImg"
                 class="w-full overflow-hidden lg:w-1/3"
@@ -59,7 +59,7 @@
                 alt="Instagram"
               />
             </a>
-            <a href="https://twitter.com/HI_MDI" target="_blank">
+            <a href="https://twitter.com/HI_MDI" rel="noopener" target="_blank">
               <img
                 :src="twitterImg"
                 class="w-full overflow-hidden lg:w-1/3"

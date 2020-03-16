@@ -9,7 +9,7 @@
       <div class="container mx-auto">
         <div class="flex flex-col md:flex-row items-center justify-between">
           <div class="inline-flex items-center w-full mt-3 mb-3 md:w-1/2">
-            <label for="suche">
+            <label aria-label="search input field">
               <input
                 v-model="input"
                 @keyup.enter="search(input)"
