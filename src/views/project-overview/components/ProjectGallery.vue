@@ -9,17 +9,20 @@
       <div class="container mx-auto">
         <div class="flex flex-col md:flex-row items-center justify-between">
           <div class="inline-flex items-center w-full mt-3 mb-3 md:w-1/2">
-            <input
-              v-model="input"
-              @keyup.enter="search(input)"
-              class="w-full border border-gray-400 p-2 text-xl rounded-sm"
-              type="search"
-              id="suche"
-              placeholder="Suche..."
-            />
+            <label for="suche">
+              <input
+                v-model="input"
+                @keyup.enter="search(input)"
+                class="w-full border border-gray-400 p-2 text-xl rounded-sm"
+                type="search"
+                id="suche"
+                placeholder="Suche..."
+              />
+            </label>
             <button
               @click="search(input)"
               class="bg-gray-800 p-2 hover:bg-gray-700 mt-0 md:mt-0 text-white font-bold text-xl"
+              aria-label="search for project"
             >
               <svg
                 class="fill-current h-8 w-8"

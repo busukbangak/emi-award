@@ -14,6 +14,7 @@
                 :src="ergosignImg"
                 class="w-full overflow-hidden lg:w-1/3"
                 style="margin-top: 15px; height: 40px; width: 115px;"
+                alt="Ergosign"
               />
             </a>
             <a href="https://www.mach.de/de" target="_blank">
@@ -21,6 +22,7 @@
                 :src="machagImg"
                 class="w-full overflow-hidden lg:w-1/3"
                 style="margin-top: 15px; height: 40px; width: 115px;"
+                alt="Mach AG"
               />
             </a>
             <a href="https://www.jb.de/" target="_blank">
@@ -28,6 +30,7 @@
                 :src="jungeImg"
                 class="w-full overflow-hidden lg:w-1/3"
                 style="margin-top: 15px; height: 40px; width: 115px;"
+                alt="Junge"
               />
             </a>
           </div>
@@ -45,6 +48,7 @@
                 :src="facebookImg"
                 class="w-full overflow-hidden lg:w-1/3"
                 style="margin-top: 15px; height: 40px; width: 40px;"
+                alt="Facebook"
               />
             </a>
             <a href="https://www.instagram.com/emi_award_luebeck" target="_blank">
@@ -52,6 +56,7 @@
                 :src="instagramImg"
                 class="w-full overflow-hidden lg:w-1/3"
                 style="margin-top: 15px; height: 40px; width: 40px;"
+                alt="Instagram"
               />
             </a>
             <a href="https://twitter.com/HI_MDI" target="_blank">
@@ -59,6 +64,7 @@
                 :src="twitterImg"
                 class="w-full overflow-hidden lg:w-1/3"
                 style=" margin-top: 15px; height: 40px; width: 40px;"
+                alt="Twitter"
               />
             </a>
           </div>

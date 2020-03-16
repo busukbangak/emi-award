@@ -14,6 +14,7 @@
         <button
           @click="toggleFilter"
           class="flex items-center p-2 border rounded-sm text-white border-white hover:text-black hover:bg-gray-400"
+          aria-label="close filter"
         >
           <svg class="fill-current h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
             <path
@@ -40,7 +41,9 @@
         class="flex flex-wrap justify-between cursor-pointer hover:bg-gray-700"
       >
         <h1 class="text-2xl font-bold mt-3 mb-3 ml-5">Jahr</h1>
-        <button class="flex items-center rounded text-white mr-5">
+        <button 
+          class="flex items-center rounded text-white mr-5"
+          aria-label="toggle years">
           <svg
             class="fill-current h-10 w-10"
             xmlns="http://www.w3.org/2000/svg"
@@ -97,7 +100,9 @@
         class="flex flex-wrap justify-between cursor-pointer hover:bg-gray-700"
       >
         <h1 class="text-2xl font-bold mt-3 mb-3 ml-5">Keywords</h1>
-        <button class="flex items-center rounded text-white mr-5">
+        <button 
+          class="flex items-center rounded text-white mr-5"
+          aria-label="toggle keywords">
           <svg
             class="fill-current h-10 w-10"
             xmlns="http://www.w3.org/2000/svg"
@@ -154,7 +159,9 @@
         class="flex flex-wrap justify-between cursor-pointer hover:bg-gray-700"
       >
         <h1 class="text-2xl font-bold mt-3 mb-3 ml-5">Platzierung</h1>
-        <button class="flex items-center rounded text-white mr-5">
+        <button 
+          class="flex items-center rounded text-white mr-5"
+          aria-label="toggle placements">
           <svg
             class="fill-current h-10 w-10"
             xmlns="http://www.w3.org/2000/svg"
