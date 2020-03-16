@@ -2,22 +2,23 @@
   <div class="flex flex-wrap overflow-hidden">
     <!-- herobanner section -->
     <app-herobanner
+      <app-herobanner
         id="lp-herobanner-section"
         class="w-full overflow-hidden mb-10"
-        :image="$t('pages.landingPage.herobannerSection.image')"
+        :image="'/assets/landingPage/herobanner.png'"
         :titleFirstLine="$t('pages.landingPage.herobannerSection.titleFirstLine')"
         :titleSecondLine="$t('pages.landingPage.herobannerSection.titleSecondLine')"
         :subtitleFirstLine="$t('pages.landingPage.herobannerSection.subtitleFirstLine')"
         :isTextCentered="false"
         :textPageMargin="'10/12'"
-        :backgroundOverlayOpacity="25"
+        :backgroundOverlayOpacity="50"
         :height="'600'"
         :titleTextSize="'text-5xl sm:text-6xl'"
         :subtitleTextSize="'text-3xl'"
         :isScrollSymbol="true"
         :isParallax="true"
       ></app-herobanner>
-    
+
     <!-- introduction section -->
     <app-introduction-section
       id="lp-introduction-section"
