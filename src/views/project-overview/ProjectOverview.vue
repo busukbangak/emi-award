@@ -2,7 +2,7 @@
   <div id="overview" class="static overflow-hidden">
     <div class>
       <div>
-        <img class="object-cover w-screen h-56 lg:h-80" src="/assets/projectOverviewPage/teaserimage01_01.webp" alt="">
+        <img class="object-cover w-screen h-56 lg:h-80" src="/assets/projectOverviewPage/teaserimage01_01.png" alt="">
       </div>
       <gallery />
     </div>

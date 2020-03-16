@@ -125,8 +125,8 @@
 import ergosignImg from "../../assets/sponsors/ergosign.png";
 import machagImg from "../../assets/sponsors/machag.jpeg";
 import jungeImg from "../../assets/sponsors/junge.svg";
-import facebookImg from "../../assets/social/facebook.webp";
-import instagramImg from "../../assets/social/instagram.webp";
+import facebookImg from "../../assets/social/facebook.png";
+import instagramImg from "../../assets/social/instagram.png";
 import twitterImg from "../../assets/social/twitter.png";
 import seperatorComponent from "../../shared/components/Seperator.vue";
 
