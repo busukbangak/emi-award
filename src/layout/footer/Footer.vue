@@ -130,6 +130,8 @@ import instagramImg from "../../assets/social/instagram.png";
 import twitterImg from "../../assets/social/twitter.png";
 import seperatorComponent from "../../shared/components/Seperator.vue";
 
+/* TODO: Use consistent icon design */
+
 export default {
   components: {
     appSeperator: seperatorComponent

@@ -16,6 +16,7 @@
     <!-- menu backdrop end -->
 
     <!-- menu sidebar -->
+    <!-- TODO: Reset overlay menu state (over vuex), when changing to desktop mode and back to mobile -->
     <div
       id="sidebar"
       class="bg-gray-800 overflow-y-scroll transition w-screen h-screen fixed top-0 right-0 sm:w-64"

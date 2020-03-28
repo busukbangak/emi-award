@@ -45,6 +45,7 @@
 <script>
 import downSvg from "../../assets/herobanner/down.svg?inline?";
 
+/* TODO: Fix unresponsive title text on long titles */
 export default {
   components: {
     downSvg: downSvg
