@@ -1,17 +1,17 @@
 <template>
   <div class="m-6 flex flex-wrap">
-    <div class="mb-6 w-1/2 sm:w-1/4">
+    <div class="pt-4 sm:pr-6 pb-6 sm:pl-6  w-1/2 sm:w-1/4">
       <img @click="share('facebook')" class="w-12 h-12 m-auto cursor-pointer" :src="facebookImg" />
     </div>
-    <div class="mb-6 w-1/2 sm:w-1/4">
+    <div class="pt-4 sm:pr-6 pb-6 sm:pl-6    w-1/2 sm:w-1/4">
       <img @click="share('twitter')" class="w-12 h-12 m-auto cursor-pointer" :src="twitterImg" />
     </div>
-    <div class="mb-6 w-1/2 sm:w-1/4">
+    <div class="pt-4 sm:pr-6 pb-6 sm:pl-6    w-1/2 sm:w-1/4">
       <a :href="mailHref" target="_blank">
         <img class="w-12 h-12 m-auto cursor-pointer" :src="mailImg" />
       </a>
     </div>
-    <div class="mb-6 w-1/2 sm:w-1/4">
+    <div class="pt-4 sm:pr-6 pb-6 sm:pl-6  w-1/2 sm:w-1/4">
       <a :href="whatsappHref" target="_blank">
         <img class="w-12 h-12 m-auto cursor-pointer" :src="whatsappImg" />
       </a>
@@ -29,7 +29,7 @@ import mail from "../../../../assets/social/mail.svg";
 import vk from "../../../../assets/social/vk.png";
 import whatsapp from "../../../../assets/social/whatsapp.png";
 
-/* TODO: Use consistent icon design */
+/* TODO: Maybe Use consistent icon design */
 
 export default {
   components: {

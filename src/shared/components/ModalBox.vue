@@ -56,16 +56,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-// TODO: Make this dynamic and not hardcoded by the share options dialog
 #modal {
-  width: 26rem;
-  height: 10rem;
+  width: fit-content;
+  height: fit-content;
 }
 
-@media (max-width: 640px) {
-  #modal {
-    width: 16rem;
-    height: 15rem;
-  }
-}
 </style>
