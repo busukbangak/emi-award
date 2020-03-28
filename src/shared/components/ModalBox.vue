@@ -27,9 +27,6 @@
 </template>
 
 <script>
-/* TODO: Revamp modalbox to not be hardcoded for the shareOptions 
--> Fit modalbox width/height to dynamically increase size depending on its childs content
-*/
 
 export default {
   props: {

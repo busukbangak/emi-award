@@ -12,7 +12,6 @@
 <script>
 import textSection from "../../../../shared/components/TextSection";
 
-/* TODO: Create href to jury external site here and not in db */
 export default {
   components: {
     appTextSection: textSection

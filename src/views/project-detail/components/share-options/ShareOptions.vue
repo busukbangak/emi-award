@@ -29,8 +29,6 @@ import mail from "../../../../assets/social/mail.svg";
 import vk from "../../../../assets/social/vk.png";
 import whatsapp from "../../../../assets/social/whatsapp.png";
 
-/* TODO: Maybe Use consistent icon design */
-
 export default {
   components: {
     appModalBox: modalBox
