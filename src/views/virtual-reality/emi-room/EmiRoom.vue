@@ -1,5 +1,6 @@
 <template>
   <div style="margin-top: -50px;">
+    <!-- Lade Bildschirm -->
     <div id="splash" v-if="loadingscene">
       <div class="loading"></div>
     </div>
@@ -126,6 +127,7 @@ export default {
     }
   },
   components: {
+    // Verwendete Komponenten
     Uebersicht,
     Detail,
     Skybox
@@ -142,6 +144,8 @@ export default {
 
     // Jahr setzen
     if (_this.years.length > 0) _this.selectedYear = _this.years[0];
+
+    // Die folgenden Zeilen enthalten nicht vollendeten Code, um Assets vorzuladen
 
     /*window.THREE.Cache.add("assetId", "")
 
@@ -177,6 +181,7 @@ export default {
       }
     });
     
+    // Komponente fuer Clean-Up zum Ende der Anwendung
     AFRAME.registerComponent('deallocate', {
       remove: function () {
         // Raeume auf
@@ -255,6 +260,7 @@ export default {
           data.speed = -(data.maxSpeed);
         }
         
+        // Rotiere Objekt
         var rotation = el.getAttribute('rotation');
         rotationTmp.y = rotation.y + data.speed*timeDelta;
         el.setAttribute('rotation', rotationTmp);
@@ -316,6 +322,8 @@ export default {
         });
       }
     });
+
+    // Die folgenden Zeilen enthalten nicht vollendeten Code, um Materialien der Objekte zu vereandern
 
     /*AFRAME.registerComponent('emi-trophy', {
       init: function(){
@@ -446,6 +454,7 @@ export default {
         var el = this.el;
         var data = this.data;
         
+        // Aktionen beim Event
         el.addEventListener('click', function (evt) {
           _this.rotationDirection = data.direction;
         });
@@ -458,7 +467,9 @@ export default {
         // Referenzen speichern
         var el = this.el;
 
+        // Aktionen beim Event
         el.addEventListener('click', function (evt) {
+          // Beende die VR-Umgebung
           _this.setExit();
           setTimeout(() => {_this.$router.push('vr')}, 500);
         });
@@ -471,7 +482,9 @@ export default {
         // Referenzen speichern
         var el = this.el;
 
+        // Aktionen beim Event
         el.addEventListener('click', function (evt) {
+          // Setzte das ausgewaelte Jahr anhand der Id
           _this.selectedYear = parseInt(el.id);
         });
       }
@@ -483,9 +496,13 @@ export default {
         // Referenzen speichern
         var el = this.el;
 
+        // Aktionen beim Event
         el.addEventListener('click', function (evt) {
+          // Veraender Raum-Variablen
           _this.uebersicht = false;
           _this.detail = true;
+
+          // Setzte das ausgewaelte Projekt anhand der Id
           _this.selectedProject = _this.$t(`projects[${parseInt(el.id)}]`);
         });
       }
@@ -497,6 +514,7 @@ export default {
         // Referenzen speichern
         var el = this.el;
 
+        // Aktionen beim Event
         el.addEventListener('click', function (evt) {
           _this.uebersicht = true;
           _this.detail = false;
@@ -569,6 +587,7 @@ export default {
         var el = this.el;
 
         el.addEventListener('click', function (evt) {
+          // Veraender Raum-Variable und setzte Default-Skybox
           _this.skyboxView = false;
           _this.skyboxImage = "#default_skybox";
         });
@@ -599,7 +618,7 @@ export default {
       const xPos = radius*Math.sin(angle+basis);
       const zPos = radius*Math.cos(angle+basis);
       
-      // Gebe die Position als String zurück
+      // Gebe die Position als String zurueck
       return String(xPos) + ' ' + String(yPos) + ' ' + String(zPos);
     },
     setRotation: function(id) {
@@ -621,6 +640,7 @@ export default {
       return room && !this.skyboxView;
     }, 
     getSkyboxes: function() {
+      // Unvollendete Funktion zum Vorladen der Assets
       var allSkyboxes = [];
       for (var p in this.projects) {
         const skyboxes = this.projects[p].media["skyboxes"];
@@ -632,24 +652,26 @@ export default {
       return allSkyboxes;
     },
     isSmartphone: function() {
+      // Ueberpruefe ob Benutzung auf den Smartphone
       return AFRAME.utils.device.isMobile();
     },
     isVR: function() {
+      // Ueberpruefe ob Benutzung auf den VR-Headset
       return AFRAME.utils.device.checkHeadsetConnected();
     },
     rotateRoom: function () {
+      // Rotiere auf jedem Endgerät
       return true; //!(this.showCursor());
     },
     showCursor: function() {
+      // Zeige Cursor, wenn nicht auf Computer
       return this.isSmartphone() || this.isVR();
     },
     setExit: function() { 
+      // Funktion zum Beenden der Anwendung
       this.isRendering = false;
       this.loadingscene = true;
     }
-  },
-  beforeDestroy(){
-    this.setExit();
   },
   computed: {
     ...mapGetters(["projects", "pages"]),
@@ -658,6 +680,7 @@ export default {
       // Referenz speichern
       const _this = this; 
 
+      // Bekomme die Jahre von einem bestimmten Jahr
       return this.projects.filter(function(i) {
         return i.year == _this.selectedYear;
       });

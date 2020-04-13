@@ -1,6 +1,9 @@
 <template>
   <a-entity>
+    <!-- Bild, falls Asset noch nicht geladen nicht anzeigen -->
     <a-image v-if="show" :width="width.toString()" :height="height.toString()" :src="calcSizes(src)"></a-image>
+
+    <!-- Platzhalter für weitere Projekte -->
     <slot></slot>
   </a-entity>
 </template>
@@ -32,6 +35,7 @@ export default {
     src: String
   },
   created: function () {
+    // Berechne initial die Groesse
     this.calcSizes();
   },
   methods: {

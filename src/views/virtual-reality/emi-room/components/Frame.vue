@@ -10,8 +10,6 @@ export default {
     // Platzierung des Projektes
     placement: Number
   },
-  created: function () {},
-  components: {},
   methods: {
     getFrameModel: function(placement) {
       // Bekomme den richtigen Rahmen je Platzierung

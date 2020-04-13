@@ -73,6 +73,7 @@ export default {
     _this.bus.$off('gallery-control');
   },
   components: {
+    // Verwendete Komponenten
     Frame,
     AutoImage
   },
@@ -87,7 +88,7 @@ export default {
       }
     },
     galleryControl: function(direction) {
-      // Pfeilkontrolle
+      // Pfeilkontrolle, groesser null nach rechts, kleiner null nach links
       if (parseInt(direction) > 0) {
         this.selectedImage++;
       }else {

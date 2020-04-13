@@ -43,11 +43,9 @@
     <a-entity :position="calcCirclePosition(1.4, (Math.PI/12), 0.3)" rotation="-40 -20 0">
       <a-gltf-model class="clickable" src="#button_rotation" scale="0.8 0.8 0.8" scale-on-mouseenter="to: 1.0 1.0 1.0" scale-on-mouseleave="to: 0.8 0.8 0.8" cursor-listener-rotation="direction: 1;"></a-gltf-model>
     </a-entity>
-
     <a-entity :position="calcCirclePosition(1.28, 0.0, 0.3)" rotation="-45 0 0">
       <a-gltf-model class="clickable" src="#button_rotation_pause" scale="0.8 0.8 0.8" scale-on-mouseenter="to: 1.0 1.0 1.0" scale-on-mouseleave="to: 0.8 0.8 0.8" cursor-listener-rotation="direction: 99;"></a-gltf-model>
     </a-entity>
-
     <a-entity :position="calcCirclePosition(1.4, -(Math.PI/12), 0.3)" rotation="-40 20 0">
       <a-gltf-model class="clickable" src="#button_rotation" scale="0.8 0.8 0.8" scale-on-mouseenter="to: 1.0 1.0 1.0" rotation="0 0 180" scale-on-mouseleave="to: 0.8 0.8 0.8" cursor-listener-rotation="direction: -1;"></a-gltf-model>
     </a-entity>
@@ -64,17 +62,16 @@ export default {
     // Projekt
     project: Object,
 
-    //
-    isEMIObject: true,
-
     // Datenleitung 
     bus: Object
   },
   components: {
+    // Verwendete Komponenten
     PictureGallery,
     ContentFrame
   },
   created: function () {
+    // Richte Raum dem Benutzer aus
     this.bus.$emit('setRotation', 'detail');
   },
   methods: {
@@ -92,7 +89,7 @@ export default {
       return String(xPos) + ' ' + String(yPos) + ' ' + String(zPos);
     },
     getObject: function() {
-      // Gebe Modell zurueck
+      // Gebe Modell zurueck, sonst default Pokal
       if (this.project.media.gltfObject["path"] === "") {
         // Bekomme den Pokal in der richtigen Farbe
         var trophyPath = "#emi_pokal_" + String(this.project.placement);
@@ -102,7 +99,7 @@ export default {
       }
     },
     getObjectPosition: function() {
-      // Gebe Modell zurueck
+      // Gebe Position zurueck, sonst default Position
       if (this.project.media.gltfObject["position"] === "") {
         return '0.0 1.0 0.0';
       }else {
@@ -110,7 +107,7 @@ export default {
       }
     },
     getObjectScale: function() {
-      // Gebe Modell zurueck
+      // Gebe Skalierung zurueck, sonst default Skalierung
       if (this.project.media.gltfObject["scale"] === "") {
         return '0.4 0.4 0.4';
       }else {
@@ -118,12 +115,15 @@ export default {
       }
     },
     isMouse:function() {
+      // Ueberpruefe ob Benutzung auf den Computer
       return (!(this.isSmartphone()) && !(this.isVR()));
     },
     isSmartphone: function() {
+      // Ueberpruefe ob Benutzung auf den Smartphone
       return AFRAME.utils.device.isMobile();
     },
     isVR: function() {
+      // Ueberpruefe ob Benutzung auf den VR-Headset
       return AFRAME.utils.device.checkHeadsetConnected();
     },
   }

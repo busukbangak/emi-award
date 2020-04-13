@@ -17,6 +17,7 @@ export default {
   },
   components: {},
   created: function () {
+    // Richte Raum dem Benutzer aus
     this.bus.$emit('setRotation', 'skybox');
   },
   methods: {}

@@ -93,7 +93,6 @@ export default {
     // Kommunikation entfernen
     _this.bus.$off('updateLikes');
   },
-  components: {},
   methods: {
     calcMemberPosition: function(index) {
       // Berechne die Position der Mitglieder
@@ -112,17 +111,20 @@ export default {
 
       var categoriesString = '';
       const categoriesLength = this.categories.length;
+
       for (let index = 0; index < categoriesLength; index++) {
         const categorie = this.categories[index];
         categoriesString += categorie;
 
         if (index < (categoriesLength-1)) {
+          // Sammel alle Kateogrien in einem String
           categoriesString += ', ';
         }
       }
       return categoriesString;
     },
     updateLikes: function(likes) {
+      // Inkrementiere die Likes (wird nicht in der JSON gespeichert)
       this.likes += likes;
     }
   }

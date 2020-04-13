@@ -49,10 +49,12 @@ export default {
     bus: Object
   },
   components: {
+    // Verwendete Komponenten
     Entry,
     ButtonYear
   },
   created: function () {
+    // Richte Raum dem Benutzer aus
     this.bus.$emit('setRotation', 'detail');
   },
   methods: {

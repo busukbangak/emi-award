@@ -45,6 +45,7 @@ name: 'Entry',
     project: Object
   },
   components: {
+    // Verwendete Komponenten
     Frame,
     AutoImage
   },
@@ -53,7 +54,7 @@ name: 'Entry',
       // Bekomme das Projektbild
       const image = this.project.media.teaser;
 
-      // Nur fuer Demo
+      // Nur fuer Demo ein Platzhalter-Bild
       if (image.includes("demo")) {
         return "/assets/emiRoom/emiRoom_demo.jpg";
       }else {
