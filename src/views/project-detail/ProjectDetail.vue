@@ -42,7 +42,7 @@
       >{{$t(`projects[${projectID}].topic`)}}</app-text-section>
 
       <!-- separator -->
-      <app-seperator id="lp-landing-page-separator" class="overflow-hidden w-10/12 m-auto mb-10"></app-seperator>
+      <app-separator id="lp-landing-page-separator" class="overflow-hidden w-10/12 m-auto mb-10"></app-separator>
 
       <!-- approach section -->
       <app-text-section
@@ -52,7 +52,7 @@
       >{{$t(`projects[${projectID}].approach`)}}</app-text-section>
 
       <!-- separator -->
-      <app-seperator id="lp-landing-page-separator" class="overflow-hidden w-10/12 m-auto mb-10"></app-seperator>
+      <app-separator id="lp-landing-page-separator" class="overflow-hidden w-10/12 m-auto mb-10"></app-separator>
 
       <!-- conclusion section -->
       <app-text-section
@@ -62,7 +62,7 @@
       >{{$t(`projects[${projectID}].conclusion`)}}</app-text-section>
 
       <!-- separator -->
-      <app-seperator id="lp-landing-page-separator" class="overflow-hidden w-10/12 m-auto mb-10"></app-seperator>
+      <app-separator id="lp-landing-page-separator" class="overflow-hidden w-10/12 m-auto mb-10"></app-separator>
 
       <!-- participants section -->
       <app-participants-section
@@ -72,7 +72,7 @@
       ></app-participants-section>
 
       <!-- separator -->
-      <app-seperator id="lp-landing-page-separator" class="overflow-hidden w-10/12 m-auto mb-10"></app-seperator>
+      <app-separator id="lp-landing-page-separator" class="overflow-hidden w-10/12 m-auto mb-10"></app-separator>
 
       <!-- share-and-like section -->
       <app-share-and-like-section
@@ -91,7 +91,7 @@ import shareSvg from "../../assets/social/share.svg?inline?";
 
 import herobanner from "../../shared/components/Herobanner.vue";
 import textSection from "../../shared/components/TextSection.vue";
-import seperator from "../../shared/components/Seperator.vue";
+import separator from "../../shared/components/Separator.vue";
 import gallery from "../../shared/components/Gallery.vue";
 import participantsSection from "./components/participants-section/ParticipantsSection";
 import shareAndLikeSection from "./components/share-and-like-section/ShareAndLikeSection";
@@ -105,7 +105,7 @@ export default {
   components: {
     appHerobanner: herobanner,
     appTextSection: textSection,
-    appSeperator: seperator,
+    appSeparator: separator,
     appGallery: gallery,
     appParticipantsSection: participantsSection,
     appShareAndLikeSection: shareAndLikeSection

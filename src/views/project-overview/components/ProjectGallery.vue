@@ -5,7 +5,7 @@
       <div class="flex flex-wrap items-center p-4">
         <p class="text-4xl">Projekt-Galerie</p>
       </div>
-      <seperator />
+      <separator />
       <div class="container mx-auto">
         <div class="flex flex-col md:flex-row items-center justify-between">
           <div class="inline-flex items-center w-full mt-3 mb-3 md:w-1/2">
@@ -54,7 +54,7 @@
         <br />
         <p class="p-2 text-lg">{{this.getFilterArray.length}} {{ projectCount }}</p>
       </div>
-      <seperator />
+      <separator />
       <div id="projects" class="flex flex-wrap justify-center container mx-auto">
         <card
           v-for="item in this.getFilterArray"
@@ -84,7 +84,7 @@
 import card from "./Card.vue";
 import filter from "./Filter.vue";
 import store from "../../../core/store/store.js";
-import seperator from "../../../shared/components/Seperator.vue";
+import separator from "../../../shared/components/Separator.vue";
 import { mapState } from "vuex";
 import FuzzySearch from 'fuzzy-search';
 
@@ -92,7 +92,7 @@ export default {
   components: {
     card: card,
     pFilter: filter,
-    seperator
+    separator
   },
   data() {
     return {

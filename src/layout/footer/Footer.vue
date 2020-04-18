@@ -70,7 +70,7 @@
           </div>
         </div>
       </div>
-      <app-seperator></app-seperator>
+      <app-separator></app-separator>
       <div class="flex flex-wrap overflow-hidden">
         <div id="leftFooterContentSection" class="pt-6 w-full overflow-hidden lg:w-1/2">
           <div id="leftFooterContent" class="flex flex-wrap overflow-hidden">
@@ -128,13 +128,13 @@ import jungeImg from "../../assets/sponsors/junge.svg";
 import facebookImg from "../../assets/social/facebook.png";
 import instagramImg from "../../assets/social/instagram.png";
 import twitterImg from "../../assets/social/twitter.png";
-import seperatorComponent from "../../shared/components/Seperator.vue";
+import separatorComponent from "../../shared/components/Separator.vue";
 
 /* TODO: Maybe use consistent icon design */
 
 export default {
   components: {
-    appSeperator: seperatorComponent
+    appSeparator: separatorComponent
   },
   data() {
     return {

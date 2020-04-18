@@ -26,7 +26,7 @@
     ></app-introduction-section>
 
     <!-- separator -->
-    <app-seperator id="lp-landing-page-separator" class="overflow-hidden w-10/12 m-auto mb-10"></app-seperator>
+    <app-separator id="lp-landing-page-separator" class="overflow-hidden w-10/12 m-auto mb-10"></app-separator>
 
     <!-- procedure section -->
     <app-procedure-section id="lp-procedure-section" class="overflow-hidden w-10/12 m-auto mb-10"></app-procedure-section>
@@ -49,7 +49,7 @@
 import { mapGetters } from "vuex";
 import herobanner from "../../shared/components/Herobanner.vue";
 import introductionSection from "./components/introduction-section/IntroductionSection";
-import seperator from "../../shared/components/Seperator.vue";
+import separator from "../../shared/components/Separator.vue";
 import procedureSection from "./components/procedure-section/ProcedureSection.vue";
 import gallery from "../../shared/components/Gallery.vue";
 import forwardingSection from "./components/forwarding-section/ForwardingSection";
@@ -59,7 +59,7 @@ export default {
   components: {
     appHerobanner: herobanner,
     appIntroductionSection: introductionSection,
-    appSeperator: seperator,
+    appSeparator: separator,
     appProcedureSection: procedureSection,
     appGallery: gallery,
     appForwardingSection: forwardingSection
