@@ -1,56 +1,84 @@
 <template>
   <a-entity>
-    <!-- Bild, falls Asset noch nicht geladen nicht anzeigen -->
+    <!-- Image, set invisible if asset is not loaded-->
     <a-image v-if="show" :width="width.toString()" :height="height.toString()" :src="calcSizes(src)"></a-image>
-
-    <!-- Platzhalter für weitere Projekte -->
+    
+    <!-- @slot Placeholder for extensions -->
     <slot></slot>
   </a-entity>
 </template>
 
 <script>
+/**
+ * This component shows an image in a correct ratio
+ * 
+ * @author Jan von der Brelje
+ * Last edit date: 14.04.2020
+ * Last edit by: Jan von der Brelje
+ */
 
 export default {
   name: 'AutoImage',
   data: function () {
     return {
-      // Breite
+      /**
+       * Width of component
+       */
       width: Number,
 
-      // Hoehe
+      /**
+       * Height of component
+       */
       height: Number,
 
-      // Bild geladen
+      /**
+       * Is image loaded
+       */
       show: false
     }
   },
   props: {
-    // Maximale Breite
+    /**
+     * Max width of component
+     */
     maxWidth: Number,
 
-    // Maximale Höhe
+    /**
+     * Max height of component
+     */
     maxHeight: Number,
 
-    // Bildquelle
+    /**
+     * Image source
+     */
     src: String
   },
   created: function () {
-    // Berechne initial die Groesse
+    // Calc the size (width, height) of component
     this.calcSizes();
   },
   methods: {
+    /**
+     * Calc the correct image size with ratio
+     *
+     * @param {string} src - The image src
+     * @return {string} The image src
+     */
     calcSizes: function(src) {
-      // Referenz speichern
+      // Save reference 
       const _this = this; 
 
+      // Create Image Object
       var img = new Image();
+
+      // Action if loaded
       img.onload = function() {
         const imageWidth = this.width;
         const imageHeight = this.height;
 
-        // Wenn Breite des Bildes groesser als hoehe, nutze Breite voll aus
-        // Sonst hoehe
-        // Passe die andere Seite an, damit das Verhaeltniss der Seiten nicht veraendert wird
+        // If width of image source is greater as height, use the max component width 
+        // Else max component height 
+        // Fit the other size to keep the ratio
         if (imageWidth > imageHeight) {
           _this.width = _this.maxWidth;
 
@@ -63,10 +91,14 @@ export default {
           _this.width = _this.height*factorWidth;
         }
 
+        // Set loaded
         _this.show = true;
       }
+
+      // Set image source
       img.src = this.src;
 
+      // Return image
       return src;
     }
   }
