@@ -8,25 +8,26 @@ werden.
 
 ## Projektstruktur
 
-
+```
 |- src
 |   |- assets    > Assets
 |   |- core      > Plugins und Core Features
 |   |- layout    > Generelles Seiten layout
 |   |- views     > Seiten
 |   |- shared    > Geteilte Ressourcen
-
+```
 
 ## Projekt Setup (Installieren der Pakete)
-
+```
 npm install
-
+```
 
 ### Kompiliert das Projekt für die Entwicklung (Aufrufen der Webseite über: http://localhost:8080/)
-
+```
 npm run serve
-
+```
 
 ### Kompiliert das Projekt für die Produktion (Kompilierte Dateien befinden sich im 'dist' Ordner)
-
+```
 npm run build
+```
