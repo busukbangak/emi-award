@@ -17,7 +17,8 @@ werden.
 |   |- shared    > Geteilte Ressourcen
 ```
 
-## Projekt Setup (Installieren der Pakete)
+## Projekt Setup 
+### Benötigte Pakete installieren
 ```
 npm install
 ```
